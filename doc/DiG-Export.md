@@ -18,33 +18,33 @@ module mylib.counter;
 
 import gid.gobject2.object;
 
-mixin GObjectNamespace!("Mylib", "1.0");
+mixin DigNamespace!("Mylib", "1.0");
 ```
 
 ## 2. Export classes
 
-Add `mixin GObjectExport;` to a class derived from a giD class (`ObjectWrap` for a plain GObject, or any binding
+Add `mixin DigObjectExport;` to a class derived from a giD class (`ObjectWrap` for a plain GObject, or any binding
 class such as `gid.gtk4.widget.Widget`), and mark the members to export:
 
 ```d
 class Counter : ObjectWrap
 {
-  mixin GObjectExport;
+  mixin DigObjectExport;
 
-  @gProperty int step = 1;                                   // GObject property "step"
+  @digProperty int step = 1;                                   // GObject property "step"
 
-  @gSignal void overflow(int value) {}                       // GObject signal "overflow"
+  @digSignal void overflow(int value) {}                       // GObject signal "overflow"
 
-  @gVirtual protected int vfuncNext(int value)               // Virtual method "next", overridable from C/Python,
+  @digVirtual protected int vfuncNext(int value)               // Virtual method "next", overridable from C/Python,
   {                                                          // called from C with mylib_counter_next()
     return value + step;
   }
 
-  @gMethod int addTwice(int x) { return x * 2; }             // mylib_counter_add_twice(self, x)
+  @digMethod int addTwice(int x) { return x * 2; }             // mylib_counter_add_twice(self, x)
 
-  @gMethod @gThrows void load(string path) { ... }           // mylib_counter_load(self, path, &error): a D
+  @digMethod @digThrows void load(string path) { ... }           // mylib_counter_load(self, path, &error): a D
                                                              // exception becomes a GError
-  @gMethod @gConstructor static Counter withStep(int s)      // mylib_counter_new_with_step(s)
+  @digMethod @digConstructor static Counter withStep(int s)      // mylib_counter_new_with_step(s)
   {
     auto c = new Counter;
     c.step = s;
@@ -54,47 +54,48 @@ class Counter : ObjectWrap
 ```
 
 A class with a public default constructor also gets `mylib_counter_new()`. Other useful attributes:
-`@gNullable` (the value can be NULL/None), `@gTransfer(GidOwnership.None)` (return an object without a new
-reference) and `@gNoExport` (leave a member out). D interfaces are exported with `mixin GInterfaceExport;` and
-their `@gVirtual` methods.
+`@digNullable` (the value can be NULL/None), `@digTransfer(GidOwnership.None)` (return an object without a new
+reference) and `@digNoExport` (leave a member out). D interfaces are exported with `mixin DigInterfaceExport;` and
+their `@digVirtual` methods.
 
 ### Exporting without attributes
 
-Instead of marking every member, pass export flags to the class (or to `GObjectNamespace` as the default of the
+Instead of marking every member, pass export flags to the class (or to `DigNamespace` as the default of the
 module):
 
 ```d
-mixin GObjectNamespace!("Mylib", "1.0", GidExport.Methods | GidExport.Properties);
+mixin DigNamespace!("Mylib", "1.0", DigExportFlags.Methods | DigExportFlags.Properties);
 
 class Auto : ObjectWrap
 {
-  mixin GObjectExport;                  // or GObjectExport!(GidExport.All), or mixin GObjectExportAll;
+  mixin DigObjectExport;                  // or DigObjectExport!(DigExportFlags.All), or mixin DigObjectExportAll;
 
   int add(int x) { return x + 1; }      // mylib_auto_add(self, x)
   @property int level() { ... }         // GObject property "level"
   @property void level(int v) { ... }
-  @gNoExport void internalOnly() {}     // left out
+  @digNoExport void internalOnly() {}     // left out
 }
 ```
 
 `Methods` exports public methods, `Functions` public static methods, `Properties` D `@property` accessors,
 `Throws` gives members that aren't `nothrow` a `GError **error` parameter, and `All` is all of them. Members with
-types DiG can't export are reported at compile time (`GidSkip.Warn`, the default), or ignored (`GidSkip.Silent`),
-or rejected (`GidSkip.Error`).
+types DiG can't export are reported at compile time (`DigSkip.Warn`, the default), or ignored (`DigSkip.Silent`),
+or rejected (`DigSkip.Error`).
 
 ## 3. Add the GIR program
 
-Mix in `GObjectGirMain` under `version (GidGir)`, listing the modules that declare exported types:
+Mix in `DigGirMain` under `version (DigGir)`, listing the modules that declare exported types:
 
 ```d
 // mylib/package.d
 module mylib;
 public import mylib.counter;
 
-version (GidGir) mixin GObjectGirMain!(GirInfo("Mylib", null, "libmylib.so"), mylib.counter);
+version (DigGir) mixin DigGirMain!(DigGirInfo("Mylib", "libmylib.so"), mylib.counter);
 ```
 
-`null` takes the version from `GObjectNamespace`. Then add a `gir` configuration to `dub.json`:
+The version comes from `DigNamespace`. `DigGirInfo` also has optional `cIncludes` (C header names), `packages`
+(pkg-config names) and `nsVersion` fields. Then add a `gir` configuration to `dub.json`:
 
 ```json
 {
@@ -105,7 +106,7 @@ version (GidGir) mixin GObjectGirMain!(GirInfo("Mylib", null, "libmylib.so"), my
   "dflags-dmd": ["-defaultlib=libphobos2.so"],
   "configurations": [
     { "name": "library" },
-    { "name": "gir", "targetType": "executable", "targetName": "mylib-gir", "versions": ["GidGir"] }
+    { "name": "gir", "targetType": "executable", "targetName": "mylib-gir", "versions": ["DigGir"] }
   ]
 }
 ```
@@ -122,7 +123,7 @@ Options of the gir program: `--gir FILE` and `--header FILE` write other files (
 `--no-header` skips the header, `--shared-library NAME` changes the library name stored in the GIR.
 
 The header is named after the namespace in snake case (`mylib.h`, `my_lib.h` for `MyLib`). To choose another
-name, give it as the first entry of `GirInfo.cIncludes`; the GIR refers to the header with `<c:include>` either way.
+name, give it as the first entry of `DigGirInfo.cIncludes`; the GIR refers to the header with `<c:include>` either way.
 
 ## 5. Use it from C
 
@@ -131,7 +132,7 @@ The header has the usual GObject declarations:
 - type macros: `MYLIB_TYPE_COUNTER`, `MYLIB_COUNTER(obj)`, `MYLIB_IS_COUNTER(obj)`, `MYLIB_COUNTER_CLASS(klass)`,
   `MYLIB_IS_COUNTER_CLASS(klass)`, `MYLIB_COUNTER_GET_CLASS(obj)`, and `MYLIB_SHAPE_GET_IFACE(obj)` for interfaces,
 - the instance struct (`MylibCounter`, its parent only, the D state isn't visible), the class struct
-  (`MylibCounterClass`, with a slot per `@gVirtual` method) and interface structs (`MylibShapeInterface`),
+  (`MylibCounterClass`, with a slot per `@digVirtual` method) and interface structs (`MylibShapeInterface`),
 - `mylib_counter_get_type()`, the constructors, methods, functions and virtual method invokers.
 
 ```c

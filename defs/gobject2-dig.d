@@ -5,9 +5,9 @@
 /**
  * Types and mixins for declaring GObject types, properties, and signals in D.
  *
- * Import `gid.gobject2.object` (or this module) and add `mixin GObjectSubclass` or `mixin GObjectExport` to a class.
- * Mark fields or getters and setters with `@gProperty`, public methods with `@gSignal`, and new virtual methods with
- * `@gVirtual`. Add `mixin GInterfaceDef` to a D interface to make it a GObject interface.
+ * Import `gid.gobject2.object` (or this module) and add `mixin DigSubclass` or `mixin DigObjectExport` to a class.
+ * Mark fields or getters and setters with `@digProperty`, public methods with `@digSignal`, and new virtual methods
+ * with `@digVirtual`. Add `mixin DigInterface` to a D interface to make it a GObject interface.
  */
 public import gid.gobject2.dig_property;
 public import gid.gobject2.dig_signal;
@@ -27,11 +27,11 @@ import gid.gobject2.c.types;
  * Gives a D class derived from a GObject class (such as `gid.gtk4.widget.Widget` or `ObjectWrap`) its own GObject type.
  * Use it to override virtual methods or implement interfaces.
  *
- * Add `mixin GObjectSubclass;` to the class and call `super()` in its constructors. Override the protected methods
+ * Add `mixin DigSubclass;` to the class and call `super()` in its constructors. Override the protected methods
  * named after the C virtual function in TitleCase, for example `vfuncSnapshot`. Mark fields or getters and setters
- * with `@gProperty` to declare GObject properties, and public methods with `@gSignal` to declare GObject signals (each
- * signal gets an `emitFoo` method and a `connectFoo` method). Each class in a hierarchy needs its own mixin. The type
- * name must be unique; pass `typeName` to choose a different one.
+ * with `@digProperty` to declare GObject properties, and public methods with `@digSignal` to declare GObject signals
+ * (each signal gets an `emitFoo` method and a `connectFoo` method). Each class in a hierarchy needs its own mixin. The
+ * type name must be unique; pass `typeName` to choose a different one.
  *
  * Params:
  *   typeName = Type name, or null to derive one from the D class name with a "D" prefix
@@ -40,7 +40,7 @@ import gid.gobject2.c.types;
  * ---
  * class MyWidget : gid.gtk4.widget.Widget
  * {
- *   mixin GObjectSubclass;
+ *   mixin DigSubclass;
  *
  *   this()
  *   {
@@ -54,10 +54,10 @@ import gid.gobject2.c.types;
  * }
  * ---
  */
-mixin template GObjectSubclass(string typeName = null)
+mixin template DigSubclass(string typeName = null)
 {
   static assert(is(typeof(this) : imported!"gid.gobject2.object".ObjectWrap),
-    "GObjectSubclass can only be used in classes derived from gid.gobject2.object.ObjectWrap");
+    "DigSubclass can only be used in classes derived from gid.gobject2.object.ObjectWrap");
 
   /// GType name of the D class
   enum string _gidDTypeName = typeName.length > 0 ? typeName
@@ -100,7 +100,7 @@ mixin template GObjectSubclass(string typeName = null)
 
   static assert(is(typeof(this)._gidExportedAs == typeof(this))
     || !imported!"gid.gobject2.dig_method"._dHasExportMethods!(typeof(this)), typeof(this).stringof
-    ~ ": @gMethod and @gConstructor need mixin GObjectExport instead of GObjectSubclass");
+    ~ ": @digMethod and @digConstructor need mixin DigObjectExport instead of DigSubclass");
 
   static foreach (_gidSignalMem; __traits(derivedMembers, typeof(this)))
   {
@@ -113,8 +113,8 @@ mixin template GObjectSubclass(string typeName = null)
 }
 
 /**
- * Adds the invoker `foo` and the implementation shim `_gidVfuncImpl_foo` for the `@gVirtual` method `vfuncFoo` (see
- * GObjectSubclass). The invoker calls through the class struct, the trampoline of the class struct calls the shim,
+ * Adds the invoker `foo` and the implementation shim `_gidVfuncImpl_foo` for the `@digVirtual` method `vfuncFoo` (see
+ * DigSubclass). The invoker calls through the class struct, the trampoline of the class struct calls the shim,
  * which calls the method (a virtual call, so that D subclasses can override it).
  */
 mixin template _GObjectVfuncMembers(T, string mem)
@@ -126,7 +126,7 @@ mixin template _GObjectVfuncMembers(T, string mem)
 }
 
 /**
- * Adds `emitFoo` and `connectFoo` for the `@gSignal` method `foo` (see GObjectSubclass).
+ * Adds `emitFoo` and `connectFoo` for the `@digSignal` method `foo` (see DigSubclass).
  */
 mixin template _GObjectSignalMembers(T, string mem)
 {
@@ -158,39 +158,39 @@ mixin template _GObjectSignalMembers(T, string mem)
  * Declares the namespace of the GObject types your library exports. Mix it in once at module scope, or in the
  * library's `package.d`.
  *
- * For example, `mixin GObjectNamespace!("Mylib");` names types `MylibFoo` and C functions `mylib_foo_...`.
+ * For example, `mixin DigNamespace!("Mylib");` names types `MylibFoo` and C functions `mylib_foo_...`.
  *
- * After the namespace you can pass, in any order: the GIR version, the C function prefix, GidExport flags and a
- * GidSkip mode. A string that starts with a digit is the version ("1.0"), another string is the prefix. The version is
- * needed when the types are used by the GIR of another namespace (see GObjectGirMain). The flags and mode are the
- * defaults of the GObjectExport classes that see this declaration; a class that passes its own GidExport flags or
- * GidSkip mode replaces them.
+ * After the namespace you can pass, in any order: the GIR version, the C function prefix, DigExportFlags flags and a
+ * DigSkip mode. A string that starts with a digit is the version ("1.0"), another string is the prefix. The version is
+ * needed when the types are used by the GIR of another namespace (see DigGirMain). The flags and mode are the
+ * defaults of the DigObjectExport classes that see this declaration; a class that passes its own DigExportFlags flags
+ * or DigSkip mode replaces them.
  *
  * Params:
  *   ns = Namespace ("Mylib")
  *   Options = GIR version ("1.0"), C function prefix (null to derive one from the namespace: "MyLib" becomes
- *     "my_lib"; pass "mylib" if that is what you want), GidExport flags, GidSkip mode
+ *     "my_lib"; pass "mylib" if that is what you want), DigExportFlags flags, DigSkip mode
  *
  * Example:
  * ---
- * mixin GObjectNamespace!("Mylib");
- * mixin GObjectNamespace!("Mylib", "1.0"); // With the GIR version
- * mixin GObjectNamespace!("MyLib", "1.0", "mylib", GidExport.All | GidExport.Throws, GidSkip.Error); // Or more
+ * mixin DigNamespace!("Mylib");
+ * mixin DigNamespace!("Mylib", "1.0"); // With the GIR version
+ * mixin DigNamespace!("MyLib", "1.0", "mylib", DigExportFlags.All | DigExportFlags.Throws, DigSkip.Error); // Or more
  * ---
  */
-mixin template GObjectNamespace(string ns, Options...)
+mixin template DigNamespace(string ns, Options...)
 {
-  private enum _gidNamespaceOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("GObjectNamespace", 2,
+  private enum _gidNamespaceOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("DigNamespace", 2,
     Options);
   static assert(_gidNamespaceOptions.error is null, _gidNamespaceOptions.error);
 
   private enum _gidNamespaceStrings = imported!"gid.gobject2.dig"._dNamespaceStrings(_gidNamespaceOptions.strings);
   static assert(_gidNamespaceStrings.error is null, _gidNamespaceStrings.error);
 
-  static assert(imported!"gid.gobject2.dig"._isValidNamespace(ns), "GObjectNamespace: invalid namespace \""
+  static assert(imported!"gid.gobject2.dig"._isValidNamespace(ns), "DigNamespace: invalid namespace \""
     ~ ns ~ "\" (must start with an ASCII letter, followed by letters and digits)");
 
-  /// GObject namespace of exported types (see GObjectExport)
+  /// GObject namespace of exported types (see DigObjectExport)
   enum string _gidNamespace = ns;
 
   /// GIR version of the namespace, or null
@@ -200,18 +200,18 @@ mixin template GObjectNamespace(string ns, Options...)
   enum string _gidSymbolPrefix = _gidNamespaceStrings.prefix.length > 0 ? _gidNamespaceStrings.prefix
     : imported!"gid.gobject2.dig"._snakeCaseName(ns);
 
-  /// Default GidExport flags of exported types
-  enum imported!"gid.gobject2.dig_method".GidExport _gidNamespaceExportFlags = _gidNamespaceOptions.flags;
+  /// Default DigExportFlags flags of exported types
+  enum imported!"gid.gobject2.dig_method".DigExportFlags _gidNamespaceExportFlags = _gidNamespaceOptions.flags;
 
-  /// Default GidSkip mode of exported types
-  enum imported!"gid.gobject2.dig_method".GidSkip _gidNamespaceExportSkip = _gidNamespaceOptions.skip;
+  /// Default DigSkip mode of exported types
+  enum imported!"gid.gobject2.dig_method".DigSkip _gidNamespaceExportSkip = _gidNamespaceOptions.skip;
 }
 
 /**
- * Use this instead of GObjectSubclass when a D class should be usable from other languages (C, Python, GJS,
+ * Use this instead of DigSubclass when a D class should be usable from other languages (C, Python, GJS,
  * GtkBuilder, and so on) from a shared library.
  *
- * Declare the library namespace once with GObjectNamespace, add `mixin GObjectExport;` to the class, and give it a
+ * Declare the library namespace once with DigNamespace, add `mixin DigObjectExport;` to the class, and give it a
  * public default constructor `this()`. The type name (namespace and name) must be unique. Don't unload the library
  * after it has been loaded.
  *
@@ -220,34 +220,34 @@ mixin template GObjectNamespace(string ns, Options...)
  * - `get_type` (unless cSymbol is given)
  * - `new`, which returns a new instance (transfer full, or a floating reference for a GInitiallyUnowned type), if
  *   the class has a public default constructor
- * - one invoker per `@gVirtual` method the class declares, named after the D invoker (`vfuncDoThing` gives
+ * - one invoker per `@digVirtual` method the class declares, named after the D invoker (`vfuncDoThing` gives
  *   `mylib_foo_bar_do_thing(MylibFooBar *self, ...)`), which calls the implementation in the class struct of the
  *   instance (D, C, or another language)
- * - one function per method, static method or constructor marked `@gMethod` or `@gConstructor` (see gMethod)
+ * - one function per method, static method or constructor marked `@digMethod` or `@digConstructor` (see digMethod)
  *
- * Pass GidExport flags to also export public members without attributes, for example `GidExport.All` (or use
- * GObjectExportAll) for public methods, static methods and D `@property` accessors. Without flags, the defaults of
- * GObjectNamespace are used, or only members with attributes.
+ * Pass DigExportFlags flags to also export public members without attributes, for example `DigExportFlags.All` (or use
+ * DigObjectExportAll) for public methods, static methods and D `@property` accessors. Without flags, the defaults of
+ * DigNamespace are used, or only members with attributes.
  *
  * Params:
- *   Options = Up to three strings, in order: the namespace (null to use the one declared with GObjectNamespace),
+ *   Options = Up to three strings, in order: the namespace (null to use the one declared with DigNamespace),
  *     the type name without the namespace (null to use the D class name) and the name of the exported C get_type
- *     function (null for the default). In any position: GidExport flags and a GidSkip mode.
+ *     function (null for the default). In any position: DigExportFlags flags and a DigSkip mode.
  *
  * Example:
  * ---
- * mixin GObjectNamespace!("Mylib");
+ * mixin DigNamespace!("Mylib");
  *
  * class Foo : gid.gobject2.object.ObjectWrap
  * {
- *   mixin GObjectExport; // Type MylibFoo, C functions mylib_foo_get_type() and mylib_foo_new()
+ *   mixin DigObjectExport; // Type MylibFoo, C functions mylib_foo_get_type() and mylib_foo_new()
  *
  *   this()
  *   {
  *     super();
  *   }
  *
- *   @gMethod int add(int a, int b) // C function int mylib_foo_add(MylibFoo *self, int a, int b)
+ *   @digMethod int add(int a, int b) // C function int mylib_foo_add(MylibFoo *self, int a, int b)
  *   {
  *     return a + b;
  *   }
@@ -255,41 +255,41 @@ mixin template GObjectNamespace(string ns, Options...)
  *
  * class Bar : gid.gobject2.object.ObjectWrap
  * {
- *   mixin GObjectExport!(GidExport.Methods | GidExport.Properties); // Type MylibBar
+ *   mixin DigObjectExport!(DigExportFlags.Methods | DigExportFlags.Properties); // Type MylibBar
  *
  *   int sum(int a, int b) { return a + b; }  // C function int mylib_bar_sum(MylibBar *self, int a, int b)
  *   @property int size() { return 1; }       // Read-only GObject property "size"
- *   @gNoExport void debugDump() {}            // Not exported
+ *   @digNoExport void debugDump() {}            // Not exported
  * }
  * ---
  */
-mixin template GObjectExport(Options...)
+mixin template DigObjectExport(Options...)
 {
-  private enum _gidExportOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("GObjectExport", 3,
+  private enum _gidExportOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("DigObjectExport", 3,
     Options);
   static assert(_gidExportOptions.error is null, _gidExportOptions.error);
 
-  /// GidExport flags of the class: its options, otherwise the GObjectNamespace defaults
+  /// DigExportFlags flags of the class: its options, otherwise the DigNamespace defaults
   static if (_gidExportOptions.hasFlags)
-    enum imported!"gid.gobject2.dig_method".GidExport _gidExportFlags = _gidExportOptions.flags;
+    enum imported!"gid.gobject2.dig_method".DigExportFlags _gidExportFlags = _gidExportOptions.flags;
   else static if (__traits(compiles, _gidNamespaceExportFlags))
-    enum imported!"gid.gobject2.dig_method".GidExport _gidExportFlags = _gidNamespaceExportFlags;
+    enum imported!"gid.gobject2.dig_method".DigExportFlags _gidExportFlags = _gidNamespaceExportFlags;
   else
-    enum imported!"gid.gobject2.dig_method".GidExport _gidExportFlags = imported!"gid.gobject2.dig_method"
-      .GidExport.None;
+    enum imported!"gid.gobject2.dig_method".DigExportFlags _gidExportFlags = imported!"gid.gobject2.dig_method"
+      .DigExportFlags.None;
 
-  /// GidSkip mode of the class
+  /// DigSkip mode of the class
   static if (_gidExportOptions.hasSkip)
-    enum imported!"gid.gobject2.dig_method".GidSkip _gidExportSkip = _gidExportOptions.skip;
+    enum imported!"gid.gobject2.dig_method".DigSkip _gidExportSkip = _gidExportOptions.skip;
   else static if (__traits(compiles, _gidNamespaceExportSkip))
-    enum imported!"gid.gobject2.dig_method".GidSkip _gidExportSkip = _gidNamespaceExportSkip;
+    enum imported!"gid.gobject2.dig_method".DigSkip _gidExportSkip = _gidNamespaceExportSkip;
   else
-    enum imported!"gid.gobject2.dig_method".GidSkip _gidExportSkip = imported!"gid.gobject2.dig_method"
-      .GidSkip.Warn;
+    enum imported!"gid.gobject2.dig_method".DigSkip _gidExportSkip = imported!"gid.gobject2.dig_method"
+      .DigSkip.Warn;
 
   mixin imported!"gid.gobject2.dig"._GObjectExportNames!(_gidExportOptions.str(0), _gidExportOptions.str(1),
-    "GObjectExport");
-  mixin imported!"gid.gobject2.dig".GObjectSubclass!(_gidExportNs ~ _gidExportName);
+    "DigObjectExport");
+  mixin imported!"gid.gobject2.dig".DigSubclass!(_gidExportNs ~ _gidExportName);
   mixin imported!"gid.gobject2.dig"._GObjectExportEntryPoints!(_gidExportOptions.str(2));
 
   static if (imported!"gid.gobject2.dig"._dHasPublicDefaultCtor!(typeof(this)))
@@ -306,7 +306,7 @@ mixin template GObjectExport(Options...)
     }
   }
 
-  // Exported methods, functions and constructors (@gMethod, @gConstructor)
+  // Exported methods, functions and constructors (@digMethod, @digConstructor)
   static foreach (_gidExportK, _gidExportM; imported!"gid.gobject2.dig_method"._dExportMethods!(typeof(this)))
   {
     static assert(imported!"gid.gobject2.dig_method"._dExportMethodProblem!(typeof(this), _gidExportM.mem,
@@ -325,9 +325,9 @@ mixin template GObjectExport(Options...)
 
   static foreach (_gidExportSkipMsg; imported!"gid.gobject2.dig_method"._dExportSkipped!(typeof(this)))
   {
-    static if (_gidExportSkip == imported!"gid.gobject2.dig_method".GidSkip.Warn)
+    static if (_gidExportSkip == imported!"gid.gobject2.dig_method".DigSkip.Warn)
       pragma(msg, "Warning: " ~ _gidExportSkipMsg);
-    else static if (_gidExportSkip == imported!"gid.gobject2.dig_method".GidSkip.Error)
+    else static if (_gidExportSkip == imported!"gid.gobject2.dig_method".DigSkip.Error)
       static assert(0, _gidExportSkipMsg);
   }
 
@@ -338,7 +338,7 @@ mixin template GObjectExport(Options...)
 }
 
 /**
- * Namespace, type name and C symbol prefix of a GObjectExport class or GInterfaceExport interface.
+ * Namespace, type name and C symbol prefix of a DigObjectExport class or DigInterfaceExport interface.
  * The symbol base is the C symbol prefix of the namespace followed by the type name in snake case
  * (`mylib_foo_bar` for `MylibFooBar`), the prefix of the exported C functions of the type.
  */
@@ -352,10 +352,10 @@ mixin template _GObjectExportNames(string ns, string name, string mixinName)
     enum string _gidExportNs = null; /// ditto
 
   static assert(_gidExportNs.length > 0, mixinName ~ ": no namespace for " ~ typeof(this).stringof ~ ", declare it"
-    ~ " at module scope with `mixin GObjectNamespace!(\"Mylib\");` or pass it: `mixin " ~ mixinName
+    ~ " at module scope with `mixin DigNamespace!(\"Mylib\");` or pass it: `mixin " ~ mixinName
     ~ "!(\"Mylib\");`");
 
-  /// GIR version of the namespace: the one declared with GObjectNamespace for its namespace, otherwise null
+  /// GIR version of the namespace: the one declared with DigNamespace for its namespace, otherwise null
   static if (__traits(compiles, _gidNamespace) && __traits(compiles, _gidNamespaceVersion)
       && _gidExportNs == _gidNamespace)
     enum string _gidExportNsVersion = _gidNamespaceVersion;
@@ -378,8 +378,8 @@ mixin template _GObjectExportNames(string ns, string name, string mixinName)
 }
 
 /**
- * Exported C functions of a GObjectExport class or GInterfaceExport interface: `get_type`, and the invokers of
- * the `@gVirtual` methods it declares (`<prefix>_<type>_<invoker>`), and the library constructor which initializes
+ * Exported C functions of a DigObjectExport class or DigInterfaceExport interface: `get_type`, and the invokers of
+ * the `@digVirtual` methods it declares (`<prefix>_<type>_<invoker>`), and the library constructor which initializes
  * the D runtime.
  */
 mixin template _GObjectExportEntryPoints(string cSymbol)
@@ -441,7 +441,7 @@ template _dHasPublicDefaultCtor(T)
 }
 
 /**
- * Default GType name of a D subclass (see GObjectSubclass): "D" followed by the fully qualified D class name with
+ * Default GType name of a D subclass (see DigSubclass): "D" followed by the fully qualified D class name with
  * characters which are not valid in GType names replaced by '_'.
  */
 template _dSubclassTypeName(T)
@@ -459,7 +459,7 @@ template _dSubclassTypeName(T)
 }
 
 /**
- * Default name of the exported get_type function of a GObjectExport type: the namespace and type name converted
+ * Default name of the exported get_type function of a DigObjectExport type: the namespace and type name converted
  * from CamelCase to lower snake case (a '_' before an upper case letter following a lower case letter or digit,
  * or ending a run of upper case letters followed by a lower case letter), as GObject type macros name them.
  * Params:
@@ -502,8 +502,8 @@ static string _snakeCaseName(string s) pure nothrow
  * GIR name of a type of a giD binding, such as `gid.gtk4.widget.Widget` ("Gtk.Widget") or `gid.gtk4.types.Orientation`
  * ("Gtk.Orientation"), used to export D-defined GObject types to GIR. The type name comes from the `@gidGir`
  * attribute which gidgen adds to the D declaration of each binding type, and the namespace and version from the
- * `_gidGirNamespace` and `_gidGirVersion` constants of the c/types.d module of the binding. GObjectExport classes and
- * GInterfaceExport interfaces have the namespace and name of their export, and the GIR version of their GObjectNamespace
+ * `_gidGirNamespace` and `_gidGirVersion` constants of the c/types.d module of the binding. DigObjectExport classes and
+ * DigInterfaceExport interfaces have the namespace and name of their export, and the GIR version of their DigNamespace
  * declaration (null if it has none).
  *
  * Members:
@@ -520,9 +520,9 @@ template _dGirType(T)
   import std.traits : getUDAs, moduleName;
 
   static if (__traits(compiles, T._gidExportedAs) && is(T._gidExportedAs == T) && __traits(compiles, T._gidExportNs))
-  { // GObjectExport class or GInterfaceExport interface
+  { // DigObjectExport class or DigInterfaceExport interface
     enum string namespace = T._gidExportNs;
-    enum string nsVersion = T._gidExportNsVersion; // null if GObjectNamespace has no version
+    enum string nsVersion = T._gidExportNsVersion; // null if DigNamespace has no version
     enum string name = T._gidExportName;
     enum string fullName = namespace ~ "." ~ name;
     enum string typeStruct = name ~ (is(T == interface) ? "Interface" : "Class");
@@ -567,7 +567,7 @@ template _dGirType(T)
 }
 
 /**
- * Check a GObject namespace name (see GObjectNamespace): non-empty, starts with an ASCII letter, followed by ASCII
+ * Check a GObject namespace name (see DigNamespace): non-empty, starts with an ASCII letter, followed by ASCII
  * letters and digits (it prefixes GType names and is a GIR namespace).
  * Params:
  *   ns = The namespace
@@ -585,7 +585,7 @@ static bool _isValidNamespace(string ns) pure nothrow
   return true;
 }
 
-/// The string options of GObjectNamespace (see _dNamespaceStrings)
+/// The string options of DigNamespace (see _dNamespaceStrings)
 struct _DNamespaceStrings
 {
   string prefix; /// C symbol prefix, or null
@@ -594,7 +594,7 @@ struct _DNamespaceStrings
 }
 
 /**
- * Sort the string options of GObjectNamespace: a string starting with a digit is the GIR version (digits separated by
+ * Sort the string options of DigNamespace: a string starting with a digit is the GIR version (digits separated by
  * dots, "1.0"), another one the C symbol prefix. null is the default symbol prefix.
  */
 static _DNamespaceStrings _dNamespaceStrings(string[] strings) pure nothrow
@@ -607,9 +607,9 @@ static _DNamespaceStrings _dNamespaceStrings(string[] strings) pure nothrow
     if (s.length > 0 && s[0] >= '0' && s[0] <= '9')
     {
       if (hasVersion)
-        r.error = "GObjectNamespace: more than one GIR version";
+        r.error = "DigNamespace: more than one GIR version";
       else if (!_isValidGirVersion(s))
-        r.error = "GObjectNamespace: invalid GIR version \"" ~ s ~ "\" (use digits separated by dots, such as \"1.0\")";
+        r.error = "DigNamespace: invalid GIR version \"" ~ s ~ "\" (use digits separated by dots, such as \"1.0\")";
 
       hasVersion = true;
       r.nsVersion = s;
@@ -617,9 +617,9 @@ static _DNamespaceStrings _dNamespaceStrings(string[] strings) pure nothrow
     else
     {
       if (hasPrefix)
-        r.error = "GObjectNamespace: more than one C symbol prefix (a GIR version starts with a digit)";
+        r.error = "DigNamespace: more than one C symbol prefix (a GIR version starts with a digit)";
       else if (s.length > 0 && !_isValidSymbolPrefix(s))
-        r.error = "GObjectNamespace: invalid C symbol prefix \"" ~ s ~ "\"";
+        r.error = "DigNamespace: invalid C symbol prefix \"" ~ s ~ "\"";
 
       hasPrefix = true;
       r.prefix = s;
@@ -645,7 +645,7 @@ static bool _isValidGirVersion(string v) pure nothrow
 }
 
 /**
- * Check a C symbol prefix (see GObjectNamespace): non-empty, starts with a letter or '_', followed by letters,
+ * Check a C symbol prefix (see DigNamespace): non-empty, starts with a letter or '_', followed by letters,
  * digits and '_'.
  * Params:
  *   prefix = The symbol prefix
@@ -681,7 +681,7 @@ static string _dPropertyName(string dName, string explicit = null) pure nothrow
 }
 
 /**
- * Register the GType of a D subclass (see GObjectSubclass), thread safe and only once.
+ * Register the GType of a D subclass (see DigSubclass), thread safe and only once.
  * Params:
  *   T = The D class
  *   gtype = Storage for the registered GType
@@ -707,9 +707,9 @@ static GType _registerDSubclass(T)(ref GType gtype, string name) nothrow
   {
     imported!"gid.core.utils".gidAttachThread(); // Class initialization can happen on a thread created by C
     T._installVfuncs!T(klass); // Compile error if T overrides a vfunc method without a trampoline
-    _installDProperties!T(klass); // @gProperty members of T
-    _installDSignals!T(klass); // @gSignal methods of T
-    _installDVfuncs!T(klass); // @gVirtual methods of T
+    _installDProperties!T(klass); // @digProperty members of T
+    _installDSignals!T(klass); // @digSignal methods of T
+    _installDVfuncs!T(klass); // @digVirtual methods of T
   }
 
   synchronized
@@ -729,7 +729,7 @@ static GType _registerDSubclass(T)(ref GType gtype, string name) nothrow
     {
       enum fqn = fullyQualifiedName!T;
       g_log("Gid", GLogLevelFlags.LevelCritical, "Can't register GType %s for %s: name already used, pass a"
-        ~ " different typeName to GObjectSubclass (or name or ns to GObjectExport), or rename the class",
+        ~ " different typeName to DigSubclass (or name or ns to DigObjectExport), or rename the class",
         name.toStringz, fqn.ptr);
       atomicStore(*cast(shared bool*)&failed, true);
       return 0;
@@ -738,7 +738,7 @@ static GType _registerDSubclass(T)(ref GType gtype, string name) nothrow
     GTypeQuery query;
     g_type_query(parent, &query);
 
-    // The slots of the @gVirtual methods follow the class struct of the parent
+    // The slots of the @digVirtual methods follow the class struct of the parent
     auto t = g_type_register_static_simple(parent, name.toStringz, _dVfuncClassSize!T(query.classSize),
       cast(GClassInitFunc)&classInit, query.instanceSize, cast(GInstanceInitFunc)&imported!"gid.gobject2.object".ObjectWrap._dSubclassInstanceInit!T,
       cast(GTypeFlags)0);

@@ -3,7 +3,7 @@
 //!inhibit init funcs imports
 
 /**
- * `@gSignal` and the helpers that install GObject signals on a D class (see GObjectSubclass).
+ * `@digSignal` and the helpers that install GObject signals on a D class (see DigSubclass).
  */
 import std.traits : ParameterStorageClass, ParameterStorageClassTuple, Parameters, ReturnType, hasUDA, isCallable;
 import std.typecons : Flag, No, Tuple;
@@ -14,9 +14,9 @@ import gid.gobject2.c.functions;
 import gid.gobject2.c.types;
 
 /**
- * How the return values of the handlers of a signal that returns a value are combined (see gSignal).
+ * How the return values of the handlers of a signal that returns a value are combined (see digSignal).
  */
-enum gSignalAccumulator
+enum DigAccumulator
 {
   Auto, /// `TrueHandled` for a signal that returns `bool`, otherwise `Last`
   Last, /// The value returned by the last handler that runs is the result
@@ -25,7 +25,7 @@ enum gSignalAccumulator
 }
 
 /**
- * Declares a GObject signal on a public method of a class that uses GObjectSubclass or GObjectExport.
+ * Declares a GObject signal on a public method of a class that uses DigSubclass or DigObjectExport.
  *
  * The method gives the signature of the signal and its body is the default handler (a class handler). Leave the body
  * empty if there is nothing to do. The mixin adds `emitFoo(...)` to emit the signal of a method `foo` and
@@ -36,14 +36,14 @@ enum gSignalAccumulator
  * The signal name is the D name written in kebab-case (`valueChanged` becomes `value-changed`), unless you pass a
  * name. Pass `SignalFlags` to change the flags, which default to `RunLast`. Use `SignalFlags.Detailed` for a signal
  * with a detail (`emitFoo(detail, ...)` and `connectFoo(detail, callback)`), and `SignalFlags.Action` for an action
- * signal. Pass a `gSignalAccumulator` to choose how the return values of the handlers of a signal that returns a value
+ * signal. Pass a `DigAccumulator` to choose how the return values of the handlers of a signal that returns a value
  * are combined, or a custom accumulator `static bool name(ref R total, R handlerReturn)` of the class (return true to
  * continue). A signal that returns `bool` stops at the first handler that returns true by default.
  *
  * Argument and return types: `bool`, integers (`byte`/`ubyte`/`short`/`int`/`uint`/`long`/`ulong`), `float`/`double`,
  * `string`, `Variant`, gid-wrapped boxed and `ObjectWrap` types, and enums/flags that have `_getGType` or whose GType
- * name is passed in `typeNames` of `@(gSignal.create(...))` (one entry per argument, then one for the return type; use
- * null for the other entries).
+ * name is passed in `typeNames` of `@(digSignal.create(...))` (one entry per argument, then one for the return type;
+ * use null for the other entries).
  *
  * A D class that derives from the class can `override` the method to change the default handler.
  *
@@ -58,12 +58,12 @@ enum gSignalAccumulator
  * ---
  * class Foo : ObjectWrap
  * {
- *   mixin GObjectSubclass;
+ *   mixin DigSubclass;
  *
- *   @gSignal void changed(int count, string reason) {}
- *   @gSignal("value-set") void valueSet() {}
- *   @gSignal(SignalFlags.Detailed | SignalFlags.RunFirst) void tagged(string text) {}
- *   @gSignal bool handleThing(int what) { return false; }
+ *   @digSignal void changed(int count, string reason) {}
+ *   @digSignal("value-set") void valueSet() {}
+ *   @digSignal(SignalFlags.Detailed | SignalFlags.RunFirst) void tagged(string text) {}
+ *   @digSignal bool handleThing(int what) { return false; }
  * }
  *
  * auto foo = new Foo;
@@ -71,11 +71,11 @@ enum gSignalAccumulator
  * foo.emitChanged(3, "because");
  * ---
  */
-struct gSignal
+struct digSignal
 {
   string name; /// GObject signal name, or null to derive one from the D name
   GSignalFlags flags = cast(GSignalFlags)0; /// Signal flags, or 0 for `RunLast`
-  gSignalAccumulator accumulate; /// How the handler return values are combined
+  DigAccumulator accumulate; /// How the handler return values are combined
   string accumulator; /// Name of a custom accumulator method of the class, or null
   string[] typeNames; /// GType names of enum and flags types without `_getGType` (arguments, then return type)
 
@@ -89,16 +89,16 @@ struct gSignal
     this.flags = flags;
   }
 
-  this(gSignalAccumulator accumulate)
+  this(DigAccumulator accumulate)
   {
     this.accumulate = accumulate;
   }
 
   /// Build a signal UDA with any combination of fields.
-  static gSignal create(string name = null, GSignalFlags flags = cast(GSignalFlags)0,
-    gSignalAccumulator accumulate = gSignalAccumulator.Auto, string accumulator = null, string[] typeNames = null)
+  static digSignal create(string name = null, GSignalFlags flags = cast(GSignalFlags)0,
+    DigAccumulator accumulate = DigAccumulator.Auto, string accumulator = null, string[] typeNames = null)
   {
-    gSignal s;
+    digSignal s;
     s.name = name;
     s.flags = flags;
     s.accumulate = accumulate;
@@ -109,22 +109,22 @@ struct gSignal
 }
 
 
-// Placeholder for "no @gSignal overload"
+// Placeholder for "no @digSignal overload"
 private struct _DNoSignalFn {}
 
-// First overload of a method that is marked @gSignal and is not an override
+// First overload of a method that is marked @digSignal and is not an override
 private template _dFirstSignalFn(fns...)
 {
   static if (fns.length == 0)
     alias _dFirstSignalFn = _DNoSignalFn;
-  else static if (hasUDA!(fns[0], gSignal) && !__traits(isOverrideFunction, fns[0]))
+  else static if (hasUDA!(fns[0], digSignal) && !__traits(isOverrideFunction, fns[0]))
     alias _dFirstSignalFn = fns[0];
   else
     alias _dFirstSignalFn = _dFirstSignalFn!(fns[1 .. $]);
 }
 
 /**
- * True if T declares a method named mem that is marked @gSignal (see GObjectSubclass)
+ * True if T declares a method named mem that is marked @digSignal (see DigSubclass)
  */
 template _isDSignalMember(T, string mem)
 {
@@ -134,40 +134,40 @@ template _isDSignalMember(T, string mem)
     enum bool _isDSignalMember = !__traits(isSame, _dFirstSignalFn!(__traits(getOverloads, T, mem)), _DNoSignalFn);
 }
 
-// The @gSignal method
+// The @digSignal method
 package alias _dSignalFn(T, string mem) = _dFirstSignalFn!(__traits(getOverloads, T, mem));
 
 /**
- * Argument types of a @gSignal method
+ * Argument types of a @digSignal method
  */
 alias _dSignalParams(T, string mem) = Parameters!(_dSignalFn!(T, mem));
 
 /**
- * Return type of a @gSignal method
+ * Return type of a @digSignal method
  */
 alias _dSignalReturn(T, string mem) = ReturnType!(_dSignalFn!(T, mem));
 
-// @gSignal value of a method (init if the attribute has no arguments)
-private static gSignal _gSignalOf(alias member)() pure nothrow
+// @digSignal value of a method (init if the attribute has no arguments)
+private static digSignal _gSignalOf(alias member)() pure nothrow
 {
   static foreach (attr; __traits(getAttributes, member))
   {
-    static if (is(typeof(attr) == gSignal))
+    static if (is(typeof(attr) == digSignal))
       return attr;
-    else static if (is(attr == gSignal))
-      return gSignal.init;
+    else static if (is(attr == digSignal))
+      return digSignal.init;
   }
 
-  return gSignal.init;
+  return digSignal.init;
 }
 
 package template _dSignalUDA(T, string mem)
 {
-  enum gSignal _dSignalUDA = _gSignalOf!(_dSignalFn!(T, mem));
+  enum digSignal _dSignalUDA = _gSignalOf!(_dSignalFn!(T, mem));
 }
 
 /**
- * True if a @gSignal method is declared with SignalFlags.Detailed
+ * True if a @digSignal method is declared with SignalFlags.Detailed
  */
 template _dSignalDetailed(T, string mem)
 {
@@ -240,14 +240,14 @@ private static GType _dSignalValueGType(PT, string typeName, string where)()
     return gtype;
   }
   else
-    static assert(0, "Unsupported @gSignal type " ~ PT.stringof ~ " of " ~ where);
+    static assert(0, "Unsupported @digSignal type " ~ PT.stringof ~ " of " ~ where);
 }
 
 /**
- * Emit a @gSignal signal of T (the emit method generated by GObjectSubclass)
+ * Emit a @digSignal signal of T (the emit method generated by DigSubclass)
  * Params:
  *   T = The D class which declares the signal
- *   mem = Name of the @gSignal method
+ *   mem = Name of the @digSignal method
  *   self = The instance
  *   detail = Signal detail or null
  *   args = Signal arguments
@@ -306,10 +306,10 @@ static _dSignalReturn!(T, mem) _dSignalEmit(T, string mem)(T self, string detail
 }
 
 /**
- * Connect a callback to a @gSignal signal of T (the connect method generated by GObjectSubclass)
+ * Connect a callback to a @digSignal signal of T (the connect method generated by DigSubclass)
  * Params:
  *   T = The D class which declares the signal
- *   mem = Name of the @gSignal method
+ *   mem = Name of the @digSignal method
  *   C = The callback type
  *   self = The instance
  *   detail = Signal detail or null
@@ -390,7 +390,7 @@ static gulong _dSignalConnect(T, string mem, C)(T self, string detail, C callbac
   return self.connectSignalClosure(_dSignalName!(T, mem) ~ (detail.length > 0 ? "::" ~ detail : ""), closure, after);
 }
 
-// Class closure of a @gSignal signal: calls the (virtual) D method of the instance
+// Class closure of a @digSignal signal: calls the (virtual) D method of the instance
 private static extern(C) void _dSignalClassMarshal(T, string mem)(GClosure* closure, GValue* returnValue,
   uint nParams, const(GValue)* paramVals, void* invocHint, void* marshalData) nothrow
 {
@@ -431,7 +431,7 @@ private static extern(C) void _dSignalClassMarshal(T, string mem)(GClosure* clos
     imported!"gid.core.utils".gidInvokeCallbackExceptionHandler(e, where);
 }
 
-// Custom accumulator of a @gSignal signal: calls the static method named in the attribute
+// Custom accumulator of a @digSignal signal: calls the static method named in the attribute
 private static extern(C) int _dSignalAccumulate(T, string mem)(GSignalInvocationHint* hint, GValue* returnAccu,
   const(GValue)* handlerReturn, void* data) nothrow
 {
@@ -467,7 +467,7 @@ private static void _installDSignal(T, string mem)(GType itype) nothrow
   enum where = T.stringof ~ "." ~ mem;
 
   static assert(__traits(getProtection, _dSignalFn!(T, mem)) == "public",
-    "@gSignal method " ~ where ~ " must be public");
+    "@digSignal method " ~ where ~ " must be public");
   static assert(uda.accumulator.length == 0 || !is(R == void), "Signal " ~ where ~ " returns nothing and can't have"
     ~ " an accumulator");
 
@@ -486,13 +486,13 @@ private static void _installDSignal(T, string mem)(GType itype) nothrow
 
   static if (uda.accumulator.length > 0)
     accumulator = cast(GSignalAccumulator)&_dSignalAccumulate!(T, mem);
-  else static if (uda.accumulate == gSignalAccumulator.FirstWins)
+  else static if (uda.accumulate == DigAccumulator.FirstWins)
     accumulator = cast(GSignalAccumulator)g_signal_accumulator_first_wins;
-  else static if (uda.accumulate == gSignalAccumulator.TrueHandled
-      || (uda.accumulate == gSignalAccumulator.Auto && is(R == bool)))
+  else static if (uda.accumulate == DigAccumulator.TrueHandled
+      || (uda.accumulate == DigAccumulator.Auto && is(R == bool)))
     accumulator = cast(GSignalAccumulator)g_signal_accumulator_true_handled;
 
-  static if (uda.accumulate == gSignalAccumulator.TrueHandled)
+  static if (uda.accumulate == DigAccumulator.TrueHandled)
     static assert(is(R == bool), "Signal " ~ where ~ ": TrueHandled needs a bool return type");
 
   g_signal_newv(_dSignalName!(T, mem).toStringz, itype, flags, classClosure, accumulator, null, null,
@@ -500,7 +500,7 @@ private static void _installDSignal(T, string mem)(GType itype) nothrow
 }
 
 /**
- * Install the @gSignal methods of T as signals of its GObject class (see GObjectSubclass). No-op if T has none.
+ * Install the @digSignal methods of T as signals of its GObject class (see DigSubclass). No-op if T has none.
  */
 package static void _installDSignals(T)(void* klass) nothrow
 {

@@ -3,10 +3,10 @@
 //!inhibit init funcs imports
 
 /**
- * GIR export of the GObject types of a D library (GObjectExport classes and GInterfaceExport interfaces), so that
+ * GIR export of the GObject types of a D library (DigObjectExport classes and DigInterfaceExport interfaces), so that
  * Python, GJS, Vala and other languages can use them through GObject introspection.
  *
- * Add a `gir` configuration to the dub recipe of the library and mix in GObjectGirMain in one of its modules: the
+ * Add a `gir` configuration to the dub recipe of the library and mix in DigGirMain in one of its modules: the
  * configuration builds a small program which writes `<Namespace>-<version>.gir`. Then compile it to a typelib with
  * `g-ir-compiler` as for a C library.
  */
@@ -24,44 +24,48 @@ import gid.gobject2.dig_vfunc : _dVfuncInvokerName, _dVfuncMembers, _dVirtualFn;
 import gid.gobject2.dig_iface : _isDInterface;
 
 /**
- * GIR repository information of a D library (see GObjectGirMain).
+ * GIR repository information of a D library (see DigGirMain).
+ *
+ * Usually only the namespace and the shared library are given: `DigGirInfo("Mylib", "libmylib.so")`, the version
+ * comes from `mixin DigNamespace!("Mylib", "1.0")`.
  *
  * Members:
- *   namespace = GIR namespace, the namespace of the exported types (see GObjectNamespace)
- *   nsVersion = Version of the GIR namespace ("1.0"), or null to use the version given to GObjectNamespace
+ *   namespace = GIR namespace, the namespace of the exported types (see DigNamespace)
  *   sharedLibrary = Name of the shared library which C, Python and other languages load ("libmylib.so"), can be
  *     changed with the `--shared-library` option of the program
  *   cIncludes = C headers to list in the GIR (optional), the first one is the name of the C header the program writes
  *     (default: the namespace in snake case, `mylib.h`)
  *   packages = pkg-config packages to list in the GIR (optional)
+ *   nsVersion = Version of the GIR namespace (optional): null uses the version given to DigNamespace, which it must
+ *     match if both are given
  */
-struct GirInfo
+struct DigGirInfo
 {
   string namespace; ///
-  string nsVersion; ///
   string sharedLibrary; ///
   string[] cIncludes; ///
   string[] packages; ///
+  string nsVersion; ///
 }
 
 /**
  * Adds a `main` function which writes the GIR file of the GObject types exported by the given modules: the
- * GObjectExport classes and the GInterfaceExport interfaces of the namespace of `info` (types of other namespaces are
- * skipped). Mix it in under `version (GidGir)` and build the library sources as an executable with that version.
+ * DigObjectExport classes and the DigInterfaceExport interfaces of the namespace of `info` (types of other namespaces
+ * are skipped). Mix it in under `version (DigGir)` and build the library sources as an executable with that version.
  *
  * The program writes `<Namespace>-<version>.gir` in the current directory. The version is the one of `info` or the
- * one given to GObjectNamespace (they must be the same if both are given). Types of other namespaces that the API uses
- * need the GIR version of their namespace: `mixin GObjectNamespace!("Widgets", "1.0");`. Options: `--gir FILE` writes another
- * file (`-` for the standard output), and `--shared-library NAME` changes the shared library name.
+ * one given to DigNamespace (they must be the same if both are given). Types of other namespaces that the API uses
+ * need the GIR version of their namespace: `mixin DigNamespace!("Widgets", "1.0");`. Options: `--gir FILE` writes
+ * another file (`-` for the standard output), and `--shared-library NAME` changes the shared library name.
  *
- * It also writes the C header of the types (`mylib.h`, the first header of `GirInfo.cIncludes` if given, which the GIR
- * lists as its C include): type macros (`MYLIB_TYPE_COUNTER`, `MYLIB_COUNTER()`, `MYLIB_IS_COUNTER()`, ...), the
+ * It also writes the C header of the types (`mylib.h`, the first header of `DigGirInfo.cIncludes` if given, which the
+ * GIR lists as its C include): type macros (`MYLIB_TYPE_COUNTER`, `MYLIB_COUNTER()`, `MYLIB_IS_COUNTER()`, ...), the
  * instance, class and interface structs, and the prototypes of the exported functions. `--header FILE` writes another
  * file (`-` for the standard output), `--no-header` writes none. The header includes `glib-object.h` and the headers of
  * the namespaces it uses: those of the giD bindings and `<namespace>.h` for other D namespaces.
  *
  * Params:
- *   info = GIR namespace, version and shared library name (see GirInfo)
+ *   info = GIR namespace, version and shared library name (see DigGirInfo)
  *   Modules = The D modules which declare the exported types
  *
  * Example:
@@ -70,34 +74,34 @@ struct GirInfo
  * module mylib;
  * public import mylib.counter;
  *
- * mixin GObjectNamespace!("Mylib", "1.0");
- * version (GidGir) mixin GObjectGirMain!(GirInfo("Mylib", null, "libmylib.so"), mylib.counter); // Version 1.0
+ * mixin DigNamespace!("Mylib", "1.0");
+ * version (DigGir) mixin DigGirMain!(DigGirInfo("Mylib", "libmylib.so"), mylib.counter); // Version 1.0
  * ---
  *
  * dub.json:
  * ---
  * "configurations": [
  *   { "name": "library", "targetType": "dynamicLibrary" },
- *   { "name": "gir", "targetType": "executable", "targetName": "mylib-gir", "versions": ["GidGir"] }
+ *   { "name": "gir", "targetType": "executable", "targetName": "mylib-gir", "versions": ["DigGir"] }
  * ]
  * ---
  *
  * Then `dub run -c gir` writes `Mylib-1.0.gir` and `mylib.h`, and
  * `g-ir-compiler Mylib-1.0.gir -o Mylib-1.0.typelib` compiles it.
  */
-mixin template GObjectGirMain(GirInfo info, Modules...)
+mixin template DigGirMain(DigGirInfo info, Modules...)
 {
   int main(string[] args)
   {
-    return imported!"gid.gobject2.dig_gir".girMain!(info, Modules)(args);
+    return imported!"gid.gobject2.dig_gir"._girMain!(info, Modules)(args);
   }
 }
 
 /**
- * The `main` of GObjectGirMain: parses the options and writes the GIR file.
+ * The `main` of DigGirMain: parses the options and writes the GIR file.
  * Returns: Exit status, 0 on success
  */
-int girMain(GirInfo info, Modules...)(string[] args)
+int _girMain(DigGirInfo info, Modules...)(string[] args)
 {
   import std.file : write;
   import std.getopt : defaultGetoptPrinter, getopt, GetOptException;
@@ -159,8 +163,8 @@ int girMain(GirInfo info, Modules...)(string[] args)
 }
 
 /**
- * GIR XML of the GObjectExport classes and GInterfaceExport interfaces of the namespace of info declared in the given
- * modules. The types are registered, so that the values GObject keeps (property flags and default values, signal
+ * GIR XML of the DigObjectExport classes and DigInterfaceExport interfaces of the namespace of info declared in the
+ * given modules. The types are registered, so that the values GObject keeps (property flags and default values, signal
  * flags) can be read.
  * Params:
  *   info = GIR namespace, version and shared library name
@@ -169,37 +173,37 @@ int girMain(GirInfo info, Modules...)(string[] args)
  * Returns: The XML
  * Throws: Exception with all the problems found (types which can't be described in GIR)
  */
-string girXml(GirInfo info, Modules...)(string sharedLibrary = null)
+string digGirXml(DigGirInfo info, Modules...)(string sharedLibrary = null)
 {
   return _girWrite!(info, Modules)(sharedLibrary).xml;
 }
 
 /**
- * C header of the GObjectExport classes and GInterfaceExport interfaces of the namespace of info declared in the given
- * modules (see girXml): type macros, instance, class and interface structs, get_type functions, constructors, methods,
- * functions and the invokers of the virtual methods.
+ * C header of the DigObjectExport classes and DigInterfaceExport interfaces of the namespace of info declared in the
+ * given modules (see digGirXml): type macros, instance, class and interface structs, get_type functions, constructors,
+ * methods, functions and the invokers of the virtual methods.
  * Params:
  *   info = GIR namespace, version and shared library name
  *   Modules = The D modules which declare the exported types
  * Returns: The header
  * Throws: Exception with all the problems found
  */
-string girHeader(GirInfo info, Modules...)()
+string digGirHeader(DigGirInfo info, Modules...)()
 {
   return _girWrite!(info, Modules)(null).header;
 }
 
-/// The GIR XML, the namespace version and the C header (see girXml and girHeader)
+/// The GIR XML, the namespace version and the C header (see digGirXml and digGirHeader)
 struct _GirOutput
 {
   string xml; ///
   string nsVersion; ///
   string header; /// C header
-  string headerName; /// Name of the C header (GirInfo.cIncludes[0] or <namespace>.h in snake case)
+  string headerName; /// Name of the C header (DigGirInfo.cIncludes[0] or <namespace>.h in snake case)
 }
 
 /// ditto
-_GirOutput _girWrite(GirInfo info, Modules...)(string sharedLibrary)
+_GirOutput _girWrite(DigGirInfo info, Modules...)(string sharedLibrary)
 {
   import std.algorithm : canFind, sort, uniq;
   import std.array : array, join;
@@ -217,20 +221,20 @@ _GirOutput _girWrite(GirInfo info, Modules...)(string sharedLibrary)
         _girInterface!(__traits(getMember, Mod, mem))(w);
     }
 
-  // Version: the one of info, or of the GObjectNamespace declaration of the types
+  // Version: the one of info, or of the DigNamespace declaration of the types
   auto declared = w.nsVersions.dup.sort.uniq.array;
   string nsVersion = info.nsVersion;
 
   if (declared.length > 1)
     w.errors ~= "the types of " ~ info.namespace ~ " have different GIR versions: " ~ declared.join(", ");
   else if (declared.length == 1 && nsVersion.length > 0 && declared[0] != nsVersion)
-    w.errors ~= "the GirInfo version " ~ nsVersion ~ " differs from the GIR version " ~ declared[0]
-      ~ " given to GObjectNamespace";
+    w.errors ~= "the DigGirInfo version " ~ nsVersion ~ " differs from the GIR version " ~ declared[0]
+      ~ " given to DigNamespace";
   else if (nsVersion.length == 0 && declared.length == 1)
     nsVersion = declared[0];
   else if (nsVersion.length == 0)
-    w.errors ~= "no GIR version: pass it to GirInfo or to GObjectNamespace (GObjectNamespace!(\"" ~ info.namespace
-      ~ "\", \"1.0\"))";
+    w.errors ~= "no GIR version: pass it to DigNamespace (DigNamespace!(\"" ~ info.namespace
+      ~ "\", \"1.0\")) or to DigGirInfo";
 
   if (w.errors.length > 0)
     throw new Exception("Can't write the GIR of " ~ info.namespace ~ ":\n  " ~ w.errors.join("\n  "));
@@ -278,7 +282,7 @@ _GirOutput _girWrite(GirInfo info, Modules...)(string sharedLibrary)
 /// State of the GIR writer
 struct _GirWriter
 {
-  GirInfo info; /// Repository information
+  DigGirInfo info; /// Repository information
   string[string] includes; /// Included namespaces and their versions
   string symbolPrefix; /// C symbol prefix of the namespace (from the types)
   string body; /// Content of the namespace element
@@ -288,7 +292,7 @@ struct _GirWriter
   string[][string] cHeaders; /// C headers of the included namespaces, by namespace (where known)
 }
 
-// 1 for a GObjectExport class of namespace ns, 2 for a GInterfaceExport interface, 0 otherwise
+// 1 for a DigObjectExport class of namespace ns, 2 for a DigInterfaceExport interface, 0 otherwise
 private template _girExportKind(alias Mod, string mem, string ns)
 {
   static if (!__traits(compiles, __traits(getMember, Mod, mem)) || !is(__traits(getMember, Mod, mem)))
@@ -340,7 +344,7 @@ private string _girGTypeName(GType t) nothrow
   return t ? _girStr(g_type_name(t)) : null;
 }
 
-// True if PT is a GObjectExport class or GInterfaceExport interface
+// True if PT is a DigObjectExport class or DigInterfaceExport interface
 private enum bool _girIsExported(PT) = __traits(compiles, PT._gidExportedAs) && is(PT._gidExportedAs == PT)
   && __traits(compiles, PT._gidExportNs);
 
@@ -353,10 +357,10 @@ private string _girRefName(PT)(ref _GirWriter w, string where)
     if (PT._gidExportNs == w.info.namespace)
       return PT._gidExportName;
 
-    // Type of another D namespace: included with the version of its GObjectNamespace declaration
+    // Type of another D namespace: included with the version of its DigNamespace declaration
     if (PT._gidExportNsVersion.length == 0)
       w.errors ~= where ~ ": type " ~ PT.stringof ~ " is in namespace " ~ PT._gidExportNs ~ ", which has no GIR version"
-        ~ " (pass it to GObjectNamespace: GObjectNamespace!(\"" ~ PT._gidExportNs ~ "\", \"1.0\"))";
+        ~ " (pass it to DigNamespace: DigNamespace!(\"" ~ PT._gidExportNs ~ "\", \"1.0\"))";
     else
       w.includes[PT._gidExportNs] = PT._gidExportNsVersion;
 
@@ -378,7 +382,7 @@ private string _girRefName(PT)(ref _GirWriter w, string where)
   else
   {
     w.errors ~= where ~ ": type " ~ PT.stringof ~ " can't be described in GIR (use a binding type, or a type with"
-      ~ " GObjectExport or GInterfaceExport)";
+      ~ " DigObjectExport or DigInterfaceExport)";
     return "gpointer";
   }
 }
@@ -508,7 +512,7 @@ private string _girExportParams(T, alias fn)(ref _GirWriter w, bool instance, st
   static foreach (i, PT; P)
   {{
     enum dir = _dParamDir!(fn, i);
-    enum nullable = _dParamHas!(fn, i, gNullable);
+    enum nullable = _dParamHas!(fn, i, digNullable);
     string transfer = "none";
 
     static if (dir != 0)
@@ -535,19 +539,19 @@ private string _girExportMethod(T, _DExportMethod m)(ref _GirWriter w, string in
   string transfer = "none";
 
   static if (m.kind == _DExportKind.Constructor)
-    transfer = "full"; // @gConstructor wrappers return a full reference, also for GInitiallyUnowned types
+    transfer = "full"; // @digConstructor wrappers return a full reference, also for GInitiallyUnowned types
   else static if (_girOwned!R)
-    transfer = _dHasUda!(fn, gTransfer) && _dUdaValue!(fn, gTransfer).ownership == GidOwnership.None ? "none"
+    transfer = _dHasUda!(fn, digTransfer) && _dUdaValue!(fn, digTransfer).ownership == GidOwnership.None ? "none"
       : "full";
 
   return indent ~ `<` ~ elem ~ ` name="` ~ m.name ~ `" c:identifier="` ~ T._gidExportSymbolBase ~ "_" ~ m.name ~ `"`
     ~ (m.throws ? ` throws="1"` : "") ~ ">\n"
-    ~ _girReturn!R(w, transfer, _dHasUda!(fn, gNullable), where, indent ~ "  ")
+    ~ _girReturn!R(w, transfer, _dHasUda!(fn, digNullable), where, indent ~ "  ")
     ~ _girExportParams!(T, fn)(w, m.kind == _DExportKind.Method, where, indent ~ "  ")
     ~ indent ~ "</" ~ elem ~ ">\n";
 }
 
-// Parameters of a @gVirtual method (strings and objects are not owned by the callee)
+// Parameters of a @digVirtual method (strings and objects are not owned by the callee)
 private string _girVfuncParams(T, string mem)(ref _GirWriter w, string selfElem, string where, string indent)
 {
   alias fn = _dVirtualFn!(T, mem);
@@ -560,7 +564,7 @@ private string _girVfuncParams(T, string mem)(ref _GirWriter w, string selfElem,
   return indent ~ "<parameters>\n" ~ s ~ indent ~ "</parameters>\n";
 }
 
-// <virtual-method>, the invoker <method> and the class struct <field> of the @gVirtual methods of T
+// <virtual-method>, the invoker <method> and the class struct <field> of the @digVirtual methods of T
 private void _girVfuncs(T)(ref _GirWriter w, ref string vmethods, ref string invokers, ref string fields)
 {
   static foreach (mem; _dVfuncMembers!T)
@@ -732,7 +736,7 @@ private string _girTypeStructElem(PT)(ref _GirWriter w, string where)
   }
   else
   {
-    w.errors ~= where ~ ": parent type " ~ PT.stringof ~ " must be a binding type or use GObjectExport";
+    w.errors ~= where ~ ": parent type " ~ PT.stringof ~ " must be a binding type or use DigObjectExport";
     return `<type name="gpointer"/>`;
   }
 }
@@ -1043,7 +1047,7 @@ package string _girHeader(string xml, string headerName, string[] includes)
     guard ~= isAlphaNum(c) ? asciiUpper(c) : '_';
 
   string s = "/* " ~ headerName ~ ": C API of the " ~ ns.attr("name") ~ " " ~ ns.attr("version")
-    ~ " GObject types, generated by giD (GObjectGirMain), do not edit */\n\n#ifndef " ~ guard ~ "\n#define " ~ guard
+    ~ " GObject types, generated by giD (DigGirMain), do not edit */\n\n#ifndef " ~ guard ~ "\n#define " ~ guard
     ~ "\n\n";
 
   foreach (h; includes)

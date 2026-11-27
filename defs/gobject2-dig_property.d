@@ -3,7 +3,7 @@
 //!inhibit init funcs imports
 
 /**
- * `@gProperty` and the helpers that install GObject properties on a D class (see GObjectSubclass).
+ * `@digProperty` and the helpers that install GObject properties on a D class (see DigSubclass).
  */
 import std.traits : Parameters, ReturnType, hasUDA;
 
@@ -13,14 +13,14 @@ import gid.gobject2.c.functions;
 import gid.gobject2.c.types;
 
 /**
- * Declares a GObject property on a field or a getter/setter of a class that uses GObjectSubclass or GObjectExport.
+ * Declares a GObject property on a field or a getter/setter of a class that uses DigSubclass or DigObjectExport.
  *
- * Use `@gProperty` on a field (the field initializer is the default value) or on a getter and/or setter of the same
+ * Use `@digProperty` on a field (the field initializer is the default value) or on a getter and/or setter of the same
  * name. The GObject name is the D name written in kebab-case (`myValue` becomes `my-value`), unless you pass a name.
  * Pass `ParamFlags` for construct or construct-only. For a combination of name, flags, and a GType name (needed for
- * some enums and flags), use `@(gProperty.create(...))`.
+ * some enums and flags), use `@(digProperty.create(...))`.
  *
- * A set notifies only when the value changes. Add `@gNotifyAlways` (or `notifyAlways: true` in `create`) to notify on
+ * A set notifies only when the value changes. Add `@digNotifyAlways` (or `notifyAlways: true` in `create`) to notify on
  * every set, as GObject does by default. Pass `ParamFlags.ExplicitNotify` to handle notify yourself with `notify()`.
  *
  * Params:
@@ -30,33 +30,33 @@ import gid.gobject2.c.types;
  *   flags = Property flags (`ParamFlags.Readable`, `Writable`, `Construct`, `ConstructOnly`, `ExplicitNotify`,
  *     ...), or 0 to derive readable/writable from the member
  *   typeName = GType name for enum and flags properties that do not provide `_getGType`, or null
- *   notifyAlways = If true, notify on every set (same as `@gNotifyAlways`)
+ *   notifyAlways = If true, notify on every set (same as `@digNotifyAlways`)
  *
  * Example:
  * ---
  * class Foo : ObjectWrap
  * {
- *   mixin GObjectSubclass;
+ *   mixin DigSubclass;
  *
- *   @gProperty int count = 1;
- *   @gProperty("full-name") string name;
- *   @gProperty @gNotifyAlways int ticks;
- *   @gProperty(ParamFlags.ExplicitNotify) int quiet;
+ *   @digProperty int count = 1;
+ *   @digProperty("full-name") string name;
+ *   @digProperty @digNotifyAlways int ticks;
+ *   @digProperty(ParamFlags.ExplicitNotify) int quiet;
  *
  *   private int _level;
- *   @gProperty @property int level() { return _level; }
+ *   @digProperty @property int level() { return _level; }
  *   @property int level(int v) { _level = v; return v; }
  * }
  * ---
  */
-struct gProperty
+struct digProperty
 {
   string name; /// GObject property name, or null to derive one from the D name
   string nick; /// Short display name, or null to use the property name
   string blurb; /// Description, or null
   GParamFlags flags = cast(GParamFlags)0; /// Flags, or 0 to derive readable/writable from the member
   string typeName; /// GType name for enum and flags types without `_getGType`
-  bool notifyAlways; /// If true, notify on every set (same as `@gNotifyAlways`)
+  bool notifyAlways; /// If true, notify on every set (same as `@digNotifyAlways`)
 
   this(string name, string nick = null, string blurb = null)
   {
@@ -71,11 +71,11 @@ struct gProperty
   }
 
   /// Build a property UDA with any combination of fields (for typeName, flags, name, and notifyAlways together).
-  static gProperty create(string name = null, string nick = null, string blurb = null,
+  static digProperty create(string name = null, string nick = null, string blurb = null,
     GParamFlags flags = cast(GParamFlags)0, string typeName = null,
     bool notifyAlways = false)
   {
-    gProperty p;
+    digProperty p;
     p.name = name;
     p.nick = nick;
     p.blurb = blurb;
@@ -87,33 +87,33 @@ struct gProperty
 }
 
 /**
- * Notify on every set of a `@gProperty` member, including when the value does not change (GObject's default).
+ * Notify on every set of a `@digProperty` member, including when the value does not change (GObject's default).
  */
-struct gNotifyAlways {}
+struct digNotifyAlways {}
 
 
-// True if alias member is marked @gProperty or @gProperty(...)
+// True if alias member is marked @digProperty or @digProperty(...)
 private template _hasGPropertyUDA(alias member)
 {
-  enum _hasGPropertyUDA = hasUDA!(member, gProperty);
+  enum _hasGPropertyUDA = hasUDA!(member, digProperty);
 }
 
-// @gProperty value of a member (init if the attribute has no arguments)
-private static gProperty _gPropertyOf(alias member)() pure nothrow
+// @digProperty value of a member (init if the attribute has no arguments)
+private static digProperty _gPropertyOf(alias member)() pure nothrow
 {
   static foreach (attr; __traits(getAttributes, member))
   {
-    static if (is(typeof(attr) == gProperty))
+    static if (is(typeof(attr) == digProperty))
       return attr;
-    else static if (is(attr == gProperty))
-      return gProperty.init;
+    else static if (is(attr == digProperty))
+      return digProperty.init;
   }
 
-  return gProperty.init;
+  return digProperty.init;
 }
 
-// True if T declares a @gProperty field or function named mem, or D @property accessors exported by
-// GidExport.Properties
+// True if T declares a @digProperty field or function named mem, or D @property accessors exported by
+// DigExportFlags.Properties
 package template _isDPropertyMember(T, string mem)
 {
   static if (mem == "this" || mem.length == 0)
@@ -124,7 +124,7 @@ package template _isDPropertyMember(T, string mem)
     enum _isDPropertyMember = imported!"gid.gobject2.dig_method"._dIsAutoPropertyMember!(T, mem);
 }
 
-// True if T declares a @gProperty field or function named mem
+// True if T declares a @digProperty field or function named mem
 private template _isDExplicitPropertyMember(T, string mem)
 {
   static if (mem == "this" || mem.length == 0)
@@ -141,8 +141,8 @@ private template _isDExplicitPropertyMember(T, string mem)
     enum _isDExplicitPropertyMember = false;
 }
 
-// Combined @gProperty of a member (first annotated overload or the field)
-package static gProperty _dPropertyUDA(T, string mem)() pure nothrow
+// Combined @digProperty of a member (first annotated overload or the field)
+package static digProperty _dPropertyUDA(T, string mem)() pure nothrow
 {
   static if (__traits(compiles, __traits(getOverloads, T, mem, true))
       && __traits(getOverloads, T, mem, true).length > 0)
@@ -156,7 +156,7 @@ package static gProperty _dPropertyUDA(T, string mem)() pure nothrow
   else
     return _gPropertyOf!(__traits(getMember, T, mem));
 
-  return gProperty.init;
+  return digProperty.init;
 }
 
 // Field, readable property, or writable property
@@ -263,11 +263,11 @@ package template _dPropertyType(T, string mem)
     alias _dPropertyType = _dPropertySetterType!(T, mem);
 }
 
-// True if member is marked @gNotifyAlways or gProperty.notifyAlways
+// True if member is marked @digNotifyAlways or digProperty.notifyAlways
 private template _dMemberHasNotifyAlways(alias member)
 {
-  enum _dMemberHasNotifyAlways = hasUDA!(member, gNotifyAlways)
-    || (hasUDA!(member, gProperty) && _gPropertyOf!member.notifyAlways);
+  enum _dMemberHasNotifyAlways = hasUDA!(member, digNotifyAlways)
+    || (hasUDA!(member, digProperty) && _gPropertyOf!member.notifyAlways);
 }
 
 private template _dOverloadHasNotifyAlways(T, fns...)
@@ -402,8 +402,8 @@ private static GType _dPropertyValueGType(T, string mem)()
   }
   else
   {
-    static assert(0, "Unsupported @gProperty type " ~ PT.stringof ~ " on " ~ T.stringof ~ "." ~ mem
-      ~ (is(PT == enum) ? `, pass typeName to @gProperty or provide ` ~ PT.stringof ~ `._getGType` : ""));
+    static assert(0, "Unsupported @digProperty type " ~ PT.stringof ~ " on " ~ T.stringof ~ "." ~ mem
+      ~ (is(PT == enum) ? `, pass typeName to @digProperty or provide ` ~ PT.stringof ~ `._getGType` : ""));
   }
 }
 
@@ -479,7 +479,7 @@ private static GParamSpec* _dPropertyCreateSpec(T, string mem)()
   }
   else
   {
-    static assert(0, "Unsupported @gProperty type " ~ PT.stringof ~ " on " ~ T.stringof ~ "." ~ mem);
+    static assert(0, "Unsupported @digProperty type " ~ PT.stringof ~ " on " ~ T.stringof ~ "." ~ mem);
   }
 }
 
@@ -642,7 +642,7 @@ private template _dClassHasProperties(T, members...)
 }
 
 /**
- * Install @gProperty members of T on its GObject class (see GObjectSubclass). No-op if T has none.
+ * Install @digProperty members of T on its GObject class (see DigSubclass). No-op if T has none.
  */
 package static void _installDProperties(T)(void* klass) nothrow
 {

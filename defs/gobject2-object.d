@@ -50,10 +50,10 @@ private __gshared void*[][GType] gtypeOwnerLibs; // Cache of the libraries which
 
 /**
  * String mixin that used to add a constructor to classes derived from ObjectWrap. No longer needed: derive from
- * ObjectWrap, call `super()`, and add `mixin GObjectSubclass;` if the class should have its own GObject type.
+ * ObjectWrap, call `super()`, and add `mixin DigSubclass;` if the class should have its own GObject type.
  * Returns: A string to use with mixin() in a class derived from ObjectWrap.
  */
-deprecated("objectMixin is no longer needed: derive from ObjectWrap and call super(), optionally with mixin GObjectSubclass")
+deprecated("objectMixin is no longer needed: derive from ObjectWrap and call super(), optionally with mixin DigSubclass")
 string objectMixin() nothrow
 {
   return
@@ -67,9 +67,9 @@ string objectMixin() nothrow
 /**
  * Attribute of the interface vfunc methods generated in interface mixin templates (such as `ListModelT`). A vfunc
  * method resolved through a D class without it is an override or implementation of the D class, which is installed
- * in the interface structure of its GType (see GObjectSubclass). Not for use in D classes.
+ * in the interface structure of its GType (see DigSubclass). Not for use in D classes.
  */
-struct GidIfaceVfunc {}
+struct _gidIfaceVfunc {}
 
 
 class ObjectWrap : GidWrap
@@ -82,7 +82,7 @@ class ObjectWrap : GidWrap
   /**
    * Create a GObject of the given type and wrap it.
    *
-   * Classes derived from ObjectWrap should call `super()` instead. If the class uses GObjectSubclass, passing a type
+   * Classes derived from ObjectWrap should call `super()` instead. If the class uses DigSubclass, passing a type
    * that is not the class's own type (or a type derived from it) is a critical error.
    * Params:
    *   type = The GType of the GObject to create
@@ -94,14 +94,14 @@ class ObjectWrap : GidWrap
       return cast(void*)&ObjectWrap._dSubclassGType;
     }
 
-    // Only call _dSubclassGType for GObjectSubclass classes (registers the GType of the D class)
+    // Only call _dSubclassGType for DigSubclass classes (registers the GType of the D class)
     if (cast(void*)(&this._dSubclassGType).funcptr !is baseDSubclassGType)
     {
       auto dType = _dSubclassGType;
 
       if (dType && type != dType && !g_type_is_a(type, dType))
         g_log("Gid", GLogLevelFlags.LevelCritical, "%s: ObjectWrap.this(GType) called with GType %s by a class using"
-          ~ " GObjectSubclass, use super() instead", g_type_name(dType), g_type_name(type));
+          ~ " DigSubclass, use super() instead", g_type_name(dType), g_type_name(type));
     }
 
     this(createGObject(type), Yes.Take);
@@ -120,7 +120,7 @@ class ObjectWrap : GidWrap
   }
 
   /**
-   * Constructor for D subclasses. Creates a GObject of the class's type (the type registered by GObjectSubclass, or
+   * Constructor for D subclasses. Creates a GObject of the class's type (the type registered by DigSubclass, or
    * the type of the GObject class being derived from).
    */
   protected this() nothrow
@@ -186,7 +186,7 @@ class ObjectWrap : GidWrap
    * Bind a C GObject to this D object with qdata and a toggle reference, without changing the caller's reference.
    *
    * A C instance can have a second D object, of a D class which isn't related to the first: an instance of a type
-   * exported by a D library (GObjectExport) has the D object of the library, and a D program using the library
+   * exported by a D library (DigObjectExport) has the D object of the library, and a D program using the library
    * through its GIR binding needs an object of the binding class (or of its own D subclass of it). The first D object
    * is the primary one, it holds the toggle reference and is found with qdata. The secondary one holds no reference
    * and isn't added to the GC roots. The two refer to each other: the secondary keeps the primary alive (and so the C
@@ -232,8 +232,8 @@ class ObjectWrap : GidWrap
   private static GType dSubclassAdoptType; // GType of dSubclassAdopt
 
   /**
-   * GType registered for the D class by the GObjectSubclass mixin, used by constructors to create the C instance.
-   * Returns: The D subclass GType or 0 if the class does not use the GObjectSubclass mixin
+   * GType registered for the D class by the DigSubclass mixin, used by constructors to create the C instance.
+   * Returns: The D subclass GType or 0 if the class does not use the DigSubclass mixin
    */
   protected GType _dSubclassGType() nothrow
   {
@@ -241,7 +241,7 @@ class ObjectWrap : GidWrap
   }
 
   /**
-   * true if the class uses GObjectSubclass (or GObjectExport), even if GType registration failed.
+   * true if the class uses DigSubclass (or DigObjectExport), even if GType registration failed.
    * Returns: true if the class has its own D subclass GType
    */
   protected bool _usesDSubclassGType() nothrow
@@ -263,7 +263,7 @@ class ObjectWrap : GidWrap
   {
     if (!type)
     {
-      if (_usesDSubclassGType) // GObjectSubclass: type 0 means registration failed
+      if (_usesDSubclassGType) // DigSubclass: type 0 means registration failed
       {
         import std.string : toStringz;
         g_log("Gid", GLogLevelFlags.LevelCritical, "Can't create %s: GType registration failed",
@@ -546,7 +546,7 @@ class ObjectWrap : GidWrap
   /**
    * Flag a GType as registered for a D subclass, so that vfunc methods chain up to the C implementations of its
    * nearest ancestor type which is not a D subclass type (see _vfuncClass). Called by GType registration of D
-   * subclasses (see GObjectSubclass).
+   * subclasses (see DigSubclass).
    * Params:
    *   gtype = The GType registered for a D subclass
    *   dClass = The D class of the GType, used to create D objects for unbound instances (see _getDObject)
@@ -719,7 +719,7 @@ class ObjectWrap : GidWrap
       return null;
     }
 
-    static if (is(T == interface) && is(T._gidDInterfaceOf == T)) // D-defined interface (see GInterfaceDef)
+    static if (is(T == interface) && is(T._gidDInterfaceOf == T)) // D-defined interface (see DigInterface)
     {
       return cast(T)new imported!"gid.gobject2.dig_iface"._DIfaceProxy!T(cptr, take);
     }
@@ -953,7 +953,7 @@ class ObjectWrap : GidWrap
             // Probe objects are freed without running destructors, which could have side effects (D subclasses)
             scope(exit) GC.free(cast(void*)obj);
 
-            if (cast(void*)(&obj._dSubclassGType).funcptr !is cast(void*)&ObjectWrap._dSubclassGType) // GObjectSubclass GTypes store their D class
+            if (cast(void*)(&obj._dSubclassGType).funcptr !is cast(void*)&ObjectWrap._dSubclassGType) // DigSubclass GTypes store their D class
               continue;
 
             ObjectWrap baseObj;
