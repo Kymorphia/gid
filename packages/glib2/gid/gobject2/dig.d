@@ -171,27 +171,30 @@ mixin template _GObjectSignalMembers(T, string mem)
 *
 * For example, `mixin DigNamespace!("Mylib");` names types `MylibFoo` and C functions `mylib_foo_...`.
 *
-* After the namespace you can pass, in any order: the GIR version, the C function prefix, DigExportFlags flags and a
-* DigSkip mode. A string that starts with a digit is the version ("1.0"), another string is the prefix. The version is
-* needed when the types are used by the GIR of another namespace (see DigGirMain). The flags and mode are the
-* defaults of the DigObjectExport classes that see this declaration; a class that passes its own DigExportFlags flags
-* or DigSkip mode replaces them.
+* After the namespace you can pass, in any order: the GIR version, the C function prefix, the C header name,
+* DigExportFlags flags and a DigSkip mode. A string that starts with a digit is the version ("1.0"), a string with
+* a '.' or '/' is the header ("mylib.h", "foo/mylib.h"), another string is the prefix. The version is needed when
+* the types are used by the GIR of another namespace (see DigGirMain). The header is the file the gir program writes
+* and the name other D libraries include; the default is the namespace in snake case (`mylib.h`). The flags and mode
+* are the defaults of the DigObjectExport classes that see this declaration; a class that passes its own
+* DigExportFlags flags or DigSkip mode replaces them.
 *
 * Params:
 *   ns = Namespace ("Mylib")
 *   Options = GIR version ("1.0"), C function prefix (null to derive one from the namespace: "MyLib" becomes
-*     "my_lib"; pass "mylib" if that is what you want), DigExportFlags flags, DigSkip mode
+*     "my_lib"; pass "mylib" if that is what you want), C header ("foo/mylib.h"), DigExportFlags flags, DigSkip mode
 *
 * Example:
 * ---
 * mixin DigNamespace!("Mylib");
 * mixin DigNamespace!("Mylib", "1.0"); // With the GIR version
+* mixin DigNamespace!("Mylib", "1.0", "foo/mylib.h"); // And a C header name
 * mixin DigNamespace!("MyLib", "1.0", "mylib", DigExportFlags.All | DigExportFlags.Throws, DigSkip.Error); // Or more
 * ---
 */
 mixin template DigNamespace(string ns, Options...)
 {
-  private enum _gidNamespaceOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("DigNamespace", 2,
+  private enum _gidNamespaceOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("DigNamespace", 3,
   Options);
   static assert(_gidNamespaceOptions.error is null, _gidNamespaceOptions.error);
 
@@ -216,6 +219,10 @@ mixin template DigNamespace(string ns, Options...)
 
   /// Default DigSkip mode of exported types
   enum imported!"gid.gobject2.dig_method".DigSkip _gidNamespaceExportSkip = _gidNamespaceOptions.skip;
+
+  /// C header of the namespace (the file the gir program writes and other D libraries include)
+  enum string _gidNamespaceHeader = _gidNamespaceStrings.header.length > 0 ? _gidNamespaceStrings.header
+  : imported!"gid.gobject2.dig"._snakeCaseName(ns) ~ ".h";
 }
 
 /**
@@ -372,6 +379,13 @@ mixin template _GObjectExportNames(string ns, string name, string mixinName)
   enum string _gidExportNsVersion = _gidNamespaceVersion;
   else
     enum string _gidExportNsVersion = null;
+
+  /// C header of the namespace: the one declared with DigNamespace, otherwise the namespace in snake case
+  static if (__traits(compiles, _gidNamespace) && __traits(compiles, _gidNamespaceHeader)
+    && _gidExportNs == _gidNamespace)
+  enum string _gidExportNsHeader = _gidNamespaceHeader;
+  else
+    enum string _gidExportNsHeader = imported!"gid.gobject2.dig"._snakeCaseName(_gidExportNs) ~ ".h";
 
   /// Type name without the namespace
   enum string _gidExportName = name.length > 0 ? name : __traits(identifier, typeof(this));
@@ -601,17 +615,19 @@ struct _DNamespaceStrings
 {
   string prefix; /// C symbol prefix, or null
   string nsVersion; /// GIR version, or null
+  string header; /// C header, or null
   string error; /// Problem, or null
 }
 
 /**
 * Sort the string options of DigNamespace: a string starting with a digit is the GIR version (digits separated by
-* dots, "1.0"), another one the C symbol prefix. null is the default symbol prefix.
+* dots, "1.0"), a string with a '.' or '/' is the C header ("mylib.h"), another one the C symbol prefix. null is
+* the default symbol prefix.
 */
 static _DNamespaceStrings _dNamespaceStrings(string[] strings) pure nothrow
 {
   _DNamespaceStrings r;
-  bool hasPrefix, hasVersion;
+  bool hasPrefix, hasVersion, hasHeader;
 
   foreach (s; strings)
   {
@@ -625,10 +641,21 @@ static _DNamespaceStrings _dNamespaceStrings(string[] strings) pure nothrow
       hasVersion = true;
       r.nsVersion = s;
     }
+    else if (s.length > 0 && _looksLikeCHeader(s))
+    {
+      if (hasHeader)
+        r.error = "DigNamespace: more than one C header";
+      else if (!_isValidCHeader(s))
+      r.error = "DigNamespace: invalid C header \"" ~ s
+      ~ "\" (use a relative path ending in .h, such as \"mylib.h\" or \"foo/mylib.h\")";
+
+      hasHeader = true;
+      r.header = s;
+    }
     else
     {
       if (hasPrefix)
-        r.error = "DigNamespace: more than one C symbol prefix (a GIR version starts with a digit)";
+        r.error = "DigNamespace: more than one C symbol prefix (a GIR version starts with a digit, a header has '.' or '/')";
       else if (s.length > 0 && !_isValidSymbolPrefix(s))
       r.error = "DigNamespace: invalid C symbol prefix \"" ~ s ~ "\"";
 
@@ -640,9 +667,6 @@ static _DNamespaceStrings _dNamespaceStrings(string[] strings) pure nothrow
   return r;
 }
 
-/**
-* Check a GIR namespace version: digits separated by single dots ("1.0", "2").
-*/
 static bool _isValidGirVersion(string v) pure nothrow
 {
   if (v.length == 0 || v[0] == '.' || v[$ - 1] == '.')
@@ -670,6 +694,42 @@ static bool _isValidSymbolPrefix(string prefix) pure nothrow
   foreach (char c; prefix)
     if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_'))
     return false;
+
+  return true;
+}
+
+/**
+* True if a DigNamespace string option looks like a C header (contains '.' or '/'), not a symbol prefix.
+*/
+static bool _looksLikeCHeader(string s) pure nothrow
+{
+  foreach (char c; s)
+    if (c == '.' || c == '/')
+    return true;
+
+  return false;
+}
+
+/**
+* Check a C header path (see DigNamespace): a relative path ending in ".h", with letters, digits, '_', '-',
+* '.' and '/'. No leading slash, no ".." or "//".
+*/
+static bool _isValidCHeader(string name) pure nothrow
+{
+  if (name.length < 3 || name[0] == '/' || name[0] == '.' || name[$ - 2 .. $] != ".h")
+    return false;
+
+  foreach (i, char c; name)
+  {
+    auto ok = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
+    || c == '_' || c == '-' || c == '.' || c == '/';
+    if (!ok)
+      return false;
+    if (c == '/' && (i == 0 || name[i - 1] == '/'))
+      return false;
+    if (c == '.' && i > 0 && name[i - 1] == '.')
+      return false;
+  }
 
   return true;
 }

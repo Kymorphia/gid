@@ -34,8 +34,8 @@ import gid.gobject2.dig_iface : _isDInterface;
 *   namespace = GIR namespace, the namespace of the exported types (see DigNamespace)
 *   sharedLibrary = Name of the shared library which C, Python and other languages load ("libmylib.so"), can be
 *     changed with the `--shared-library` option of the program
-*   cIncludes = C headers to list in the GIR (optional), the first one is the name of the C header the program writes
-*     (default: the namespace in snake case, `mylib.h`)
+*   cIncludes = Extra C headers to list in the GIR (optional). The header the program writes is the one given to
+*     DigNamespace, or the namespace in snake case (`mylib.h`)
 *   packages = pkg-config packages to list in the GIR (optional)
 *   nsVersion = Version of the GIR namespace (optional): null uses the version given to DigNamespace, which it must
 *     match if both are given
@@ -59,11 +59,12 @@ struct DigGirInfo
 * need the GIR version of their namespace: `mixin DigNamespace!("Widgets", "1.0");`. Options: `--gir FILE` writes
 * another file (`-` for the standard output), and `--shared-library NAME` changes the shared library name.
 *
-* It also writes the C header of the types (`mylib.h`, the first header of `DigGirInfo.cIncludes` if given, which the
-* GIR lists as its C include): type macros (`MYLIB_TYPE_COUNTER`, `MYLIB_COUNTER()`, `MYLIB_IS_COUNTER()`, ...), the
-* instance, class and interface structs, and the prototypes of the exported functions. `--header FILE` writes another
-* file (`-` for the standard output), `--no-header` writes none. The header includes `glib-object.h` and the headers of
-* the namespaces it uses: those of the giD bindings and `<namespace>.h` for other D namespaces.
+* It also writes the C header of the types (`mylib.h`, or the name given to DigNamespace, which the GIR lists as
+* its C include): type macros (`MYLIB_TYPE_COUNTER`, `MYLIB_COUNTER()`, `MYLIB_IS_COUNTER()`, ...), the instance,
+* class and interface structs, and the prototypes of the exported functions. `--header FILE` writes the header to
+* another file (`-` for the standard output) without changing the include name, `--no-header` writes none. The header
+* includes `glib-object.h` and the headers of the namespaces it uses: those of the giD bindings and the header given
+* to DigNamespace for other D namespaces.
 *
 * Params:
 *   info = GIR namespace, version and shared library name (see DigGirInfo)
@@ -200,7 +201,7 @@ struct _GirOutput
   string xml; ///
   string nsVersion; ///
   string header; /// C header
-  string headerName; /// Name of the C header (DigGirInfo.cIncludes[0] or <namespace>.h in snake case)
+  string headerName; /// Name of the C header (DigNamespace, or <namespace>.h in snake case)
 }
 
 /// ditto
@@ -237,6 +238,10 @@ _GirOutput _girWrite(DigGirInfo info, Modules...)(string sharedLibrary)
   w.errors ~= "no GIR version: pass it to DigNamespace (DigNamespace!(\"" ~ info.namespace
   ~ "\", \"1.0\")) or to DigGirInfo";
 
+  auto declaredHeaders = w.headers.dup.sort.uniq.array;
+  if (declaredHeaders.length > 1)
+    w.errors ~= "the types of " ~ info.namespace ~ " have different C headers: " ~ declaredHeaders.join(", ");
+
   if (w.errors.length > 0)
     throw new Exception("Can't write the GIR of " ~ info.namespace ~ ":\n  " ~ w.errors.join("\n  "));
 
@@ -251,10 +256,11 @@ _GirOutput _girWrite(DigGirInfo info, Modules...)(string sharedLibrary)
   foreach (p; info.packages)
     xml ~= "  <package name=\"" ~ _girEsc(p) ~ "\"/>\n";
 
-  // The generated header, or the headers of info
-  string headerName = info.cIncludes.length > 0 ? info.cIncludes[0] : _girDefaultHeader(info.namespace);
+  string headerName = declaredHeaders.length == 1 ? declaredHeaders[0] : _girDefaultHeader(info.namespace);
 
-  foreach (h; info.cIncludes.length > 0 ? info.cIncludes : [headerName])
+  xml ~= "  <c:include name=\"" ~ _girEsc(headerName) ~ "\"/>\n";
+  foreach (h; info.cIncludes)
+    if (h != headerName)
     xml ~= "  <c:include name=\"" ~ _girEsc(h) ~ "\"/>\n";
 
   xml ~= "  <namespace name=\"" ~ _girEsc(info.namespace) ~ "\" version=\"" ~ _girEsc(nsVersion)
@@ -273,7 +279,7 @@ _GirOutput _girWrite(DigGirInfo info, Modules...)(string sharedLibrary)
     if (!includes.canFind(h))
     includes ~= h;
 
-  foreach (h; info.cIncludes.length > 1 ? info.cIncludes[1 .. $] : null)
+  foreach (h; info.cIncludes)
     if (!includes.canFind(h))
     includes ~= h;
 
@@ -291,6 +297,7 @@ struct _GirWriter
   bool[string] done; /// Types written
   string[] nsVersions; /// GIR versions declared for the types written
   string[][string] cHeaders; /// C headers of the included namespaces, by namespace (where known)
+  string[] headers; /// C header names declared for the types written
 }
 
 // 1 for a DigObjectExport class of namespace ns, 2 for a DigInterfaceExport interface, 0 otherwise
@@ -365,7 +372,7 @@ private string _girRefName(PT)(ref _GirWriter w, string where)
     else
       w.includes[PT._gidExportNs] = PT._gidExportNsVersion;
 
-    w.cHeaders[PT._gidExportNs] = [_girDefaultHeader(PT._gidExportNs)];
+    w.cHeaders[PT._gidExportNs] = [PT._gidExportNsHeader];
     return PT._gidExportNs ~ "." ~ PT._gidExportName;
   }
   else static if (_dIsBindingType!PT)
@@ -760,6 +767,9 @@ private void _girClass(T)(ref _GirWriter w)
   if (T._gidExportNsVersion.length > 0)
     w.nsVersions ~= T._gidExportNsVersion;
 
+  if (T._gidExportNsHeader.length > 0)
+    w.headers ~= T._gidExportNsHeader;
+
   auto gtype = T._getGType();
 
   if (!gtype)
@@ -833,6 +843,9 @@ private void _girInterface(I)(ref _GirWriter w)
 
   if (I._gidExportNsVersion.length > 0)
     w.nsVersions ~= I._gidExportNsVersion;
+
+  if (I._gidExportNsHeader.length > 0)
+    w.headers ~= I._gidExportNsHeader;
 
   if (!I._getGType())
   {
