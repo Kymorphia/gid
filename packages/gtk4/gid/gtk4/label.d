@@ -826,7 +826,7 @@ class Label : gid.gtk4.widget.Widget, gid.gtk4.accessible_hypertext.AccessibleHy
   */
   this(string str = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, str !is null), Yes.Take);
     }

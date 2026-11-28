@@ -48,9 +48,9 @@ template ActionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncDoAction`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncDoAction(int i)
   {
     auto _klass = cast(AtkActionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.action.Action._getGType);
@@ -75,7 +75,7 @@ template ActionT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncActionGetDescription(int i)
   {
     auto _klass = cast(AtkActionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.action.Action._getGType);
@@ -122,7 +122,7 @@ template ActionT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetKeybinding(int i)
   {
     auto _klass = cast(AtkActionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.action.Action._getGType);
@@ -148,7 +148,7 @@ template ActionT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetLocalizedName(int i)
   {
     auto _klass = cast(AtkActionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.action.Action._getGType);
@@ -171,9 +171,9 @@ template ActionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetNActions`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetNActions()
   {
     auto _klass = cast(AtkActionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.action.Action._getGType);
@@ -211,7 +211,7 @@ template ActionT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncActionGetName(int i)
   {
     auto _klass = cast(AtkActionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.action.Action._getGType);
@@ -235,9 +235,9 @@ template ActionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActionSetDescription`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncActionSetDescription(int i, string desc)
   {
     auto _klass = cast(AtkActionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.action.Action._getGType);
@@ -393,11 +393,11 @@ template ActionT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.atk1.action.Action (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_atk1_action_Action(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDoAction", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetDescription", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetKeybinding", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetLocalizedName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNActions", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionSetDescription", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_atk1_action_Action(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDoAction", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetDescription", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetKeybinding", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetLocalizedName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNActions", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionSetDescription", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.atk1.action.Action vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -405,19 +405,19 @@ template ActionT()
   */
   static void _installIfaceVfuncs_gid_atk1_action_Action(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDoAction", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDoAction", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_action_Action(iface, "do_action");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetDescription", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetDescription", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.action.Action.vfuncActionGetDescription is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetKeybinding", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetKeybinding", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.action.Action.vfuncGetKeybinding is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetLocalizedName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetLocalizedName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.action.Action.vfuncGetLocalizedName is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNActions", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNActions", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_action_Action(iface, "get_n_actions");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionGetName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.action.Action.vfuncActionGetName is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionSetDescription", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionSetDescription", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_action_Action(iface, "set_description");
   }
 

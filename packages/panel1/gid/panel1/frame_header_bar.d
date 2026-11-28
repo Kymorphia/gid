@@ -97,7 +97,7 @@ class FrameHeaderBar : gid.gtk4.widget.Widget, gid.panel1.frame_header.FrameHead
   */
   this() nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
     }

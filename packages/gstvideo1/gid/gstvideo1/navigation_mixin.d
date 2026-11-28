@@ -95,11 +95,11 @@ template NavigationT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSendEvent`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use #GstNavigationInterface.send_event_simple() instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSendEvent(gid.gst1.structure.Structure structure)
   {
     auto _klass = cast(GstNavigationInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstvideo1.navigation.Navigation._getGType);
@@ -118,9 +118,9 @@ template NavigationT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSendEventSimple`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSendEventSimple(gid.gst1.event.Event event)
   {
     auto _klass = cast(GstNavigationInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstvideo1.navigation.Navigation._getGType);
@@ -204,11 +204,11 @@ template NavigationT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gstvideo1.navigation.Navigation (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gstvideo1_navigation_Navigation(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEvent", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEventSimple", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gstvideo1_navigation_Navigation(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEvent", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEventSimple", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gstvideo1.navigation.Navigation vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -216,9 +216,9 @@ template NavigationT()
   */
   static void _installIfaceVfuncs_gid_gstvideo1_navigation_Navigation(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEvent", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEvent", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstvideo1_navigation_Navigation(iface, "send_event");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEventSimple", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendEventSimple", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstvideo1_navigation_Navigation(iface, "send_event_simple");
   }
 

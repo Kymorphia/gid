@@ -29,9 +29,9 @@ template PhysMemoryAllocatorT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetPhysAddr`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected size_t vfuncGetPhysAddr(gid.gst1.memory.Memory mem)
   {
     auto _klass = cast(GstPhysMemoryAllocatorInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstallocators1.phys_memory_allocator.PhysMemoryAllocator._getGType);
@@ -44,11 +44,11 @@ template PhysMemoryAllocatorT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gstallocators1.phys_memory_allocator.PhysMemoryAllocator (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gstallocators1_phys_memory_allocator_PhysMemoryAllocator(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPhysAddr", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gstallocators1_phys_memory_allocator_PhysMemoryAllocator(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPhysAddr", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gstallocators1.phys_memory_allocator.PhysMemoryAllocator vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -56,7 +56,7 @@ template PhysMemoryAllocatorT()
   */
   static void _installIfaceVfuncs_gid_gstallocators1_phys_memory_allocator_PhysMemoryAllocator(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPhysAddr", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPhysAddr", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstallocators1_phys_memory_allocator_PhysMemoryAllocator(iface, "get_phys_addr");
   }
 

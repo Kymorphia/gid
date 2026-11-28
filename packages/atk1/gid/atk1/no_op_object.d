@@ -54,7 +54,7 @@ class NoOpObject : gid.atk1.object.ObjectWrap, gid.atk1.action.Action, gid.atk1.
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -121,7 +121,7 @@ class NoOpObject : gid.atk1.object.ObjectWrap, gid.atk1.action.Action, gid.atk1.
   */
   this(gid.gobject2.object.ObjectWrap obj) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

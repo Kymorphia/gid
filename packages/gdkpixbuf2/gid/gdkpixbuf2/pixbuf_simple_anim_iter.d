@@ -22,7 +22,7 @@ class PixbufSimpleAnimIter : gid.gdkpixbuf2.pixbuf_animation_iter.PixbufAnimatio
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {

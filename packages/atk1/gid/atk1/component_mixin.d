@@ -35,7 +35,7 @@ template ComponentT()
 {
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncBoundsChanged(gid.atk1.types.Rectangle bounds)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -63,9 +63,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncContains`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncContains(int x, int y, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -86,9 +86,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetAlpha`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected double vfuncGetAlpha()
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -117,9 +117,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetExtents`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetExtents(out int x, out int y, out int width, out int height, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -136,9 +136,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncComponentGetLayer`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.types.Layer vfuncComponentGetLayer()
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -161,9 +161,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncComponentGetMdiZorder`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncComponentGetMdiZorder()
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -191,11 +191,11 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncComponentGetPosition`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Since 2.12. Use [gid.atk1.component.Component.getExtents] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncComponentGetPosition(out int x, out int y, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -218,11 +218,11 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetSize`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Since 2.12. Use [gid.atk1.component.Component.getExtents] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetSize(out int width, out int height)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -239,9 +239,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncComponentGrabFocus`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncComponentGrabFocus()
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -268,9 +268,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRefAccessibleAtPoint`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.object.ObjectWrap vfuncRefAccessibleAtPoint(int x, int y, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -295,12 +295,12 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRemoveFocusHandler`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: If you need to track when an object gains or
         lose the focus, use the #AtkObject::state-change "focused" notification instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRemoveFocusHandler(uint handlerId)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -324,9 +324,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncScrollTo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncScrollTo(gid.atk1.types.ScrollType type)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -352,9 +352,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncScrollToPoint`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncScrollToPoint(gid.atk1.types.CoordType coords, int x, int y)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -381,9 +381,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetExtents`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetExtents(int x, int y, int width, int height, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -411,9 +411,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetPosition`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetPosition(int x, int y, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -436,9 +436,9 @@ template ComponentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetSize`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetSize(int width, int height)
   {
     auto _klass = cast(AtkComponentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.component.Component._getGType);
@@ -758,11 +758,11 @@ template ComponentT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.atk1.component.Component (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_atk1_component_Component(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBoundsChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncContains", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAlpha", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetLayer", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetMdiZorder", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetPosition", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSize", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGrabFocus", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefAccessibleAtPoint", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFocusHandler", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollTo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollToPoint", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetExtents", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetPosition", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSize", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_atk1_component_Component(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBoundsChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncContains", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAlpha", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetLayer", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetMdiZorder", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetPosition", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSize", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGrabFocus", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefAccessibleAtPoint", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFocusHandler", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollTo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollToPoint", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetExtents", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetPosition", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSize", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.atk1.component.Component vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -770,37 +770,37 @@ template ComponentT()
   */
   static void _installIfaceVfuncs_gid_atk1_component_Component(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBoundsChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBoundsChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "bounds_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncContains", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncContains", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "contains");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAlpha", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAlpha", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "get_alpha");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "get_extents");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetLayer", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetLayer", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "get_layer");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetMdiZorder", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetMdiZorder", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "get_mdi_zorder");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetPosition", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGetPosition", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "get_position");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSize", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSize", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "get_size");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGrabFocus", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncComponentGrabFocus", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "grab_focus");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefAccessibleAtPoint", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefAccessibleAtPoint", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "ref_accessible_at_point");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFocusHandler", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFocusHandler", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "remove_focus_handler");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollTo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollTo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "scroll_to");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollToPoint", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollToPoint", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "scroll_to_point");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetExtents", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetExtents", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "set_extents");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetPosition", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetPosition", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "set_position");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSize", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSize", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_component_Component(iface, "set_size");
   }
 

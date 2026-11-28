@@ -22,7 +22,7 @@ class NativeVolumeMonitor : gid.gio2.volume_monitor.VolumeMonitor
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {

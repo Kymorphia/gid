@@ -176,7 +176,7 @@ class LockButton : gid.gtk3.button.Button
   */
   this(gid.gio2.permission.Permission permission = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, permission !is null), Yes.Take);
     }

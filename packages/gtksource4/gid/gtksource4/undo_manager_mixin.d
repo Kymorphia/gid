@@ -26,9 +26,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncBeginNotUndoableAction`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncBeginNotUndoableAction()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -45,9 +45,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCanRedo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCanRedo()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -65,9 +65,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCanRedoChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncCanRedoChanged()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -84,9 +84,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCanUndo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCanUndo()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -104,9 +104,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCanUndoChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncCanUndoChanged()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -122,9 +122,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEndNotUndoableAction`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncEndNotUndoableAction()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -142,9 +142,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRedo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRedo()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -162,9 +162,9 @@ template UndoManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncUndo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUndo()
   {
     auto _klass = cast(GtkSourceUndoManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.undo_manager.UndoManager._getGType);
@@ -341,11 +341,11 @@ template UndoManagerT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtksource4.undo_manager.UndoManager (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtksource4_undo_manager_UndoManager(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeginNotUndoableAction", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedoChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndoChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndNotUndoableAction", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRedo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUndo", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtksource4_undo_manager_UndoManager(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeginNotUndoableAction", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedoChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndoChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndNotUndoableAction", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRedo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUndo", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtksource4.undo_manager.UndoManager vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -353,21 +353,21 @@ template UndoManagerT()
   */
   static void _installIfaceVfuncs_gid_gtksource4_undo_manager_UndoManager(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeginNotUndoableAction", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeginNotUndoableAction", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "begin_not_undoable_action");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "can_redo");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedoChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanRedoChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "can_redo_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "can_undo");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndoChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanUndoChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "can_undo_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndNotUndoableAction", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndNotUndoableAction", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "end_not_undoable_action");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRedo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRedo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "redo");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUndo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUndo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_undo_manager_UndoManager(iface, "undo");
   }
 

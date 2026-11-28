@@ -29,7 +29,7 @@ class AuthDomainBasic : gid.soup3.auth_domain.AuthDomain
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {

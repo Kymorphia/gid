@@ -43,9 +43,9 @@ template SelectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSelectionAddSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSelectionAddSelection(int i)
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -65,9 +65,9 @@ template SelectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncClearSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncClearSelection()
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -91,9 +91,9 @@ template SelectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetSelectionCount`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetSelectionCount()
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -120,9 +120,9 @@ template SelectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIsChildSelected`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIsChildSelected(int i)
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -152,9 +152,9 @@ template SelectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRefSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.object.ObjectWrap vfuncRefSelection(int i)
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -178,9 +178,9 @@ template SelectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSelectionRemoveSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSelectionRemoveSelection(int i)
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -200,9 +200,9 @@ template SelectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSelectAllSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSelectAllSelection()
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -215,7 +215,7 @@ template SelectionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSelectionChanged()
   {
     auto _klass = cast(AtkSelectionIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.selection.Selection._getGType);
@@ -384,11 +384,11 @@ template SelectionT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.atk1.selection.Selection (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_atk1_selection_Selection(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionAddSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelectionCount", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsChildSelected", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionRemoveSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAllSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_atk1_selection_Selection(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionAddSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelectionCount", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsChildSelected", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionRemoveSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAllSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.atk1.selection.Selection vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -396,21 +396,21 @@ template SelectionT()
   */
   static void _installIfaceVfuncs_gid_atk1_selection_Selection(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionAddSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionAddSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "add_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "clear_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelectionCount", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelectionCount", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "get_selection_count");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsChildSelected", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsChildSelected", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "is_child_selected");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "ref_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionRemoveSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionRemoveSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "remove_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAllSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAllSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "select_all_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_selection_Selection(iface, "selection_changed");
   }
 

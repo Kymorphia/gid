@@ -43,9 +43,9 @@ template PollableOutputStreamT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCanPoll`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCanPoll()
   {
     auto _klass = cast(GPollableOutputStreamInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.pollable_output_stream.PollableOutputStream._getGType);
@@ -77,9 +77,9 @@ template PollableOutputStreamT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCreateSource`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.source.Source vfuncCreateSource(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GPollableOutputStreamInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.pollable_output_stream.PollableOutputStream._getGType);
@@ -112,9 +112,9 @@ template PollableOutputStreamT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIsWritable`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIsWritable()
   {
     auto _klass = cast(GPollableOutputStreamInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.pollable_output_stream.PollableOutputStream._getGType);
@@ -156,9 +156,9 @@ template PollableOutputStreamT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncWriteNonblocking`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected ptrdiff_t vfuncWriteNonblocking(ubyte[] buffer = null)
   {
     auto _klass = cast(GPollableOutputStreamInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.pollable_output_stream.PollableOutputStream._getGType);
@@ -212,9 +212,9 @@ template PollableOutputStreamT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncWritevNonblocking`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.types.PollableReturn vfuncWritevNonblocking(gid.gio2.types.OutputVector[] vectors, out size_t bytesWritten)
   {
     auto _klass = cast(GPollableOutputStreamInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.pollable_output_stream.PollableOutputStream._getGType);
@@ -393,11 +393,11 @@ template PollableOutputStreamT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.pollable_output_stream.PollableOutputStream (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_pollable_output_stream_PollableOutputStream(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanPoll", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsWritable", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWriteNonblocking", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWritevNonblocking", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_pollable_output_stream_PollableOutputStream(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanPoll", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsWritable", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWriteNonblocking", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWritevNonblocking", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.pollable_output_stream.PollableOutputStream vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -405,15 +405,15 @@ template PollableOutputStreamT()
   */
   static void _installIfaceVfuncs_gid_gio2_pollable_output_stream_PollableOutputStream(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanPoll", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanPoll", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_pollable_output_stream_PollableOutputStream(iface, "can_poll");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_pollable_output_stream_PollableOutputStream(iface, "create_source");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsWritable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsWritable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_pollable_output_stream_PollableOutputStream(iface, "is_writable");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWriteNonblocking", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWriteNonblocking", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_pollable_output_stream_PollableOutputStream(iface, "write_nonblocking");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWritevNonblocking", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncWritevNonblocking", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_pollable_output_stream_PollableOutputStream(iface, "writev_nonblocking");
   }
 

@@ -76,7 +76,7 @@ class ApplicationWindow : gid.gtk4.application_window.ApplicationWindow
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -211,7 +211,7 @@ class ApplicationWindow : gid.gtk4.application_window.ApplicationWindow
   */
   this(gid.gtk4.application.Application app) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

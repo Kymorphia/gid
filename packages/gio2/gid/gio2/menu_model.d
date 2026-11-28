@@ -147,7 +147,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -210,7 +210,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetItemAttributeValue` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.glib2.variant.Variant vfuncGetItemAttributeValue(int itemIndex, string attribute, gid.glib2.variant_type.VariantType expectedType = null)
   {
@@ -234,7 +234,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetItemAttributes` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncGetItemAttributes(int itemIndex, out gid.glib2.variant.Variant[string] attributes)
   {
@@ -261,7 +261,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetItemLink` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.menu_model.MenuModel vfuncGetItemLink(int itemIndex, string link)
   {
@@ -285,7 +285,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetItemLinks` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncGetItemLinks(int itemIndex, out gid.gio2.menu_model.MenuModel[string] links)
   {
@@ -304,7 +304,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetNItems` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected int vfuncGetNItems()
   {
@@ -327,7 +327,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncIsMutable` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncIsMutable()
   {
@@ -352,7 +352,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncIterateItemAttributes` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.menu_attribute_iter.MenuAttributeIter vfuncIterateItemAttributes(int itemIndex)
   {
@@ -378,7 +378,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncIterateItemLinks` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.menu_link_iter.MenuLinkIter vfuncIterateItemLinks(int itemIndex)
   {
@@ -615,7 +615,7 @@ class MenuModel : gid.gobject2.object.ObjectWrap
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from MenuModel

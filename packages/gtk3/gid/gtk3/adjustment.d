@@ -32,7 +32,7 @@ class Adjustment : gid.gobject2.initially_unowned.InitiallyUnowned
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -213,7 +213,7 @@ class Adjustment : gid.gobject2.initially_unowned.InitiallyUnowned
   */
   this(double value, double lower, double upper, double stepIncrement, double pageIncrement, double pageSize) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }
@@ -232,7 +232,7 @@ class Adjustment : gid.gobject2.initially_unowned.InitiallyUnowned
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncChanged` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: GTK+ emits #GtkAdjustment::changed itself whenever any
            of the properties (other than value) change
@@ -253,7 +253,7 @@ class Adjustment : gid.gobject2.initially_unowned.InitiallyUnowned
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncValueChanged` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: GTK+ emits #GtkAdjustment::value-changed itself whenever
            the value changes
@@ -605,7 +605,7 @@ class Adjustment : gid.gobject2.initially_unowned.InitiallyUnowned
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from Adjustment

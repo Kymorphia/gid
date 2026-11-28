@@ -29,7 +29,7 @@ class AlternativeTrigger : gid.gtk4.shortcut_trigger.ShortcutTrigger
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -102,7 +102,7 @@ class AlternativeTrigger : gid.gtk4.shortcut_trigger.ShortcutTrigger
   */
   this(gid.gtk4.shortcut_trigger.ShortcutTrigger first, gid.gtk4.shortcut_trigger.ShortcutTrigger second) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

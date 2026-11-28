@@ -211,9 +211,9 @@ template TlsClientConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCopySessionState`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncCopySessionState(gid.gio2.tls_client_connection.TlsClientConnection source)
   {
     auto _klass = cast(GTlsClientConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.tls_client_connection.TlsClientConnection._getGType);
@@ -363,11 +363,11 @@ template TlsClientConnectionT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.tls_client_connection.TlsClientConnection (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_tls_client_connection_TlsClientConnection(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopySessionState", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_tls_client_connection_TlsClientConnection(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopySessionState", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.tls_client_connection.TlsClientConnection vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -375,7 +375,7 @@ template TlsClientConnectionT()
   */
   static void _installIfaceVfuncs_gid_gio2_tls_client_connection_TlsClientConnection(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopySessionState", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopySessionState", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_tls_client_connection_TlsClientConnection(iface, "copy_session_state");
   }
 

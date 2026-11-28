@@ -30,7 +30,7 @@ class AudioClock : gid.gst1.system_clock.SystemClock
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -83,7 +83,7 @@ class AudioClock : gid.gst1.system_clock.SystemClock
   */
   this(string name, gid.gstaudio1.types.AudioClockGetTimeFunc func) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

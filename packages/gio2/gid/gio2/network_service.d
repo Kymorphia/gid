@@ -34,7 +34,7 @@ class NetworkService : gid.gobject2.object.ObjectWrap, gid.gio2.socket_connectab
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -136,7 +136,7 @@ class NetworkService : gid.gobject2.object.ObjectWrap, gid.gio2.socket_connectab
   */
   this(string service, string protocol, string domain) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

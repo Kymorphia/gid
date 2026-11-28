@@ -144,7 +144,7 @@ class VimIMContext : gid.gtk4.imcontext.IMContext
   /** */
   this() nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
     }

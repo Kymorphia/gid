@@ -4,7 +4,7 @@ module gid.gobject2.dig_iface;
 public import gid.core.basictypes;
 
 /**
-* `GInterfaceDef` and the helpers that register a D interface as a GObject interface type.
+* `DigInterface` and the helpers that register a D interface as a GObject interface type.
 */
 import core.atomic;
 import std.meta : AliasSeq;
@@ -20,23 +20,23 @@ import gid.gobject2.c.types;
 * Registers a D interface as a GObject interface type, so that D classes, C code, and other language bindings can
 * implement it.
 *
-* Mark the methods of the interface with `@gVirtual`. Each one is named `vfunc` followed by a name that starts in
+* Mark the methods of the interface with `@digVirtual`. Each one is named `vfunc` followed by a name that starts in
 * upper case, for example `vfuncArea`, and the interface gets a public method with the short name (`area`) that calls
 * the implementation of the object, whether it is written in D or in another language. A D class implements the
-* interface by listing it as a base and implementing the `vfunc` methods. The class needs `mixin GObjectSubclass`
-* (or `GObjectExport`).
+* interface by listing it as a base and implementing the `vfunc` methods. The class needs `mixin DigSubclass`
+* (or `DigObjectExport`).
 *
 * ---
 * interface Shape
 * {
-*   mixin GInterfaceDef!"MyShape";
+*   mixin DigInterface!"MyShape";
 *
-*   @gVirtual double vfuncArea();
+*   @digVirtual double vfuncArea();
 * }
 *
 * class Square : ObjectWrap, Shape
 * {
-*   mixin GObjectSubclass;
+*   mixin DigSubclass;
 *
 *   double side = 2;
 *
@@ -52,14 +52,14 @@ import gid.gobject2.c.types;
 *     by '_')
 *
 * The interface struct is a `GTypeInterface` followed by one function pointer per method, in the order of
-* declaration, with the same types as for `@gVirtual` methods of classes. Objects implementing the interface are
+* declaration, with the same types as for `@digVirtual` methods of classes. Objects implementing the interface are
 * GObjects (prerequisite `GObject`). A D-defined interface can extend other D-defined interfaces, which become its
 * prerequisites. A GObject which implements the interface in another language is wrapped as the D interface, and its
 * methods call that implementation.
 */
-mixin template GInterfaceDef(string typeName = null)
+mixin template DigInterface(string typeName = null)
 {
-  static assert(is(typeof(this) == interface), "GInterfaceDef can only be used in interfaces");
+  static assert(is(typeof(this) == interface), "DigInterface can only be used in interfaces");
 
   /// The D interface declaring this mixin
   alias _gidDInterfaceOf = typeof(this);
@@ -74,7 +74,7 @@ mixin template GInterfaceDef(string typeName = null)
   static foreach (_gidVfuncMem; __traits(derivedMembers, typeof(this)))
   {
     static assert(!imported!"gid.gobject2.dig_signal"._isDSignalMember!(typeof(this), _gidVfuncMem),
-    "@gSignal is not supported in interfaces");
+    "@digSignal is not supported in interfaces");
 
     static if (imported!"gid.gobject2.dig_vfunc"._isDVirtualMember!(typeof(this), _gidVfuncMem))
       mixin imported!"gid.gobject2.dig_iface"._GObjectIfaceVfuncMembers!(typeof(this), _gidVfuncMem);
@@ -82,43 +82,43 @@ mixin template GInterfaceDef(string typeName = null)
 }
 
 /**
-* Use this instead of GInterfaceDef when a D interface should be usable from other languages (C, Python, GJS, and
-* so on) from a shared library, like GObjectExport for classes. The type name is the namespace followed by the name.
+* Use this instead of DigInterface when a D interface should be usable from other languages (C, Python, GJS, and
+* so on) from a shared library, like DigObjectExport for classes. The type name is the namespace followed by the name.
 *
 * The exported C functions are named after the C symbol prefix of the namespace and the type name in snake case:
-* `get_type` (unless cSymbol is given), and one invoker per `@gVirtual` method (`vfuncArea` of `MylibShape` gives
+* `get_type` (unless cSymbol is given), and one invoker per `@digVirtual` method (`vfuncArea` of `MylibShape` gives
 * `mylib_shape_area(MylibShape *self, ...)`), which calls the implementation of the object (D, C, or another
 * language) through the interface struct.
 *
 * Params:
-*   ns = Namespace, or null to use the one declared with GObjectNamespace
+*   ns = Namespace, or null to use the one declared with DigNamespace
 *   name = Type name without the namespace, or null to use the D interface name
 *   cSymbol = Name of the exported C get_type function, or null for the default
 *
 * Example:
 * ---
-* mixin GObjectNamespace!("Mylib");
+* mixin DigNamespace!("Mylib");
 *
 * interface Shape
 * {
-*   mixin GInterfaceExport; // Type MylibShape, C functions mylib_shape_get_type() and mylib_shape_area()
+*   mixin DigInterfaceExport; // Type MylibShape, C functions mylib_shape_get_type() and mylib_shape_area()
 *
-*   @gVirtual double vfuncArea();
+*   @digVirtual double vfuncArea();
 * }
 * ---
 */
-mixin template GInterfaceExport(string ns = null, string name = null, string cSymbol = null)
+mixin template DigInterfaceExport(string ns = null, string name = null, string cSymbol = null)
 {
-  mixin imported!"gid.gobject2.dig"._GObjectExportNames!(ns, name, "GInterfaceExport");
-  mixin imported!"gid.gobject2.dig_iface".GInterfaceDef!(_gidExportNs ~ _gidExportName);
+  mixin imported!"gid.gobject2.dig"._GObjectExportNames!(ns, name, "DigInterfaceExport");
+  mixin imported!"gid.gobject2.dig_iface".DigInterface!(_gidExportNs ~ _gidExportName);
   mixin imported!"gid.gobject2.dig"._GObjectExportEntryPoints!cSymbol;
 
   static assert(!imported!"gid.gobject2.dig_method"._dHasExportMethods!(typeof(this)), typeof(this).stringof
-  ~ ": @gMethod and @gConstructor are not supported in interfaces, use @gVirtual");
+  ~ ": @digMethod and @digConstructor are not supported in interfaces, use @digVirtual");
 }
 
 /**
-* Adds the invoker `foo` for the `@gVirtual` method `vfuncFoo` of a D interface (see GInterfaceDef).
+* Adds the invoker `foo` for the `@digVirtual` method `vfuncFoo` of a D interface (see DigInterface).
 */
 mixin template _GObjectIfaceVfuncMembers(I, string mem)
 {
@@ -129,7 +129,7 @@ mixin template _GObjectIfaceVfuncMembers(I, string mem)
 }
 
 /**
-* True if I is a D interface registered with GInterfaceDef
+* True if I is a D interface registered with DigInterface
 */
 enum bool _isDInterface(I) = is(I == interface) && is(I._gidDInterfaceOf == I);
 
@@ -140,7 +140,7 @@ private template _dIfaceGType(I)
 }
 
 /**
-* Register the GType of a D interface (see GInterfaceDef). Returns the GType, or 0 if the name is already used.
+* Register the GType of a D interface (see DigInterface). Returns the GType, or 0 if the name is already used.
 */
 static GType _registerDInterface(I)(string name) nothrow
 {
@@ -149,7 +149,7 @@ static GType _registerDInterface(I)(string name) nothrow
 
   static foreach (J; InterfacesTuple!I)
   static assert(_isDInterface!J, "Interface " ~ fullyQualifiedName!I ~ " can only extend interfaces declared with"
-  ~ " GInterfaceDef, not " ~ fullyQualifiedName!J);
+  ~ " DigInterface, not " ~ fullyQualifiedName!J);
 
   if (auto t = atomicLoad(*cast(shared GType*)&_dIfaceGType!I))
     return t;
@@ -168,7 +168,7 @@ static GType _registerDInterface(I)(string name) nothrow
     {
       enum fqn = fullyQualifiedName!I;
       g_log("Gid", GLogLevelFlags.LevelCritical, "Can't register GType %s for %s: name already used, pass a"
-      ~ " different typeName to GInterfaceDef", name.toStringz, fqn.ptr);
+      ~ " different typeName to DigInterface", name.toStringz, fqn.ptr);
       atomicStore(*cast(shared bool*)&failed, true);
       return 0;
     }

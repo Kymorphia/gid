@@ -184,7 +184,7 @@ class FileChooserDialog : gid.gtk3.dialog.Dialog, gid.gtk3.file_chooser.FileChoo
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {

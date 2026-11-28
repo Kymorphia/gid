@@ -76,9 +76,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActionAdded`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncActionAdded(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -101,9 +101,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActionEnabledChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncActionEnabledChanged(string actionName, bool enabled)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -125,9 +125,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActionRemoved`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncActionRemoved(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -150,9 +150,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActionStateChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncActionStateChanged(string actionName, gid.glib2.variant.Variant state)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -205,9 +205,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActivateAction`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncActivateAction(string actionName, gid.glib2.variant.Variant parameter = null)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -238,9 +238,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncChangeActionState`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncChangeActionState(string actionName, gid.glib2.variant.Variant value)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -264,9 +264,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetActionEnabled`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetActionEnabled(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -301,9 +301,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetActionParameterType`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.variant_type.VariantType vfuncGetActionParameterType(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -334,9 +334,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetActionState`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.variant.Variant vfuncGetActionState(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -377,9 +377,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetActionStateHint`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.variant.Variant vfuncGetActionStateHint(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -418,9 +418,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetActionStateType`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.variant_type.VariantType vfuncGetActionStateType(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -444,9 +444,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncHasAction`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncHasAction(string actionName)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -470,9 +470,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncListActions`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string[] vfuncListActions()
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -537,9 +537,9 @@ template ActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQueryAction`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncQueryAction(string actionName, out bool enabled, out gid.glib2.variant_type.VariantType parameterType, out gid.glib2.variant_type.VariantType stateType, out gid.glib2.variant.Variant stateHint, out gid.glib2.variant.Variant state)
   {
     auto _klass = cast(GActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.action_group.ActionGroup._getGType);
@@ -1154,11 +1154,11 @@ template ActionGroupT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.action_group.ActionGroup (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_action_group_ActionGroup(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionAdded", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionEnabledChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionRemoved", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionStateChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateAction", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionState", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionEnabled", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionParameterType", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionState", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateHint", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateType", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasAction", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListActions", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryAction", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_action_group_ActionGroup(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionAdded", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionEnabledChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionRemoved", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionStateChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateAction", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionState", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionEnabled", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionParameterType", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionState", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateHint", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateType", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasAction", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListActions", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryAction", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.action_group.ActionGroup vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -1166,33 +1166,33 @@ template ActionGroupT()
   */
   static void _installIfaceVfuncs_gid_gio2_action_group_ActionGroup(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionAdded", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionAdded", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "action_added");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionEnabledChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionEnabledChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "action_enabled_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionRemoved", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionRemoved", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "action_removed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionStateChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActionStateChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "action_state_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateAction", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateAction", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "activate_action");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionState", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionState", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "change_action_state");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionEnabled", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionEnabled", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "get_action_enabled");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionParameterType", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionParameterType", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "get_action_parameter_type");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionState", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionState", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "get_action_state");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateHint", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateHint", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "get_action_state_hint");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateType", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionStateType", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "get_action_state_type");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasAction", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasAction", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "has_action");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListActions", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListActions", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "list_actions");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryAction", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryAction", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_action_group_ActionGroup(iface, "query_action");
   }
 

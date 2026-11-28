@@ -34,9 +34,9 @@ template TableCellT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetColumnHeaderCells`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.object.ObjectWrap[] vfuncGetColumnHeaderCells()
   {
     auto _klass = cast(AtkTableCellIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.table_cell.TableCell._getGType);
@@ -57,9 +57,9 @@ template TableCellT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetColumnSpan`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetColumnSpan()
   {
     auto _klass = cast(AtkTableCellIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.table_cell.TableCell._getGType);
@@ -82,9 +82,9 @@ template TableCellT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncTableCellGetPosition`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncTableCellGetPosition(out int row, out int column)
   {
     auto _klass = cast(AtkTableCellIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.table_cell.TableCell._getGType);
@@ -113,9 +113,9 @@ template TableCellT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetRowColumnSpan`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetRowColumnSpan(out int row, out int column, out int rowSpan, out int columnSpan)
   {
     auto _klass = cast(AtkTableCellIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.table_cell.TableCell._getGType);
@@ -135,9 +135,9 @@ template TableCellT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetRowHeaderCells`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.object.ObjectWrap[] vfuncGetRowHeaderCells()
   {
     auto _klass = cast(AtkTableCellIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.table_cell.TableCell._getGType);
@@ -158,9 +158,9 @@ template TableCellT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetRowSpan`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetRowSpan()
   {
     auto _klass = cast(AtkTableCellIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.table_cell.TableCell._getGType);
@@ -179,9 +179,9 @@ template TableCellT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetTable`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.object.ObjectWrap vfuncGetTable()
   {
     auto _klass = cast(AtkTableCellIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.table_cell.TableCell._getGType);
@@ -293,11 +293,11 @@ template TableCellT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.atk1.table_cell.TableCell (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_atk1_table_cell_TableCell(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnSpan", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTableCellGetPosition", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowColumnSpan", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowSpan", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTable", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_atk1_table_cell_TableCell(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnSpan", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTableCellGetPosition", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowColumnSpan", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowSpan", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTable", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.atk1.table_cell.TableCell vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -305,19 +305,19 @@ template TableCellT()
   */
   static void _installIfaceVfuncs_gid_atk1_table_cell_TableCell(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_table_cell_TableCell(iface, "get_column_header_cells");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnSpan", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnSpan", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_table_cell_TableCell(iface, "get_column_span");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTableCellGetPosition", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTableCellGetPosition", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_table_cell_TableCell(iface, "get_position");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowColumnSpan", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowColumnSpan", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_table_cell_TableCell(iface, "get_row_column_span");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_table_cell_TableCell(iface, "get_row_header_cells");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowSpan", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowSpan", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_table_cell_TableCell(iface, "get_row_span");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_table_cell_TableCell(iface, "get_table");
   }
 

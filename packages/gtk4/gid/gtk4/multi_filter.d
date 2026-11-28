@@ -30,7 +30,7 @@ class MultiFilter : gid.gtk4.filter.Filter, gid.gio2.list_model.ListModel, gid.g
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {

@@ -32,7 +32,7 @@ class DBusInterfaceSkeleton : gid.gobject2.object.ObjectWrap, gid.gio2.dbus_inte
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -106,7 +106,7 @@ class DBusInterfaceSkeleton : gid.gobject2.object.ObjectWrap, gid.gio2.dbus_inte
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncFlush` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncFlush()
   {
@@ -126,7 +126,7 @@ class DBusInterfaceSkeleton : gid.gobject2.object.ObjectWrap, gid.gio2.dbus_inte
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGAuthorizeMethod` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncGAuthorizeMethod(gid.gio2.dbus_method_invocation.DBusMethodInvocation invocation)
   {
@@ -146,7 +146,7 @@ class DBusInterfaceSkeleton : gid.gobject2.object.ObjectWrap, gid.gio2.dbus_inte
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetInfo` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.dbus_interface_info.DBusInterfaceInfo vfuncGetInfo()
   {
@@ -168,7 +168,7 @@ class DBusInterfaceSkeleton : gid.gobject2.object.ObjectWrap, gid.gio2.dbus_inte
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetProperties` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.glib2.variant.Variant vfuncGetProperties()
   {
@@ -484,7 +484,7 @@ class DBusInterfaceSkeleton : gid.gobject2.object.ObjectWrap, gid.gio2.dbus_inte
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from DBusInterfaceSkeleton

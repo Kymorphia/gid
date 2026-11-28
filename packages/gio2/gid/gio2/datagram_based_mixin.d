@@ -166,9 +166,9 @@ template DatagramBasedT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncConditionCheck`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.types.IOCondition vfuncConditionCheck(gid.glib2.types.IOCondition condition)
   {
     auto _klass = cast(GDatagramBasedInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.datagram_based.DatagramBased._getGType);
@@ -200,9 +200,9 @@ template DatagramBasedT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncConditionWait`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncConditionWait(gid.glib2.types.IOCondition condition, long timeout, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GDatagramBasedInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.datagram_based.DatagramBased._getGType);
@@ -241,9 +241,9 @@ template DatagramBasedT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCreateSource`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.source.Source vfuncCreateSource(gid.glib2.types.IOCondition condition, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GDatagramBasedInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.datagram_based.DatagramBased._getGType);
@@ -324,9 +324,9 @@ template DatagramBasedT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReceiveMessages`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncReceiveMessages(gid.gio2.input_message.InputMessage[] messages, int flags, long timeout, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GDatagramBasedInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.datagram_based.DatagramBased._getGType);
@@ -407,9 +407,9 @@ template DatagramBasedT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSendMessages`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncSendMessages(gid.gio2.output_message.OutputMessage[] messages, int flags, long timeout, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GDatagramBasedInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.datagram_based.DatagramBased._getGType);
@@ -611,11 +611,11 @@ template DatagramBasedT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.datagram_based.DatagramBased (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_datagram_based_DatagramBased(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionCheck", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionWait", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveMessages", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendMessages", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_datagram_based_DatagramBased(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionCheck", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionWait", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveMessages", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendMessages", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.datagram_based.DatagramBased vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -623,15 +623,15 @@ template DatagramBasedT()
   */
   static void _installIfaceVfuncs_gid_gio2_datagram_based_DatagramBased(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionCheck", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionCheck", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_datagram_based_DatagramBased(iface, "condition_check");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionWait", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConditionWait", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_datagram_based_DatagramBased(iface, "condition_wait");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateSource", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_datagram_based_DatagramBased(iface, "create_source");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveMessages", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveMessages", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_datagram_based_DatagramBased(iface, "receive_messages");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendMessages", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSendMessages", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_datagram_based_DatagramBased(iface, "send_messages");
   }
 

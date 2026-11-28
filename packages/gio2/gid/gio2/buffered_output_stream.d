@@ -40,7 +40,7 @@ class BufferedOutputStream : gid.gio2.filter_output_stream.FilterOutputStream, g
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -130,7 +130,7 @@ class BufferedOutputStream : gid.gio2.filter_output_stream.FilterOutputStream, g
   */
   this(gid.gio2.output_stream.OutputStream baseStream) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

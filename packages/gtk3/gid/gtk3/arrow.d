@@ -48,7 +48,7 @@ class Arrow : gid.gtk3.misc.Misc
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -125,7 +125,7 @@ class Arrow : gid.gtk3.misc.Misc
   */
   this(gid.gtk3.types.ArrowType arrowType, gid.gtk3.types.ShadowType shadowType) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

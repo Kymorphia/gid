@@ -45,9 +45,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActivateProposal`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncActivateProposal(gid.gtksource4.completion_proposal.CompletionProposal proposal, gid.gtk3.text_iter.TextIter iter)
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -66,9 +66,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetActivation`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtksource4.types.CompletionActivation vfuncGetActivation()
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -89,9 +89,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetGicon`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.icon.Icon vfuncGetGicon()
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -112,9 +112,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetIcon`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gdkpixbuf2.pixbuf.Pixbuf vfuncGetIcon()
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -137,7 +137,7 @@ template CompletionProviderT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetIconName()
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -176,9 +176,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetInfoWidget`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk3.widget.Widget vfuncGetInfoWidget(gid.gtksource4.completion_proposal.CompletionProposal proposal)
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -200,9 +200,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetInteractiveDelay`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetInteractiveDelay()
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -223,9 +223,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetName`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetName()
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -247,9 +247,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetPriority`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetPriority()
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -284,9 +284,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetStartIter`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetStartIter(gid.gtksource4.completion_context.CompletionContext context, gid.gtksource4.completion_proposal.CompletionProposal proposal, out gid.gtk3.text_iter.TextIter iter)
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -311,9 +311,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMatch`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMatch(gid.gtksource4.completion_context.CompletionContext context)
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -335,9 +335,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncPopulate`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncPopulate(gid.gtksource4.completion_context.CompletionContext context)
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -364,9 +364,9 @@ template CompletionProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncUpdateInfo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUpdateInfo(gid.gtksource4.completion_proposal.CompletionProposal proposal, gid.gtksource4.completion_info.CompletionInfo info)
   {
     auto _klass = cast(GtkSourceCompletionProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource4.completion_provider.CompletionProvider._getGType);
@@ -599,11 +599,11 @@ template CompletionProviderT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtksource4.completion_provider.CompletionProvider (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtksource4_completion_provider_CompletionProvider(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateProposal", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActivation", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetGicon", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIcon", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInfoWidget", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInteractiveDelay", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPriority", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStartIter", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMatch", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateInfo", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtksource4_completion_provider_CompletionProvider(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateProposal", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActivation", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetGicon", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIcon", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInfoWidget", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInteractiveDelay", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPriority", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStartIter", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMatch", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateInfo", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtksource4.completion_provider.CompletionProvider vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -611,31 +611,31 @@ template CompletionProviderT()
   */
   static void _installIfaceVfuncs_gid_gtksource4_completion_provider_CompletionProvider(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateProposal", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateProposal", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "activate_proposal");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActivation", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActivation", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_activation");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetGicon", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetGicon", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_gicon");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIcon", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIcon", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_icon");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtksource4.completion_provider.CompletionProvider.vfuncGetIconName is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInfoWidget", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInfoWidget", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_info_widget");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInteractiveDelay", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInteractiveDelay", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_interactive_delay");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_name");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPriority", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPriority", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_priority");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStartIter", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStartIter", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "get_start_iter");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMatch", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMatch", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "match");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "populate");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateInfo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateInfo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource4_completion_provider_CompletionProvider(iface, "update_info");
   }
 

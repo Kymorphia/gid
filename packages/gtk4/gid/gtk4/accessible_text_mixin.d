@@ -64,7 +64,7 @@ template AccessibleTextT()
       to chain up from an override.
       Overriding it from D is not supported (Out array parameter 'ranges' in callback with ownership 'Container' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetAttributes(uint offset, out gid.gtk4.types.AccessibleTextRange[] ranges, out string[] attributeNames, out string[] attributeValues)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -114,9 +114,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCaretPosition`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected uint vfuncGetCaretPosition()
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -145,9 +145,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetContents`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.bytes.Bytes vfuncGetContents(uint start, uint end)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -178,9 +178,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetContentsAt`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.bytes.Bytes vfuncGetContentsAt(uint offset, gid.gtk4.types.AccessibleTextGranularity granularity, out uint start, out uint end)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -216,9 +216,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetDefaultAttributes`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetDefaultAttributes(out string[] attributeNames, out string[] attributeValues)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -267,9 +267,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetExtents`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetExtents(uint start, uint end, gid.graphene1.rect.Rect extents)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -292,9 +292,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetOffset(gid.graphene1.point.Point point, out uint offset)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -323,7 +323,7 @@ template AccessibleTextT()
       to chain up from an override.
       Overriding it from D is not supported (Out array parameter 'ranges' in callback with ownership 'Container' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetSelection(out gid.gtk4.types.AccessibleTextRange[] ranges)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -350,9 +350,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetCaretPosition`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetCaretPosition(uint offset)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -375,9 +375,9 @@ template AccessibleTextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetSelection(size_t i, gid.gtk4.types.AccessibleTextRange range)
   {
     auto _klass = cast(GtkAccessibleTextInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.accessible_text.AccessibleText._getGType);
@@ -435,11 +435,11 @@ template AccessibleTextT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk4.accessible_text.AccessibleText (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk4_accessible_text_AccessibleText(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretPosition", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContents", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContentsAt", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretPosition", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk4_accessible_text_AccessibleText(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretPosition", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContents", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContentsAt", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretPosition", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk4.accessible_text.AccessibleText vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -447,25 +447,25 @@ template AccessibleTextT()
   */
   static void _installIfaceVfuncs_gid_gtk4_accessible_text_AccessibleText(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk4.accessible_text.AccessibleText.vfuncGetAttributes is not supported: Out array parameter 'ranges' in callback with ownership 'Container' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretPosition", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretPosition", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "get_caret_position");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContents", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContents", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "get_contents");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContentsAt", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetContentsAt", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "get_contents_at");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "get_default_attributes");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetExtents", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "get_extents");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "get_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk4.accessible_text.AccessibleText.vfuncGetSelection is not supported: Out array parameter 'ranges' in callback with ownership 'Container' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretPosition", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretPosition", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "set_caret_position");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_accessible_text_AccessibleText(iface, "set_selection");
   }
 

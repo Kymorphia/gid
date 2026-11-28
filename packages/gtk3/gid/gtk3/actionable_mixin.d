@@ -66,7 +66,7 @@ template ActionableT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetActionName()
   {
     auto _klass = cast(GtkActionableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.actionable.Actionable._getGType);
@@ -88,9 +88,9 @@ template ActionableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetActionTargetValue`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.glib2.variant.Variant vfuncGetActionTargetValue()
   {
     auto _klass = cast(GtkActionableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.actionable.Actionable._getGType);
@@ -122,9 +122,9 @@ template ActionableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetActionName`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetActionName(string actionName = null)
   {
     auto _klass = cast(GtkActionableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.actionable.Actionable._getGType);
@@ -162,9 +162,9 @@ template ActionableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetActionTargetValue`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetActionTargetValue(gid.glib2.variant.Variant targetValue = null)
   {
     auto _klass = cast(GtkActionableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.actionable.Actionable._getGType);
@@ -276,11 +276,11 @@ template ActionableT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk3.actionable.Actionable (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk3_actionable_Actionable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionTargetValue", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionTargetValue", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk3_actionable_Actionable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionTargetValue", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionTargetValue", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk3.actionable.Actionable vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -288,13 +288,13 @@ template ActionableT()
   */
   static void _installIfaceVfuncs_gid_gtk3_actionable_Actionable(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk3.actionable.Actionable.vfuncGetActionName is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionTargetValue", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetActionTargetValue", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_actionable_Actionable(iface, "get_action_target_value");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_actionable_Actionable(iface, "set_action_name");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionTargetValue", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetActionTargetValue", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_actionable_Actionable(iface, "set_action_target_value");
   }
 

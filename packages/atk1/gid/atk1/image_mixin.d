@@ -43,7 +43,7 @@ template ImageT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetImageDescription()
   {
     auto _klass = cast(AtkImageIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.image.Image._getGType);
@@ -67,7 +67,7 @@ template ImageT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetImageLocale()
   {
     auto _klass = cast(AtkImageIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.image.Image._getGType);
@@ -96,9 +96,9 @@ template ImageT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetImagePosition`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetImagePosition(out int x, out int y, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(AtkImageIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.image.Image._getGType);
@@ -123,9 +123,9 @@ template ImageT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetImageSize`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetImageSize(out int width, out int height)
   {
     auto _klass = cast(AtkImageIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.image.Image._getGType);
@@ -146,9 +146,9 @@ template ImageT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetImageDescription`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetImageDescription(string description)
   {
     auto _klass = cast(AtkImageIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.image.Image._getGType);
@@ -239,11 +239,11 @@ template ImageT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.atk1.image.Image (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_atk1_image_Image(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageDescription", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageLocale", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImagePosition", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageSize", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetImageDescription", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_atk1_image_Image(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageDescription", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageLocale", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImagePosition", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageSize", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetImageDescription", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.atk1.image.Image vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -251,15 +251,15 @@ template ImageT()
   */
   static void _installIfaceVfuncs_gid_atk1_image_Image(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageDescription", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageDescription", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.image.Image.vfuncGetImageDescription is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageLocale", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageLocale", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.image.Image.vfuncGetImageLocale is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImagePosition", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImagePosition", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_image_Image(iface, "get_image_position");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageSize", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetImageSize", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_image_Image(iface, "get_image_size");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetImageDescription", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetImageDescription", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_image_Image(iface, "set_image_description");
   }
 

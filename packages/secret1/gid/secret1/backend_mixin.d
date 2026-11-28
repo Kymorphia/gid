@@ -48,9 +48,9 @@ template BackendT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncClearFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncClearFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(SecretBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.secret1.backend.Backend._getGType);
@@ -78,7 +78,7 @@ template BackendT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncEnsureForFlags(gid.secret1.types.BackendFlags flags, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(SecretBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.secret1.backend.Backend._getGType);
@@ -116,9 +116,9 @@ template BackendT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEnsureForFlagsFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncEnsureForFlagsFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(SecretBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.secret1.backend.Backend._getGType);
@@ -144,9 +144,9 @@ template BackendT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncLookupFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.secret1.value.Value vfuncLookupFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(SecretBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.secret1.backend.Backend._getGType);
@@ -173,9 +173,9 @@ template BackendT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncStoreFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncStoreFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(SecretBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.secret1.backend.Backend._getGType);
@@ -191,11 +191,11 @@ template BackendT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.secret1.backend.Backend (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_secret1_backend_Backend(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlags", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlagsFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStoreFinish", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_secret1_backend_Backend(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlags", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlagsFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStoreFinish", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.secret1.backend.Backend vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -203,15 +203,15 @@ template BackendT()
   */
   static void _installIfaceVfuncs_gid_secret1_backend_Backend(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_secret1_backend_Backend(iface, "clear_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlags", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlags", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.secret1.backend.Backend.vfuncEnsureForFlags is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlagsFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnsureForFlagsFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_secret1_backend_Backend(iface, "ensure_for_flags_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_secret1_backend_Backend(iface, "lookup_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStoreFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStoreFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_secret1_backend_Backend(iface, "store_finish");
   }
 

@@ -47,9 +47,9 @@ template SymbolicPaintableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSnapshotSymbolic`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSnapshotSymbolic(gid.gdk4.snapshot.Snapshot snapshot, double width, double height, gid.gdk4.rgba.RGBA[] colors)
   {
     auto _klass = cast(GtkSymbolicPaintableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.symbolic_paintable.SymbolicPaintable._getGType);
@@ -80,9 +80,9 @@ template SymbolicPaintableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSnapshotWithWeight`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSnapshotWithWeight(gid.gdk4.snapshot.Snapshot snapshot, double width, double height, gid.gdk4.rgba.RGBA[] colors, double weight)
   {
     auto _klass = cast(GtkSymbolicPaintableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.symbolic_paintable.SymbolicPaintable._getGType);
@@ -143,11 +143,11 @@ template SymbolicPaintableT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk4.symbolic_paintable.SymbolicPaintable (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk4_symbolic_paintable_SymbolicPaintable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotSymbolic", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotWithWeight", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk4_symbolic_paintable_SymbolicPaintable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotSymbolic", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotWithWeight", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk4.symbolic_paintable.SymbolicPaintable vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -155,9 +155,9 @@ template SymbolicPaintableT()
   */
   static void _installIfaceVfuncs_gid_gtk4_symbolic_paintable_SymbolicPaintable(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotSymbolic", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotSymbolic", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_symbolic_paintable_SymbolicPaintable(iface, "snapshot_symbolic");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotWithWeight", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSnapshotWithWeight", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_symbolic_paintable_SymbolicPaintable(iface, "snapshot_with_weight");
   }
 

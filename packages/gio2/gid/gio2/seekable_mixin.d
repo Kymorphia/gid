@@ -42,9 +42,9 @@ template SeekableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSeekableCanSeek`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSeekableCanSeek()
   {
     auto _klass = cast(GSeekableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.seekable.Seekable._getGType);
@@ -64,9 +64,9 @@ template SeekableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSeekableCanTruncate`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSeekableCanTruncate()
   {
     auto _klass = cast(GSeekableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.seekable.Seekable._getGType);
@@ -106,9 +106,9 @@ template SeekableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSeekableSeek`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSeekableSeek(long offset, gid.glib2.types.SeekType type, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GSeekableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.seekable.Seekable._getGType);
@@ -131,9 +131,9 @@ template SeekableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSeekableTell`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected long vfuncSeekableTell()
   {
     auto _klass = cast(GSeekableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.seekable.Seekable._getGType);
@@ -167,9 +167,9 @@ template SeekableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSeekableTruncateFn`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSeekableTruncateFn(long offset, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GSeekableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.seekable.Seekable._getGType);
@@ -284,11 +284,11 @@ template SeekableT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.seekable.Seekable (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_seekable_Seekable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanSeek", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanTruncate", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableSeek", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTell", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTruncateFn", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_seekable_Seekable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanSeek", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanTruncate", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableSeek", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTell", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTruncateFn", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.seekable.Seekable vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -296,15 +296,15 @@ template SeekableT()
   */
   static void _installIfaceVfuncs_gid_gio2_seekable_Seekable(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanSeek", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanSeek", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_seekable_Seekable(iface, "can_seek");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanTruncate", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableCanTruncate", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_seekable_Seekable(iface, "can_truncate");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableSeek", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableSeek", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_seekable_Seekable(iface, "seek");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTell", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTell", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_seekable_Seekable(iface, "tell");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTruncateFn", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSeekableTruncateFn", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_seekable_Seekable(iface, "truncate_fn");
   }
 

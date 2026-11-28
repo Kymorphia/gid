@@ -36,11 +36,11 @@ template StyleProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetIconFactory`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Will always return null for all GTK-provided style providers.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk3.icon_factory.IconFactory vfuncGetIconFactory(gid.gtk3.widget_path.WidgetPath path)
   {
     auto _klass = cast(GtkStyleProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.style_provider.StyleProvider._getGType);
@@ -65,12 +65,12 @@ template StyleProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetStyle`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Will always return null for all GTK-provided style providers
             as the interface cannot correctly work the way CSS is specified.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk3.style_properties.StyleProperties vfuncGetStyle(gid.gtk3.widget_path.WidgetPath path)
   {
     auto _klass = cast(GtkStyleProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.style_provider.StyleProvider._getGType);
@@ -97,9 +97,9 @@ template StyleProviderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetStyleProperty`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetStyleProperty(gid.gtk3.widget_path.WidgetPath path, gid.gtk3.types.StateFlags state, gid.gobject2.param_spec.ParamSpec pspec, out gid.gobject2.value.Value value)
   {
     auto _klass = cast(GtkStyleProviderIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.style_provider.StyleProvider._getGType);
@@ -172,11 +172,11 @@ template StyleProviderT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk3.style_provider.StyleProvider (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk3_style_provider_StyleProvider(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconFactory", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyle", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyleProperty", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk3_style_provider_StyleProvider(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconFactory", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyle", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyleProperty", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk3.style_provider.StyleProvider vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -184,11 +184,11 @@ template StyleProviderT()
   */
   static void _installIfaceVfuncs_gid_gtk3_style_provider_StyleProvider(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconFactory", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIconFactory", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_style_provider_StyleProvider(iface, "get_icon_factory");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyle", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyle", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_style_provider_StyleProvider(iface, "get_style");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyleProperty", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStyleProperty", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_style_provider_StyleProvider(iface, "get_style_property");
   }
 

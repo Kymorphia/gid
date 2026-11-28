@@ -185,7 +185,7 @@ template FontChooserT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncFontActivated(string fontname)
   {
     auto _klass = cast(GtkFontChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.font_chooser.FontChooser._getGType);
@@ -207,12 +207,12 @@ template FontChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetFontFace`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton]
         instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.pango1.font_face.FontFace vfuncGetFontFace()
   {
     auto _klass = cast(GtkFontChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.font_chooser.FontChooser._getGType);
@@ -237,12 +237,12 @@ template FontChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetFontFamily`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton]
         instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.pango1.font_family.FontFamily vfuncGetFontFamily()
   {
     auto _klass = cast(GtkFontChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.font_chooser.FontChooser._getGType);
@@ -263,12 +263,12 @@ template FontChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetFontMap`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton]
         instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.pango1.font_map.FontMap vfuncGetFontMap()
   {
     auto _klass = cast(GtkFontChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.font_chooser.FontChooser._getGType);
@@ -289,12 +289,12 @@ template FontChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetFontSize`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton]
         instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetFontSize()
   {
     auto _klass = cast(GtkFontChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.font_chooser.FontChooser._getGType);
@@ -321,7 +321,7 @@ template FontChooserT()
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton]
         instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetFilterFunc(gid.gtk4.types.FontFilterFunc filter = null)
   {
     auto _klass = cast(GtkFontChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.font_chooser.FontChooser._getGType);
@@ -385,12 +385,12 @@ template FontChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetFontMap`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton]
         instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetFontMap(gid.pango1.font_map.FontMap fontmap = null)
   {
     auto _klass = cast(GtkFontChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.font_chooser.FontChooser._getGType);
@@ -819,11 +819,11 @@ template FontChooserT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk4.font_chooser.FontChooser (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk4_font_chooser_FontChooser(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFontActivated", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFace", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFamily", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontMap", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontSize", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFilterFunc", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFontMap", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk4_font_chooser_FontChooser(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFontActivated", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFace", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFamily", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontMap", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontSize", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFilterFunc", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFontMap", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk4.font_chooser.FontChooser vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -831,19 +831,19 @@ template FontChooserT()
   */
   static void _installIfaceVfuncs_gid_gtk4_font_chooser_FontChooser(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFontActivated", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFontActivated", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_font_chooser_FontChooser(iface, "font_activated");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFace", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFace", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_font_chooser_FontChooser(iface, "get_font_face");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFamily", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontFamily", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_font_chooser_FontChooser(iface, "get_font_family");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontMap", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontMap", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_font_chooser_FontChooser(iface, "get_font_map");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontSize", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFontSize", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_font_chooser_FontChooser(iface, "get_font_size");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFilterFunc", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFilterFunc", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk4.font_chooser.FontChooser.vfuncSetFilterFunc is not supported: parameter 'filter' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFontMap", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetFontMap", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_font_chooser_FontChooser(iface, "set_font_map");
   }
 

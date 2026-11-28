@@ -23,7 +23,7 @@ template CellAccessibleParentT()
 {
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncActivate(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -34,7 +34,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncEdit(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -45,7 +45,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncExpandCollapse(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -56,7 +56,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetCellArea(gid.gtk3.cell_accessible.CellAccessible cell, out gid.gdk3.rectangle.Rectangle cellRect)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -67,7 +67,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetCellExtents(gid.gtk3.cell_accessible.CellAccessible cell, out int x, out int y, out int width, out int height, gid.atk1.types.CoordType coordType)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -78,7 +78,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetCellPosition(gid.gtk3.cell_accessible.CellAccessible cell, out int row, out int column)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -89,7 +89,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetChildIndex(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -102,7 +102,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.object.ObjectWrap[] vfuncGetColumnHeaderCells(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -116,7 +116,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk3.types.CellRendererState vfuncGetRendererState(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -130,7 +130,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.atk1.object.ObjectWrap[] vfuncGetRowHeaderCells(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -144,7 +144,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCellAccessibleParentGrabFocus(gid.gtk3.cell_accessible.CellAccessible cell)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -157,7 +157,7 @@ template CellAccessibleParentT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUpdateRelationset(gid.gtk3.cell_accessible.CellAccessible cell, gid.atk1.relation_set.RelationSet relationset)
   {
     auto _klass = cast(GtkCellAccessibleParentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.cell_accessible_parent.CellAccessibleParent._getGType);
@@ -253,11 +253,11 @@ template CellAccessibleParentT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk3.cell_accessible_parent.CellAccessibleParent (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk3_cell_accessible_parent_CellAccessibleParent(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivate", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEdit", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncExpandCollapse", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellArea", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellExtents", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellPosition", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildIndex", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRendererState", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCellAccessibleParentGrabFocus", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateRelationset", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk3_cell_accessible_parent_CellAccessibleParent(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivate", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEdit", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncExpandCollapse", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellArea", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellExtents", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellPosition", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildIndex", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRendererState", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCellAccessibleParentGrabFocus", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateRelationset", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk3.cell_accessible_parent.CellAccessibleParent vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -265,29 +265,29 @@ template CellAccessibleParentT()
   */
   static void _installIfaceVfuncs_gid_gtk3_cell_accessible_parent_CellAccessibleParent(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivate", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivate", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "activate");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEdit", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEdit", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "edit");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncExpandCollapse", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncExpandCollapse", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "expand_collapse");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellArea", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellArea", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "get_cell_area");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellExtents", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellExtents", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "get_cell_extents");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellPosition", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCellPosition", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "get_cell_position");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildIndex", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildIndex", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "get_child_index");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "get_column_header_cells");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRendererState", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRendererState", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "get_renderer_state");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRowHeaderCells", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "get_row_header_cells");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCellAccessibleParentGrabFocus", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCellAccessibleParentGrabFocus", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "grab_focus");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateRelationset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUpdateRelationset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_cell_accessible_parent_CellAccessibleParent(iface, "update_relationset");
   }
 

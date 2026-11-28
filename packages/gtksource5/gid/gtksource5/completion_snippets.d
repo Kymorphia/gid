@@ -91,7 +91,7 @@ class CompletionSnippets : gid.gobject2.object.ObjectWrap, gid.gtksource5.comple
   /** */
   this() nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
     }

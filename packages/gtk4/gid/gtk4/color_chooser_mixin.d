@@ -129,11 +129,11 @@ template ColorChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAddPalette`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.color_dialog.ColorDialog] instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncAddPalette(gid.gtk4.types.Orientation orientation, int colorsPerLine, gid.gdk4.rgba.RGBA[] colors = null)
   {
     auto _klass = cast(GtkColorChooserInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.color_chooser.ColorChooser._getGType);
@@ -149,7 +149,7 @@ template ColorChooserT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncColorActivated(gid.gdk4.rgba.RGBA color)
   {
     auto _klass = cast(GtkColorChooserInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.color_chooser.ColorChooser._getGType);
@@ -168,11 +168,11 @@ template ColorChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetRgba`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.color_dialog.ColorDialog] instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetRgba(out gid.gdk4.rgba.RGBA color)
   {
     auto _klass = cast(GtkColorChooserInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.color_chooser.ColorChooser._getGType);
@@ -191,11 +191,11 @@ template ColorChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetRgba`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gtk4.color_dialog.ColorDialog] instead
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetRgba(gid.gdk4.rgba.RGBA color)
   {
     auto _klass = cast(GtkColorChooserInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.color_chooser.ColorChooser._getGType);
@@ -354,11 +354,11 @@ template ColorChooserT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk4.color_chooser.ColorChooser (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk4_color_chooser_ColorChooser(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPalette", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncColorActivated", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRgba", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetRgba", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk4_color_chooser_ColorChooser(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPalette", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncColorActivated", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRgba", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetRgba", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk4.color_chooser.ColorChooser vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -366,13 +366,13 @@ template ColorChooserT()
   */
   static void _installIfaceVfuncs_gid_gtk4_color_chooser_ColorChooser(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPalette", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPalette", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_color_chooser_ColorChooser(iface, "add_palette");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncColorActivated", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncColorActivated", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_color_chooser_ColorChooser(iface, "color_activated");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRgba", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRgba", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_color_chooser_ColorChooser(iface, "get_rgba");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetRgba", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetRgba", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_color_chooser_ColorChooser(iface, "set_rgba");
   }
 

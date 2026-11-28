@@ -27,7 +27,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -92,7 +92,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetMaxSize` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected size_t vfuncGetMaxSize(gid.gst1.buffer.Buffer inputMeta)
   {
@@ -111,7 +111,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetSupportedFlags` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gstrtp1.types.RTPHeaderExtensionFlags vfuncGetSupportedFlags()
   {
@@ -137,7 +137,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncRead` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncRead(gid.gstrtp1.types.RTPHeaderExtensionFlags readFlags, ubyte[] data, gid.gst1.buffer.Buffer buffer)
   {
@@ -166,7 +166,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncSetAttributes` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncSetAttributes(gid.gstrtp1.types.RTPHeaderExtensionDirection direction, string attributes)
   {
@@ -194,7 +194,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncSetCapsFromAttributes` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncSetCapsFromAttributes(gid.gst1.caps.Caps caps)
   {
@@ -217,7 +217,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncSetNonRtpSinkCaps` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncSetNonRtpSinkCaps(gid.gst1.caps.Caps caps)
   {
@@ -240,7 +240,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncUpdateNonRtpSrcCaps` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncUpdateNonRtpSrcCaps(gid.gst1.caps.Caps caps)
   {
@@ -268,7 +268,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncWrite` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected ptrdiff_t vfuncWrite(gid.gst1.buffer.Buffer inputMeta, gid.gstrtp1.types.RTPHeaderExtensionFlags writeFlags, gid.gst1.buffer.Buffer output, ubyte[] data)
   {
@@ -543,7 +543,7 @@ class RTPHeaderExtension : gid.gst1.element.Element
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from RTPHeaderExtension

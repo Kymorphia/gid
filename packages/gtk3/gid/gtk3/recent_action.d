@@ -37,7 +37,7 @@ class RecentAction : gid.gtk3.action.Action, gid.gtk3.recent_chooser.RecentChoos
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -115,7 +115,7 @@ class RecentAction : gid.gtk3.action.Action, gid.gtk3.recent_chooser.RecentChoos
   */
   this(string name, string label = null, string tooltip = null, string stockId = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

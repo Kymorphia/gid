@@ -89,7 +89,7 @@ class ColorChooserDialog : gid.gtk3.dialog.Dialog, gid.gtk3.color_chooser.ColorC
   */
   this(string title = null, gid.gtk3.window.Window parent = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, title !is null || parent !is null), Yes.Take);
     }

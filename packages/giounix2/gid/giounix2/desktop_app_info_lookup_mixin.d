@@ -43,12 +43,12 @@ template DesktopAppInfoLookupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetDefaultForUriScheme`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: The [gid.giounix2.desktop_app_info_lookup.DesktopAppInfoLookup] interface is
           deprecated and unused by GIO.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.app_info.AppInfo vfuncGetDefaultForUriScheme(string uriScheme)
   {
     auto _klass = cast(GDesktopAppInfoLookupIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.giounix2.desktop_app_info_lookup.DesktopAppInfoLookup._getGType);
@@ -91,11 +91,11 @@ template DesktopAppInfoLookupT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.giounix2.desktop_app_info_lookup.DesktopAppInfoLookup (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_giounix2_desktop_app_info_lookup_DesktopAppInfoLookup(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultForUriScheme", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_giounix2_desktop_app_info_lookup_DesktopAppInfoLookup(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultForUriScheme", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.giounix2.desktop_app_info_lookup.DesktopAppInfoLookup vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -103,7 +103,7 @@ template DesktopAppInfoLookupT()
   */
   static void _installIfaceVfuncs_gid_giounix2_desktop_app_info_lookup_DesktopAppInfoLookup(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultForUriScheme", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultForUriScheme", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_giounix2_desktop_app_info_lookup_DesktopAppInfoLookup(iface, "get_default_for_uri_scheme");
   }
 

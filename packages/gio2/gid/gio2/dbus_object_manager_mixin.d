@@ -41,9 +41,9 @@ template DBusObjectManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetInterface`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.dbus_interface.DBusInterface vfuncGetInterface(string objectPath, string interfaceName)
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -69,9 +69,9 @@ template DBusObjectManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetObject`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.dbus_object.DBusObject vfuncGetObject(string objectPath)
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -94,7 +94,7 @@ template DBusObjectManagerT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetObjectPath()
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -117,9 +117,9 @@ template DBusObjectManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetObjects`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.dbus_object.DBusObject[] vfuncGetObjects()
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -142,9 +142,9 @@ template DBusObjectManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncInterfaceAdded`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncInterfaceAdded(gid.gio2.dbus_object.DBusObject object, gid.gio2.dbus_interface.DBusInterface interface_)
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -164,9 +164,9 @@ template DBusObjectManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncInterfaceRemoved`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncInterfaceRemoved(gid.gio2.dbus_object.DBusObject object, gid.gio2.dbus_interface.DBusInterface interface_)
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -185,9 +185,9 @@ template DBusObjectManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncObjectAdded`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncObjectAdded(gid.gio2.dbus_object.DBusObject object)
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -206,9 +206,9 @@ template DBusObjectManagerT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncObjectRemoved`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncObjectRemoved(gid.gio2.dbus_object.DBusObject object)
   {
     auto _klass = cast(GDBusObjectManagerIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dbus_object_manager.DBusObjectManager._getGType);
@@ -505,11 +505,11 @@ template DBusObjectManagerT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.dbus_object_manager.DBusObjectManager (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_dbus_object_manager_DBusObjectManager(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInterface", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObject", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjectPath", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjects", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceAdded", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceRemoved", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectAdded", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectRemoved", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_dbus_object_manager_DBusObjectManager(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInterface", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObject", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjectPath", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjects", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceAdded", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceRemoved", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectAdded", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectRemoved", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.dbus_object_manager.DBusObjectManager vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -517,21 +517,21 @@ template DBusObjectManagerT()
   */
   static void _installIfaceVfuncs_gid_gio2_dbus_object_manager_DBusObjectManager(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInterface", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInterface", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dbus_object_manager_DBusObjectManager(iface, "get_interface");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObject", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObject", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dbus_object_manager_DBusObjectManager(iface, "get_object");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjectPath", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjectPath", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.dbus_object_manager.DBusObjectManager.vfuncGetObjectPath is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjects", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetObjects", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dbus_object_manager_DBusObjectManager(iface, "get_objects");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceAdded", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceAdded", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dbus_object_manager_DBusObjectManager(iface, "interface_added");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceRemoved", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncInterfaceRemoved", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dbus_object_manager_DBusObjectManager(iface, "interface_removed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectAdded", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectAdded", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dbus_object_manager_DBusObjectManager(iface, "object_added");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectRemoved", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncObjectRemoved", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dbus_object_manager_DBusObjectManager(iface, "object_removed");
   }
 

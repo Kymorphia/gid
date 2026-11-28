@@ -49,7 +49,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -161,7 +161,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupByAddress` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected string vfuncLookupByAddress(gid.gio2.inet_address.InetAddress address, gid.gio2.cancellable.Cancellable cancellable = null)
   {
@@ -234,7 +234,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupByAddressFinish` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected string vfuncLookupByAddressFinish(gid.gio2.async_result.AsyncResult result)
   {
@@ -287,7 +287,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupByName` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.inet_address.InetAddress[] vfuncLookupByName(string hostname, gid.gio2.cancellable.Cancellable cancellable = null)
   {
@@ -364,7 +364,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupByNameFinish` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.inet_address.InetAddress[] vfuncLookupByNameFinish(gid.gio2.async_result.AsyncResult result)
   {
@@ -398,7 +398,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupByNameWithFlags` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.inet_address.InetAddress[] vfuncLookupByNameWithFlags(string hostname, gid.gio2.types.ResolverNameLookupFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
@@ -476,7 +476,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupByNameWithFlagsFinish` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.inet_address.InetAddress[] vfuncLookupByNameWithFlagsFinish(gid.gio2.async_result.AsyncResult result)
   {
@@ -517,7 +517,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupRecords` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.glib2.variant.Variant[] vfuncLookupRecords(string rrname, gid.gio2.types.ResolverRecordType recordType, gid.gio2.cancellable.Cancellable cancellable = null)
   {
@@ -598,7 +598,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupRecordsFinish` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.glib2.variant.Variant[] vfuncLookupRecordsFinish(gid.gio2.async_result.AsyncResult result)
   {
@@ -660,7 +660,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncLookupServiceFinish` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.srv_target.SrvTarget[] vfuncLookupServiceFinish(gid.gio2.async_result.AsyncResult result)
   {
@@ -1264,7 +1264,7 @@ class Resolver : gid.gobject2.object.ObjectWrap
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from Resolver

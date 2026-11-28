@@ -31,9 +31,9 @@ template SwipeableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCancelProgress`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected double vfuncGetCancelProgress()
   {
     auto _klass = cast(AdwSwipeableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.adw1.swipeable.Swipeable._getGType);
@@ -54,9 +54,9 @@ template SwipeableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetDistance`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected double vfuncGetDistance()
   {
     auto _klass = cast(AdwSwipeableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.adw1.swipeable.Swipeable._getGType);
@@ -75,9 +75,9 @@ template SwipeableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetProgress`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected double vfuncGetProgress()
   {
     auto _klass = cast(AdwSwipeableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.adw1.swipeable.Swipeable._getGType);
@@ -99,9 +99,9 @@ template SwipeableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetSnapPoints`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected double[] vfuncGetSnapPoints()
   {
     auto _klass = cast(AdwSwipeableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.adw1.swipeable.Swipeable._getGType);
@@ -140,9 +140,9 @@ template SwipeableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetSwipeArea`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetSwipeArea(gid.adw1.types.NavigationDirection navigationDirection, bool isDrag, out gid.gdk4.rectangle.Rectangle rect)
   {
     auto _klass = cast(AdwSwipeableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.adw1.swipeable.Swipeable._getGType);
@@ -231,11 +231,11 @@ template SwipeableT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.adw1.swipeable.Swipeable (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_adw1_swipeable_Swipeable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCancelProgress", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDistance", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetProgress", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSnapPoints", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSwipeArea", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_adw1_swipeable_Swipeable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCancelProgress", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDistance", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetProgress", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSnapPoints", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSwipeArea", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.adw1.swipeable.Swipeable vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -243,15 +243,15 @@ template SwipeableT()
   */
   static void _installIfaceVfuncs_gid_adw1_swipeable_Swipeable(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCancelProgress", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCancelProgress", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_adw1_swipeable_Swipeable(iface, "get_cancel_progress");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDistance", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDistance", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_adw1_swipeable_Swipeable(iface, "get_distance");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetProgress", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetProgress", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_adw1_swipeable_Swipeable(iface, "get_progress");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSnapPoints", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSnapPoints", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_adw1_swipeable_Swipeable(iface, "get_snap_points");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSwipeArea", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSwipeArea", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_adw1_swipeable_Swipeable(iface, "get_swipe_area");
   }
 

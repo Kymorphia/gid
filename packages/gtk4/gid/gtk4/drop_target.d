@@ -101,7 +101,7 @@ class DropTarget : gid.gtk4.event_controller.EventController
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -274,7 +274,7 @@ class DropTarget : gid.gtk4.event_controller.EventController
   */
   this(gid.gobject2.types.GType type, gid.gdk4.types.DragAction actions) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

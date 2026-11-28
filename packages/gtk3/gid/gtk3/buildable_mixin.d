@@ -45,9 +45,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAddChild`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncAddChild(gid.gtk3.builder.Builder builder, gid.gobject2.object.ObjectWrap child, string type = null)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -72,9 +72,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncConstructChild`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gobject2.object.ObjectWrap vfuncConstructChild(gid.gtk3.builder.Builder builder, string name)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -101,9 +101,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCustomFinished`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncCustomFinished(gid.gtk3.builder.Builder builder, gid.gobject2.object.ObjectWrap child, string tagname, void* data = null)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -130,9 +130,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCustomTagStart`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCustomTagStart(gid.gtk3.builder.Builder builder, gid.gobject2.object.ObjectWrap child, string tagname, out gid.glib2.types.MarkupParser parser, out void* data)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -156,9 +156,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetInternalChild`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gobject2.object.ObjectWrap vfuncGetInternalChild(gid.gtk3.builder.Builder builder, string childname)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -185,7 +185,7 @@ template BuildableT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetName()
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -211,9 +211,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncParserFinished`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncParserFinished(gid.gtk3.builder.Builder builder)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -234,9 +234,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetBuildableProperty`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetBuildableProperty(gid.gtk3.builder.Builder builder, string name, gid.gobject2.value.Value value)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -256,9 +256,9 @@ template BuildableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetName`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetName(string name)
   {
     auto _klass = cast(GtkBuildableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.buildable.Buildable._getGType);
@@ -416,11 +416,11 @@ template BuildableT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk3.buildable.Buildable (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk3_buildable_Buildable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddChild", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConstructChild", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomFinished", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomTagStart", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInternalChild", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParserFinished", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetBuildableProperty", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetName", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk3_buildable_Buildable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddChild", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConstructChild", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomFinished", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomTagStart", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInternalChild", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParserFinished", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetBuildableProperty", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetName", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk3.buildable.Buildable vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -428,23 +428,23 @@ template BuildableT()
   */
   static void _installIfaceVfuncs_gid_gtk3_buildable_Buildable(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddChild", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddChild", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "add_child");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConstructChild", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConstructChild", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "construct_child");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomFinished", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomFinished", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "custom_finished");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomTagStart", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCustomTagStart", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "custom_tag_start");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInternalChild", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetInternalChild", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "get_internal_child");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk3.buildable.Buildable.vfuncGetName is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParserFinished", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParserFinished", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "parser_finished");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetBuildableProperty", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetBuildableProperty", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "set_buildable_property");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_buildable_Buildable(iface, "set_name");
   }
 

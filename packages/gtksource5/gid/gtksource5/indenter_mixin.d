@@ -78,7 +78,7 @@ template IndenterT()
       to chain up from an override.
       Overriding it from D is not supported (InOut param 'iter' of type 'TextIter' in callback with C type 'GtkTextIter*' and ownership 'None' is not supported (requires a pointer to an instance pointer with full ownership, or a Wrap parameter with transfer none and a gid-borrow owner)).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncIndent(gid.gtksource5.view.View view, gid.gtk4.text_iter.TextIter iter)
   {
     auto _klass = cast(GtkSourceIndenterInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource5.indenter.Indenter._getGType);
@@ -109,9 +109,9 @@ template IndenterT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIsTrigger`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIsTrigger(gid.gtksource5.view.View view, gid.gtk4.text_iter.TextIter location, gid.gdk4.types.ModifierType state, uint keyval)
   {
     auto _klass = cast(GtkSourceIndenterInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource5.indenter.Indenter._getGType);
@@ -178,11 +178,11 @@ template IndenterT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtksource5.indenter.Indenter (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtksource5_indenter_Indenter(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIndent", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsTrigger", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtksource5_indenter_Indenter(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIndent", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsTrigger", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtksource5.indenter.Indenter vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -190,9 +190,9 @@ template IndenterT()
   */
   static void _installIfaceVfuncs_gid_gtksource5_indenter_Indenter(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIndent", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIndent", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtksource5.indenter.Indenter.vfuncIndent is not supported: InOut param 'iter' of type 'TextIter' in callback with C type 'GtkTextIter*' and ownership 'None' is not supported (requires a pointer to an instance pointer with full ownership, or a Wrap parameter with transfer none and a gid-borrow owner)");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsTrigger", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsTrigger", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource5_indenter_Indenter(iface, "is_trigger");
   }
 

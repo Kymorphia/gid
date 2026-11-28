@@ -29,7 +29,7 @@ class CairoContext : gid.gdk4.draw_context.DrawContext
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {

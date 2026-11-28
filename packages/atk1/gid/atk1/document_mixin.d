@@ -38,9 +38,9 @@ template DocumentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCurrentPageNumber`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetCurrentPageNumber()
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -61,13 +61,13 @@ template DocumentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetDocument`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Since 2.12. document is already a representation of
         the document. Use it directly, or one of its children, as an
         instance of the DOM.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void* vfuncGetDocument()
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -93,7 +93,7 @@ template DocumentT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetDocumentAttributeValue(string attributeName)
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -124,7 +124,7 @@ template DocumentT()
   
       Deprecated: Please use [gid.atk1.object.ObjectWrap.getObjectLocale] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetDocumentLocale()
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -149,7 +149,7 @@ template DocumentT()
       Deprecated: Since 2.12. Please use [gid.atk1.document.Document.getAttributes] to
         ask for the document type if it applies.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetDocumentType()
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -170,9 +170,9 @@ template DocumentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetPageCount`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetPageCount()
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -198,9 +198,9 @@ template DocumentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetDocumentAttribute`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetDocumentAttribute(string attributeName, string attributeValue)
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -229,9 +229,9 @@ template DocumentT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetTextSelections`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetTextSelections(gid.atk1.text_selection.TextSelection[] selections)
   {
     auto _klass = cast(AtkDocumentIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.document.Document._getGType);
@@ -647,11 +647,11 @@ template DocumentT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.atk1.document.Document (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_atk1_document_Document(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentPageNumber", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocument", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentAttributeValue", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentLocale", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentType", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPageCount", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDocumentAttribute", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetTextSelections", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_atk1_document_Document(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentPageNumber", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocument", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentAttributeValue", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentLocale", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentType", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPageCount", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDocumentAttribute", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetTextSelections", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.atk1.document.Document vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -659,21 +659,21 @@ template DocumentT()
   */
   static void _installIfaceVfuncs_gid_atk1_document_Document(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentPageNumber", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentPageNumber", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_document_Document(iface, "get_current_page_number");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocument", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocument", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_document_Document(iface, "get_document");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentAttributeValue", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentAttributeValue", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.document.Document.vfuncGetDocumentAttributeValue is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentLocale", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentLocale", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.document.Document.vfuncGetDocumentLocale is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentType", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDocumentType", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.atk1.document.Document.vfuncGetDocumentType is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPageCount", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPageCount", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_document_Document(iface, "get_page_count");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDocumentAttribute", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDocumentAttribute", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_document_Document(iface, "set_document_attribute");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetTextSelections", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetTextSelections", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_document_Document(iface, "set_text_selections");
   }
 

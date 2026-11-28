@@ -39,9 +39,9 @@ template ProxyResolverT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIsSupported`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIsSupported()
   {
     auto _klass = cast(GProxyResolverInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.proxy_resolver.ProxyResolver._getGType);
@@ -81,9 +81,9 @@ template ProxyResolverT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncLookup`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string[] vfuncLookup(string uri, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GProxyResolverInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.proxy_resolver.ProxyResolver._getGType);
@@ -125,7 +125,7 @@ template ProxyResolverT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncLookupAsync(string uri, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GProxyResolverInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.proxy_resolver.ProxyResolver._getGType);
@@ -168,9 +168,9 @@ template ProxyResolverT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncLookupFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string[] vfuncLookupFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GProxyResolverInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.proxy_resolver.ProxyResolver._getGType);
@@ -325,11 +325,11 @@ template ProxyResolverT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.proxy_resolver.ProxyResolver (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_proxy_resolver_ProxyResolver(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSupported", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookup", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_proxy_resolver_ProxyResolver(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSupported", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookup", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.proxy_resolver.ProxyResolver vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -337,13 +337,13 @@ template ProxyResolverT()
   */
   static void _installIfaceVfuncs_gid_gio2_proxy_resolver_ProxyResolver(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSupported", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSupported", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_proxy_resolver_ProxyResolver(iface, "is_supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookup", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookup", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_proxy_resolver_ProxyResolver(iface, "lookup");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.proxy_resolver.ProxyResolver.vfuncLookupAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLookupFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_proxy_resolver_ProxyResolver(iface, "lookup_finish");
   }
 

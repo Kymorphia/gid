@@ -52,9 +52,9 @@ template FrameHeaderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAddPrefix`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncAddPrefix(int priority, gid.gtk4.widget.Widget child)
   {
     auto _klass = cast(PanelFrameHeaderInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.panel1.frame_header.FrameHeader._getGType);
@@ -75,9 +75,9 @@ template FrameHeaderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAddSuffix`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncAddSuffix(int priority, gid.gtk4.widget.Widget child)
   {
     auto _klass = cast(PanelFrameHeaderInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.panel1.frame_header.FrameHeader._getGType);
@@ -97,9 +97,9 @@ template FrameHeaderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCanDrop`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCanDrop(gid.panel1.widget.Widget widget)
   {
     auto _klass = cast(PanelFrameHeaderInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.panel1.frame_header.FrameHeader._getGType);
@@ -120,9 +120,9 @@ template FrameHeaderT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncPageChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncPageChanged(gid.panel1.widget.Widget widget = null)
   {
     auto _klass = cast(PanelFrameHeaderInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.panel1.frame_header.FrameHeader._getGType);
@@ -207,11 +207,11 @@ template FrameHeaderT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.panel1.frame_header.FrameHeader (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_panel1_frame_header_FrameHeader(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPrefix", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddSuffix", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanDrop", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPageChanged", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_panel1_frame_header_FrameHeader(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPrefix", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddSuffix", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanDrop", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPageChanged", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.panel1.frame_header.FrameHeader vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -219,13 +219,13 @@ template FrameHeaderT()
   */
   static void _installIfaceVfuncs_gid_panel1_frame_header_FrameHeader(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPrefix", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddPrefix", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_panel1_frame_header_FrameHeader(iface, "add_prefix");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddSuffix", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddSuffix", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_panel1_frame_header_FrameHeader(iface, "add_suffix");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanDrop", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCanDrop", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_panel1_frame_header_FrameHeader(iface, "can_drop");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPageChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPageChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_panel1_frame_header_FrameHeader(iface, "page_changed");
   }
 

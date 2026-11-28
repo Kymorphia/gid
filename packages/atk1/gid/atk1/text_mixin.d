@@ -52,9 +52,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncTextAddSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncTextAddSelection(int startOffset, int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -75,9 +75,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCaretOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetCaretOffset()
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -99,9 +99,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCharacterAtOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected dchar vfuncGetCharacterAtOffset(int offset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -120,9 +120,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCharacterCount`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetCharacterCount()
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -152,9 +152,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCharacterExtents`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetCharacterExtents(int offset, out int x, out int y, out int width, out int height, gid.atk1.types.CoordType coords)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -171,9 +171,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetNSelections`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetNSelections()
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -201,9 +201,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetOffsetAtPoint`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetOffsetAtPoint(int x, int y, gid.atk1.types.CoordType coords)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -232,9 +232,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetRangeExtents`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetRangeExtents(int startOffset, int endOffset, gid.atk1.types.CoordType coordType, out gid.atk1.types.TextRectangle rect)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -262,9 +262,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetSelection(int selectionNum, out int startOffset, out int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -324,9 +324,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetStringAtOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetStringAtOffset(int offset, gid.atk1.types.TextGranularity granularity, out int startOffset, out int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -352,9 +352,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetText`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetText(int startOffset, int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -383,11 +383,11 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetTextAfterOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Please use [gid.atk1.text.Text.getStringAtOffset] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetTextAfterOffset(int offset, gid.atk1.types.TextBoundary boundaryType, out int startOffset, out int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -439,12 +439,12 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetTextAtOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: This method is deprecated since ATK version
         2.9.4. Please use [gid.atk1.text.Text.getStringAtOffset] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetTextAtOffset(int offset, gid.atk1.types.TextBoundary boundaryType, out int startOffset, out int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -473,11 +473,11 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetTextBeforeOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Please use [gid.atk1.text.Text.getStringAtOffset] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetTextBeforeOffset(int offset, gid.atk1.types.TextBoundary boundaryType, out int startOffset, out int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -504,9 +504,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncTextRemoveSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncTextRemoveSelection(int selectionNum)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -530,9 +530,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncScrollSubstringTo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncScrollSubstringTo(int startOffset, int endOffset, gid.atk1.types.ScrollType type)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -560,9 +560,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncScrollSubstringToPoint`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncScrollSubstringToPoint(int startOffset, int endOffset, gid.atk1.types.CoordType coords, int x, int y)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -600,9 +600,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetCaretOffset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetCaretOffset(int offset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -631,9 +631,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetSelection`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetSelection(int selectionNum, int startOffset, int endOffset)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -646,7 +646,7 @@ template TextT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncTextAttributesChanged()
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -657,7 +657,7 @@ template TextT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncTextCaretMoved(int location)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -679,9 +679,9 @@ template TextT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncTextChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncTextChanged(int position, int length)
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -692,7 +692,7 @@ template TextT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncTextSelectionChanged()
   {
     auto _klass = cast(AtkTextIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.atk1.text.Text._getGType);
@@ -1492,11 +1492,11 @@ template TextT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.atk1.text.Text (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_atk1_text_Text(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAddSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterAtOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterCount", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterExtents", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNSelections", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffsetAtPoint", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRangeExtents", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStringAtOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetText", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAfterOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAtOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextBeforeOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextRemoveSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringTo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringToPoint", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretOffset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAttributesChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextCaretMoved", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextSelectionChanged", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_atk1_text_Text(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAddSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterAtOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterCount", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterExtents", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNSelections", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffsetAtPoint", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRangeExtents", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStringAtOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetText", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAfterOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAtOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextBeforeOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextRemoveSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringTo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringToPoint", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretOffset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAttributesChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextCaretMoved", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextSelectionChanged", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.atk1.text.Text vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -1504,51 +1504,51 @@ template TextT()
   */
   static void _installIfaceVfuncs_gid_atk1_text_Text(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAddSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAddSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "add_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCaretOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_caret_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterAtOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterAtOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_character_at_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterCount", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterCount", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_character_count");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterExtents", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCharacterExtents", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_character_extents");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNSelections", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNSelections", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_n_selections");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffsetAtPoint", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetOffsetAtPoint", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_offset_at_point");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRangeExtents", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRangeExtents", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_range_extents");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStringAtOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetStringAtOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_string_at_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetText", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetText", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_text");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAfterOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAfterOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_text_after_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAtOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextAtOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_text_at_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextBeforeOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetTextBeforeOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "get_text_before_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextRemoveSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextRemoveSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "remove_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringTo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringTo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "scroll_substring_to");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringToPoint", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncScrollSubstringToPoint", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "scroll_substring_to_point");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretOffset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCaretOffset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "set_caret_offset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSelection", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "set_selection");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAttributesChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextAttributesChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "text_attributes_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextCaretMoved", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextCaretMoved", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "text_caret_moved");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "text_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextSelectionChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTextSelectionChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_atk1_text_Text(iface, "text_selection_changed");
   }
 

@@ -110,7 +110,7 @@ class Socket : gid.gobject2.object.ObjectWrap, gid.gio2.datagram_based.DatagramB
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -426,7 +426,7 @@ class Socket : gid.gobject2.object.ObjectWrap, gid.gio2.datagram_based.DatagramB
   */
   this(gid.gio2.types.SocketFamily family, gid.gio2.types.SocketType type, gid.gio2.types.SocketProtocol protocol)
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

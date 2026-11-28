@@ -26,7 +26,7 @@ class EntryIconAccessible : gid.atk1.object.ObjectWrap, gid.atk1.action.Action, 
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {

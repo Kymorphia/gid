@@ -61,7 +61,7 @@ class ActionMuxer : gid.gobject2.object.ObjectWrap, gid.gio2.action_group.Action
   /** */
   this() nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
     }

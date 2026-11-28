@@ -39,9 +39,9 @@ template TreeSortableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetSortColumnId`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetSortColumnId(out int sortColumnId, out gid.gtk3.types.SortType order)
   {
     auto _klass = cast(GtkTreeSortableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_sortable.TreeSortable._getGType);
@@ -62,9 +62,9 @@ template TreeSortableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncHasDefaultSortFunc`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncHasDefaultSortFunc()
   {
     auto _klass = cast(GtkTreeSortableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_sortable.TreeSortable._getGType);
@@ -95,7 +95,7 @@ template TreeSortableT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'sort_func' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetDefaultSortFunc(gid.gtk3.types.TreeIterCompareFunc sortFunc)
   {
     auto _klass = cast(GtkTreeSortableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_sortable.TreeSortable._getGType);
@@ -149,9 +149,9 @@ template TreeSortableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetSortColumnId`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetSortColumnId(int sortColumnId, gid.gtk3.types.SortType order)
   {
     auto _klass = cast(GtkTreeSortableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_sortable.TreeSortable._getGType);
@@ -175,7 +175,7 @@ template TreeSortableT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'sort_func' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetSortFunc(int sortColumnId, gid.gtk3.types.TreeIterCompareFunc sortFunc)
   {
     auto _klass = cast(GtkTreeSortableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_sortable.TreeSortable._getGType);
@@ -217,9 +217,9 @@ template TreeSortableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSortColumnChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSortColumnChanged()
   {
     auto _klass = cast(GtkTreeSortableIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_sortable.TreeSortable._getGType);
@@ -422,11 +422,11 @@ template TreeSortableT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk3.tree_sortable.TreeSortable (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk3_tree_sortable_TreeSortable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSortColumnId", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasDefaultSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDefaultSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortColumnId", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSortColumnChanged", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk3_tree_sortable_TreeSortable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSortColumnId", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasDefaultSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDefaultSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortColumnId", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSortColumnChanged", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk3.tree_sortable.TreeSortable vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -434,17 +434,17 @@ template TreeSortableT()
   */
   static void _installIfaceVfuncs_gid_gtk3_tree_sortable_TreeSortable(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSortColumnId", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetSortColumnId", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_tree_sortable_TreeSortable(iface, "get_sort_column_id");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasDefaultSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasDefaultSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_tree_sortable_TreeSortable(iface, "has_default_sort_func");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDefaultSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDefaultSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk3.tree_sortable.TreeSortable.vfuncSetDefaultSortFunc is not supported: parameter 'sort_func' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortColumnId", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortColumnId", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_tree_sortable_TreeSortable(iface, "set_sort_column_id");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk3.tree_sortable.TreeSortable.vfuncSetSortFunc is not supported: parameter 'sort_func' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSortColumnChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSortColumnChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_tree_sortable_TreeSortable(iface, "sort_column_changed");
   }
 

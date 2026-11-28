@@ -27,7 +27,7 @@ class Cache : gid.gobject2.object.ObjectWrap, gid.soup3.session_feature.SessionF
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -101,7 +101,7 @@ class Cache : gid.gobject2.object.ObjectWrap, gid.soup3.session_feature.SessionF
   */
   this(string cacheDir, gid.soup3.types.CacheType cacheType) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }
@@ -201,7 +201,7 @@ class Cache : gid.gobject2.object.ObjectWrap, gid.soup3.session_feature.SessionF
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from Cache

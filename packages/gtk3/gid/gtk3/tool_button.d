@@ -186,7 +186,7 @@ class ToolButton : gid.gtk3.tool_item.ToolItem, gid.gtk3.actionable.Actionable
   */
   this(gid.gtk3.widget.Widget iconWidget = null, string label = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, iconWidget !is null || label !is null), Yes.Take);
     }
@@ -228,7 +228,7 @@ class ToolButton : gid.gtk3.tool_item.ToolItem, gid.gtk3.actionable.Actionable
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncClicked` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncClicked()
   {
@@ -466,7 +466,7 @@ class ToolButton : gid.gtk3.tool_item.ToolItem, gid.gtk3.actionable.Actionable
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from ToolButton

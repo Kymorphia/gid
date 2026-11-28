@@ -35,7 +35,7 @@ template HoverProviderT()
 {
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncPopulate(gid.gtksource5.hover_context.HoverContext context, gid.gtksource5.hover_display.HoverDisplay display)
   {
     auto _klass = cast(GtkSourceHoverProviderInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource5.hover_provider.HoverProvider._getGType);
@@ -51,7 +51,7 @@ template HoverProviderT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncPopulateAsync(gid.gtksource5.hover_context.HoverContext context, gid.gtksource5.hover_display.HoverDisplay display, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GtkSourceHoverProviderInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource5.hover_provider.HoverProvider._getGType);
@@ -79,7 +79,7 @@ template HoverProviderT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncPopulateFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GtkSourceHoverProviderInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtksource5.hover_provider.HoverProvider._getGType);
@@ -129,11 +129,11 @@ template HoverProviderT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtksource5.hover_provider.HoverProvider (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtksource5_hover_provider_HoverProvider(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateFinish", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtksource5_hover_provider_HoverProvider(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateFinish", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtksource5.hover_provider.HoverProvider vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -141,11 +141,11 @@ template HoverProviderT()
   */
   static void _installIfaceVfuncs_gid_gtksource5_hover_provider_HoverProvider(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulate", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource5_hover_provider_HoverProvider(iface, "populate");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtksource5.hover_provider.HoverProvider.vfuncPopulateAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPopulateFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtksource5_hover_provider_HoverProvider(iface, "populate_finish");
   }
 

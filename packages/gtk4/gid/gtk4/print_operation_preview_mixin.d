@@ -34,9 +34,9 @@ template PrintOperationPreviewT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEndPreview`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncEndPreview()
   {
     auto _klass = cast(GtkPrintOperationPreviewIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.print_operation_preview.PrintOperationPreview._getGType);
@@ -47,7 +47,7 @@ template PrintOperationPreviewT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGotPageSize(gid.gtk4.print_context.PrintContext context, gid.gtk4.page_setup.PageSetup pageSetup)
   {
     auto _klass = cast(GtkPrintOperationPreviewIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.print_operation_preview.PrintOperationPreview._getGType);
@@ -68,9 +68,9 @@ template PrintOperationPreviewT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIsSelected`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIsSelected(int pageNr)
   {
     auto _klass = cast(GtkPrintOperationPreviewIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.print_operation_preview.PrintOperationPreview._getGType);
@@ -83,7 +83,7 @@ template PrintOperationPreviewT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncReady(gid.gtk4.print_context.PrintContext context)
   {
     auto _klass = cast(GtkPrintOperationPreviewIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.print_operation_preview.PrintOperationPreview._getGType);
@@ -112,9 +112,9 @@ template PrintOperationPreviewT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRenderPage`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRenderPage(int pageNr)
   {
     auto _klass = cast(GtkPrintOperationPreviewIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.print_operation_preview.PrintOperationPreview._getGType);
@@ -286,11 +286,11 @@ template PrintOperationPreviewT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk4.print_operation_preview.PrintOperationPreview (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk4_print_operation_preview_PrintOperationPreview(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndPreview", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGotPageSize", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSelected", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReady", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenderPage", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk4_print_operation_preview_PrintOperationPreview(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndPreview", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGotPageSize", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSelected", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReady", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenderPage", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk4.print_operation_preview.PrintOperationPreview vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -298,15 +298,15 @@ template PrintOperationPreviewT()
   */
   static void _installIfaceVfuncs_gid_gtk4_print_operation_preview_PrintOperationPreview(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndPreview", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEndPreview", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_print_operation_preview_PrintOperationPreview(iface, "end_preview");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGotPageSize", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGotPageSize", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_print_operation_preview_PrintOperationPreview(iface, "got_page_size");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSelected", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsSelected", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_print_operation_preview_PrintOperationPreview(iface, "is_selected");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReady", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReady", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_print_operation_preview_PrintOperationPreview(iface, "ready");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenderPage", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenderPage", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_print_operation_preview_PrintOperationPreview(iface, "render_page");
   }
 

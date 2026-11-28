@@ -109,7 +109,7 @@ template RetrievableT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRetrieveSecret(gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(SecretRetrievableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.secret1.retrievable.Retrievable._getGType);
@@ -148,9 +148,9 @@ template RetrievableT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRetrieveSecretFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.secret1.value.Value vfuncRetrieveSecretFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(SecretRetrievableInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.secret1.retrievable.Retrievable._getGType);
@@ -307,11 +307,11 @@ template RetrievableT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.secret1.retrievable.Retrievable (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_secret1_retrievable_Retrievable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecret", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecretFinish", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_secret1_retrievable_Retrievable(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecret", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecretFinish", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.secret1.retrievable.Retrievable vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -319,9 +319,9 @@ template RetrievableT()
   */
   static void _installIfaceVfuncs_gid_secret1_retrievable_Retrievable(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecret", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecret", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.secret1.retrievable.Retrievable.vfuncRetrieveSecret is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecretFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRetrieveSecretFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_secret1_retrievable_Retrievable(iface, "retrieve_secret_finish");
   }
 

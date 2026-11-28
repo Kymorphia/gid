@@ -65,7 +65,7 @@ class AppChooserDialog : gid.gtk4.dialog.Dialog, gid.gtk4.app_chooser.AppChooser
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -158,7 +158,7 @@ class AppChooserDialog : gid.gtk4.dialog.Dialog, gid.gtk4.app_chooser.AppChooser
   */
   this(gid.gtk4.window.Window parent, gid.gtk4.types.DialogFlags flags, gid.gio2.file.File file) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

@@ -83,7 +83,7 @@ class RecentChooserWidget : gid.gtk3.box.Box, gid.gtk3.recent_chooser.RecentChoo
   */
   this() nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
     }

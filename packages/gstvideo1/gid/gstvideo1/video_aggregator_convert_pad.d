@@ -30,7 +30,7 @@ class VideoAggregatorConvertPad : gid.gstvideo1.video_aggregator_pad.VideoAggreg
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -104,7 +104,7 @@ class VideoAggregatorConvertPad : gid.gstvideo1.video_aggregator_pad.VideoAggreg
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from VideoAggregatorConvertPad

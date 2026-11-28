@@ -45,7 +45,7 @@ class FileOutputStream : gid.gio2.output_stream.OutputStream, gid.gio2.seekable.
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -120,7 +120,7 @@ class FileOutputStream : gid.gio2.output_stream.OutputStream, gid.gio2.seekable.
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncGetEtag` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected string vfuncGetEtag()
   {
@@ -161,7 +161,7 @@ class FileOutputStream : gid.gio2.output_stream.OutputStream, gid.gio2.seekable.
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncQueryInfo` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.file_info.FileInfo vfuncQueryInfo(string attributes, gid.gio2.cancellable.Cancellable cancellable = null)
   {
@@ -236,7 +236,7 @@ class FileOutputStream : gid.gio2.output_stream.OutputStream, gid.gio2.seekable.
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncQueryInfoFinish` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected gid.gio2.file_info.FileInfo vfuncQueryInfoFinish(gid.gio2.async_result.AsyncResult result)
   {
@@ -406,7 +406,7 @@ class FileOutputStream : gid.gio2.output_stream.OutputStream, gid.gio2.seekable.
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from FileOutputStream

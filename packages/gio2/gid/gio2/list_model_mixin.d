@@ -126,9 +126,9 @@ template ListModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetItem`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gobject2.object.ObjectWrap vfuncGetItem(uint position)
   {
     auto _klass = cast(GListModelInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.list_model.ListModel._getGType);
@@ -155,9 +155,9 @@ template ListModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetItemType`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gobject2.types.GType vfuncGetItemType()
   {
     auto _klass = cast(GListModelInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.list_model.ListModel._getGType);
@@ -180,9 +180,9 @@ template ListModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetNItems`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected uint vfuncGetNItems()
   {
     auto _klass = cast(GListModelInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.list_model.ListModel._getGType);
@@ -354,11 +354,11 @@ template ListModelT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.list_model.ListModel (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_list_model_ListModel(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItem", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItemType", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNItems", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_list_model_ListModel(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItem", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItemType", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNItems", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.list_model.ListModel vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -366,11 +366,11 @@ template ListModelT()
   */
   static void _installIfaceVfuncs_gid_gio2_list_model_ListModel(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItem", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItem", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_list_model_ListModel(iface, "get_item");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItemType", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItemType", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_list_model_ListModel(iface, "get_item_type");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNItems", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNItems", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_list_model_ListModel(iface, "get_n_items");
   }
 

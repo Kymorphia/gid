@@ -59,9 +59,9 @@ template RemoteActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncActivateActionFull`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncActivateActionFull(string actionName, gid.glib2.variant.Variant parameter, gid.glib2.variant.Variant platformData)
   {
     auto _klass = cast(GRemoteActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.remote_action_group.RemoteActionGroup._getGType);
@@ -91,9 +91,9 @@ template RemoteActionGroupT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncChangeActionStateFull`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncChangeActionStateFull(string actionName, gid.glib2.variant.Variant value, gid.glib2.variant.Variant platformData)
   {
     auto _klass = cast(GRemoteActionGroupInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.remote_action_group.RemoteActionGroup._getGType);
@@ -149,11 +149,11 @@ template RemoteActionGroupT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.remote_action_group.RemoteActionGroup (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_remote_action_group_RemoteActionGroup(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateActionFull", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionStateFull", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_remote_action_group_RemoteActionGroup(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateActionFull", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionStateFull", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.remote_action_group.RemoteActionGroup vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -161,9 +161,9 @@ template RemoteActionGroupT()
   */
   static void _installIfaceVfuncs_gid_gio2_remote_action_group_RemoteActionGroup(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateActionFull", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncActivateActionFull", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_remote_action_group_RemoteActionGroup(iface, "activate_action_full");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionStateFull", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncChangeActionStateFull", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_remote_action_group_RemoteActionGroup(iface, "change_action_state_full");
   }
 

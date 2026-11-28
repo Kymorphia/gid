@@ -697,7 +697,7 @@ class Window : gid.gtk4.widget.Widget, gid.gtk4.native.Native, gid.gtk4.root.Roo
   */
   this() nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
     }
@@ -826,7 +826,7 @@ class Window : gid.gtk4.widget.Widget, gid.gtk4.native.Native, gid.gtk4.root.Roo
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncActivateDefault` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncActivateDefault()
   {
@@ -842,7 +842,7 @@ class Window : gid.gtk4.widget.Widget, gid.gtk4.native.Native, gid.gtk4.root.Roo
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncActivateFocus` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncActivateFocus()
   {
@@ -859,7 +859,7 @@ class Window : gid.gtk4.widget.Widget, gid.gtk4.native.Native, gid.gtk4.root.Roo
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncCloseRequest` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncCloseRequest()
   {
@@ -882,7 +882,7 @@ class Window : gid.gtk4.widget.Widget, gid.gtk4.native.Native, gid.gtk4.root.Roo
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncEnableDebugging` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected bool vfuncEnableDebugging(bool toggle)
   {
@@ -901,7 +901,7 @@ class Window : gid.gtk4.widget.Widget, gid.gtk4.native.Native, gid.gtk4.root.Roo
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncKeysChanged` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncKeysChanged()
   {
@@ -2099,7 +2099,7 @@ class Window : gid.gtk4.widget.Widget, gid.gtk4.native.Native, gid.gtk4.root.Roo
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from Window

@@ -53,9 +53,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncDeletePreset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncDeletePreset(string name)
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -82,9 +82,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetMeta`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetMeta(string name, string tag, out string value)
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -107,9 +107,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetPresetNames`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string[] vfuncGetPresetNames()
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -141,9 +141,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetPropertyNames`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string[] vfuncGetPropertyNames()
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -177,9 +177,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncLoadPreset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncLoadPreset(string name)
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -204,9 +204,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRenamePreset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncRenamePreset(string oldName, string newName)
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -231,9 +231,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSavePreset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSavePreset(string name)
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -260,9 +260,9 @@ template PresetT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetMeta`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetMeta(string name, string tag, string value = null)
   {
     auto _klass = cast(GstPresetInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gst1.preset.Preset._getGType);
@@ -443,11 +443,11 @@ template PresetT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gst1.preset.Preset (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gst1_preset_Preset(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeletePreset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetMeta", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPresetNames", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPropertyNames", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLoadPreset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenamePreset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSavePreset", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetMeta", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gst1_preset_Preset(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeletePreset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetMeta", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPresetNames", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPropertyNames", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLoadPreset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenamePreset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSavePreset", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetMeta", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gst1.preset.Preset vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -455,21 +455,21 @@ template PresetT()
   */
   static void _installIfaceVfuncs_gid_gst1_preset_Preset(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeletePreset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeletePreset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "delete_preset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetMeta", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetMeta", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "get_meta");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPresetNames", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPresetNames", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "get_preset_names");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPropertyNames", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPropertyNames", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "get_property_names");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLoadPreset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncLoadPreset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "load_preset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenamePreset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRenamePreset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "rename_preset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSavePreset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSavePreset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "save_preset");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetMeta", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetMeta", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gst1_preset_Preset(iface, "set_meta");
   }
 

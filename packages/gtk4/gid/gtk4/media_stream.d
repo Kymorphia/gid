@@ -44,7 +44,7 @@ class MediaStream : gid.gobject2.object.ObjectWrap, gid.gdk4.paintable.Paintable
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -206,7 +206,7 @@ class MediaStream : gid.gobject2.object.ObjectWrap, gid.gdk4.paintable.Paintable
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncPause` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncPause()
   {
@@ -252,7 +252,7 @@ class MediaStream : gid.gobject2.object.ObjectWrap, gid.gdk4.paintable.Paintable
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncRealize` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncRealize(gid.gdk4.surface.Surface surface)
   {
@@ -281,7 +281,7 @@ class MediaStream : gid.gobject2.object.ObjectWrap, gid.gdk4.paintable.Paintable
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncSeek` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncSeek(long timestamp)
   {
@@ -303,7 +303,7 @@ class MediaStream : gid.gobject2.object.ObjectWrap, gid.gdk4.paintable.Paintable
   
       Virtual method: calls the C implementation of the object's class (or of the nearest C ancestor class of a
       D subclass type), use `super.vfuncUnrealize` to chain up from an override.
-      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the class structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
   protected void vfuncUnrealize(gid.gdk4.surface.Surface surface)
   {
@@ -766,7 +766,7 @@ class MediaStream : gid.gobject2.object.ObjectWrap, gid.gdk4.paintable.Paintable
 
   /**
       Install the C virtual method trampolines of the vfunc methods which a D class overrides, in the class structure of
-      its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overrides of ancestor class vfunc methods are also
+      its GType (DiG, see gid.gobject2.object.DigSubclass). Overrides of ancestor class vfunc methods are also
       installed. Overriding a vfunc method which has no trampoline is a compile error.
       Params:
         T = D class derived from MediaStream

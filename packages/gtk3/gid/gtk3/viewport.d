@@ -108,7 +108,7 @@ class Viewport : gid.gtk3.bin.Bin, gid.gtk3.scrollable.Scrollable
   */
   this(gid.gtk3.adjustment.Adjustment hadjustment = null, gid.gtk3.adjustment.Adjustment vadjustment = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, hadjustment !is null || vadjustment !is null), Yes.Take);
     }

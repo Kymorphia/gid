@@ -129,9 +129,9 @@ template ConverterT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncConvert`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.types.ConverterResult vfuncConvert(ubyte[] inbuf, ubyte[] outbuf, gid.gio2.types.ConverterFlags flags, out size_t bytesRead, out size_t bytesWritten)
   {
     auto _klass = cast(GConverterIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.converter.Converter._getGType);
@@ -165,9 +165,9 @@ template ConverterT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReset`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncReset()
   {
     auto _klass = cast(GConverterIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.converter.Converter._getGType);
@@ -327,11 +327,11 @@ template ConverterT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.converter.Converter (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_converter_Converter(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConvert", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReset", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_converter_Converter(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConvert", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReset", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.converter.Converter vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -339,9 +339,9 @@ template ConverterT()
   */
   static void _installIfaceVfuncs_gid_gio2_converter_Converter(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConvert", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConvert", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_converter_Converter(iface, "convert");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReset", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReset", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_converter_Converter(iface, "reset");
   }
 

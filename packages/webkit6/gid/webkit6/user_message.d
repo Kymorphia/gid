@@ -34,7 +34,7 @@ class UserMessage : gid.gobject2.initially_unowned.InitiallyUnowned
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -114,7 +114,7 @@ class UserMessage : gid.gobject2.initially_unowned.InitiallyUnowned
   */
   this(string name, gid.glib2.variant.Variant parameters = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

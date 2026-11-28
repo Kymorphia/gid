@@ -74,9 +74,9 @@ private void gidRuntimeUnlock() nothrow @nogc
 
 /**
 * Initialize the D runtime if this function didn't already (once, thread safe), for D shared libraries loaded by
-* non-D programs, such as libraries exporting GObject types (gid.gobject2.object.GObjectExport calls it from a library
-* constructor and its exported get_type function). The runtime is not terminated: D objects may be referenced from
-* C until the process exits, and libraries registering static GTypes can't be unloaded. If a D program already
+* non-D programs, such as libraries exporting GObject types (gid.gobject2.object.DigObjectExport calls it from a
+* library constructor and its exported get_type function). The runtime is not terminated: D objects may be referenced
+* from C until the process exits, and libraries registering static GTypes can't be unloaded. If a D program already
 * initialized (or will initialize) the runtime, this only increments its init count, so it is not terminated when
 * main() returns either.
 *

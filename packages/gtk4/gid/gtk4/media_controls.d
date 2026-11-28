@@ -99,7 +99,7 @@ class MediaControls : gid.gtk4.widget.Widget
   */
   this(gid.gtk4.media_stream.MediaStream stream = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, stream !is null), Yes.Take);
     }

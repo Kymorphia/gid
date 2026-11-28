@@ -165,9 +165,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAppendTo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_output_stream.FileOutputStream vfuncAppendTo(gid.gio2.types.FileCreateFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -206,7 +206,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncAppendToAsync(gid.gio2.types.FileCreateFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -247,9 +247,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAppendToFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_output_stream.FileOutputStream vfuncAppendToFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -322,7 +322,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'progress_callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCopy(gid.gio2.file.File destination, gid.gio2.types.FileCopyFlags flags, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.FileProgressCallback progressCallback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -381,7 +381,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'progress_callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncCopyAsync(gid.gio2.file.File destination, gid.gio2.types.FileCopyFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.FileProgressCallback progressCallback = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -435,9 +435,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCopyFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncCopyFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -485,9 +485,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCreate`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_output_stream.FileOutputStream vfuncCreate(gid.gio2.types.FileCreateFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -527,7 +527,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncCreateAsync(gid.gio2.types.FileCreateFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -567,9 +567,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCreateFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_output_stream.FileOutputStream vfuncCreateFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -622,9 +622,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCreateReadwrite`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_iostream.FileIOStream vfuncCreateReadwrite(gid.gio2.types.FileCreateFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -664,7 +664,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncCreateReadwriteAsync(gid.gio2.types.FileCreateFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -704,9 +704,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncCreateReadwriteFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_iostream.FileIOStream vfuncCreateReadwriteFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -754,9 +754,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncDeleteFile`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncDeleteFile(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -788,7 +788,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncDeleteFileAsync(int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -826,9 +826,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncDeleteFileFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncDeleteFileFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -860,9 +860,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncDup`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file.File vfuncDup()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -899,7 +899,7 @@ template FileT()
   
       Deprecated: Use [gid.gio2.file.File.ejectMountableWithOperation] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncEjectMountable(gid.gio2.types.MountUnmountFlags flags, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -939,12 +939,12 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEjectMountableFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gio2.file.File.ejectMountableWithOperationFinish]
           instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncEjectMountableFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -983,7 +983,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncEjectMountableWithOperation(gid.gio2.types.MountUnmountFlags flags, gid.gio2.mount_operation.MountOperation mountOperation = null, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1023,9 +1023,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEjectMountableWithOperationFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncEjectMountableWithOperationFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1079,9 +1079,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEnumerateChildren`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_enumerator.FileEnumerator vfuncEnumerateChildren(string attributes, gid.gio2.types.FileQueryInfoFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1124,7 +1124,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncEnumerateChildrenAsync(string attributes, gid.gio2.types.FileQueryInfoFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1166,9 +1166,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEnumerateChildrenFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_enumerator.FileEnumerator vfuncEnumerateChildrenFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1208,9 +1208,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncEqual`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncEqual(gid.gio2.file.File file2)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1244,9 +1244,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncFindEnclosingMount`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.mount.Mount vfuncFindEnclosingMount(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1284,7 +1284,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncFindEnclosingMountAsync(int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1324,9 +1324,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncFindEnclosingMountFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.mount.Mount vfuncFindEnclosingMountFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1363,9 +1363,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetBasename`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetBasename()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1398,9 +1398,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetChildForDisplayName`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file.File vfuncGetChildForDisplayName(string displayName)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1430,9 +1430,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetParent`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file.File vfuncGetParent()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1467,9 +1467,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetParseName`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetParseName()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1494,9 +1494,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetPath`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetPath()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1524,9 +1524,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetRelativePath`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetRelativePath(gid.gio2.file.File descendant)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1551,9 +1551,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetUri`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetUri()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1585,9 +1585,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetUriScheme`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetUriScheme()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1614,9 +1614,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncHasUriScheme`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncHasUriScheme(string uriScheme)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1641,9 +1641,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncHash`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected uint vfuncHash()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1672,9 +1672,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIsNative`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIsNative()
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1715,9 +1715,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMakeDirectory`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMakeDirectory(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1747,7 +1747,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncMakeDirectoryAsync(int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1786,9 +1786,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMakeDirectoryFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMakeDirectoryFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1822,9 +1822,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMakeSymbolicLink`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMakeSymbolicLink(string symlinkValue, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1858,7 +1858,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncMakeSymbolicLinkAsync(string symlinkValue, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1898,9 +1898,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMakeSymbolicLinkFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMakeSymbolicLinkFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1951,7 +1951,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'progress_callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMeasureDiskUsage(gid.gio2.types.FileMeasureFlags flags, gid.gio2.cancellable.Cancellable cancellable, gid.gio2.types.FileMeasureProgressCallback progressCallback, out ulong diskUsage, out ulong numDirs, out ulong numFiles)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -1999,9 +1999,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMeasureDiskUsageFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMeasureDiskUsageFinish(gid.gio2.async_result.AsyncResult result, out ulong diskUsage, out ulong numDirs, out ulong numFiles)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2041,9 +2041,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMonitorDir`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_monitor.FileMonitor vfuncMonitorDir(gid.gio2.types.FileMonitorFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2087,9 +2087,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMonitorFile`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_monitor.FileMonitor vfuncMonitorFile(gid.gio2.types.FileMonitorFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2131,7 +2131,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncMountEnclosingVolume(gid.gio2.types.MountMountFlags flags, gid.gio2.mount_operation.MountOperation mountOperation = null, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2171,9 +2171,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMountEnclosingVolumeFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMountEnclosingVolumeFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2215,7 +2215,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncMountMountable(gid.gio2.types.MountMountFlags flags, gid.gio2.mount_operation.MountOperation mountOperation = null, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2257,9 +2257,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMountMountableFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file.File vfuncMountMountableFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2325,7 +2325,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'progress_callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMove(gid.gio2.file.File destination, gid.gio2.types.FileCopyFlags flags, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.FileProgressCallback progressCallback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2382,7 +2382,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'progress_callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncMoveAsync(gid.gio2.file.File destination, gid.gio2.types.FileCopyFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.FileProgressCallback progressCallback = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2437,9 +2437,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncMoveFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncMoveFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2481,9 +2481,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncOpenReadwrite`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_iostream.FileIOStream vfuncOpenReadwrite(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2521,7 +2521,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncOpenReadwriteAsync(int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2561,9 +2561,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncOpenReadwriteFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_iostream.FileIOStream vfuncOpenReadwriteFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2600,7 +2600,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncPollMountable(gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2642,9 +2642,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncPollMountableFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncPollMountableFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2683,9 +2683,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncPrefixMatches`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncPrefixMatches(gid.gio2.file.File file)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2733,9 +2733,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQueryExists`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncQueryExists(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2785,9 +2785,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQueryFilesystemInfo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_info.FileInfo vfuncQueryFilesystemInfo(string attributes, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2830,7 +2830,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncQueryFilesystemInfoAsync(string attributes, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2872,9 +2872,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQueryFilesystemInfoFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_info.FileInfo vfuncQueryFilesystemInfoFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2945,9 +2945,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQueryInfo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_info.FileInfo vfuncQueryInfo(string attributes, gid.gio2.types.FileQueryInfoFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -2989,7 +2989,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncQueryInfoAsync(string attributes, gid.gio2.types.FileQueryInfoFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3031,9 +3031,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQueryInfoFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_info.FileInfo vfuncQueryInfoFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3072,9 +3072,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQuerySettableAttributes`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_attribute_info_list.FileAttributeInfoList vfuncQuerySettableAttributes(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3110,9 +3110,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncQueryWritableNamespaces`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_attribute_info_list.FileAttributeInfoList vfuncQueryWritableNamespaces(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3150,7 +3150,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncReadAsync(int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3190,9 +3190,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReadFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_input_stream.FileInputStream vfuncReadFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3230,9 +3230,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReadFn`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_input_stream.FileInputStream vfuncReadFn(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3305,9 +3305,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReplace`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_output_stream.FileOutputStream vfuncReplace(string etag, bool makeBackup, gid.gio2.types.FileCreateFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3351,7 +3351,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncReplaceAsync(string etag, bool makeBackup, gid.gio2.types.FileCreateFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3392,9 +3392,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReplaceFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_output_stream.FileOutputStream vfuncReplaceFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3436,9 +3436,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReplaceReadwrite`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_iostream.FileIOStream vfuncReplaceReadwrite(string etag, bool makeBackup, gid.gio2.types.FileCreateFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3483,7 +3483,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncReplaceReadwriteAsync(string etag, bool makeBackup, gid.gio2.types.FileCreateFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3524,9 +3524,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReplaceReadwriteFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file_iostream.FileIOStream vfuncReplaceReadwriteFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3557,9 +3557,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncResolveRelativePath`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file.File vfuncResolveRelativePath(string relativePath)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3597,9 +3597,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetAttribute`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetAttribute(string attribute, gid.gio2.types.FileAttributeType type, void* valueP, gid.gio2.types.FileQueryInfoFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3639,7 +3639,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetAttributesAsync(gid.gio2.file_info.FileInfo info, gid.gio2.types.FileQueryInfoFlags flags, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3678,9 +3678,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetAttributesFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetAttributesFinish(gid.gio2.async_result.AsyncResult result, out gid.gio2.file_info.FileInfo info)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3722,9 +3722,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetAttributesFromInfo`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetAttributesFromInfo(gid.gio2.file_info.FileInfo info, gid.gio2.types.FileQueryInfoFlags flags, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3768,9 +3768,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetDisplayName`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file.File vfuncSetDisplayName(string displayName, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3810,7 +3810,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetDisplayNameAsync(string displayName, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3851,9 +3851,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetDisplayNameFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.file.File vfuncSetDisplayNameFinish(gid.gio2.async_result.AsyncResult res)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3893,7 +3893,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncStartMountable(gid.gio2.types.DriveStartFlags flags, gid.gio2.mount_operation.MountOperation startOperation = null, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3935,9 +3935,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncStartMountableFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncStartMountableFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -3977,7 +3977,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncStopMountable(gid.gio2.types.MountUnmountFlags flags, gid.gio2.mount_operation.MountOperation mountOperation = null, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4019,9 +4019,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncStopMountableFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncStopMountableFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4060,9 +4060,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncTrash`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncTrash(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4092,7 +4092,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncTrashAsync(int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4131,9 +4131,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncTrashFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncTrashFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4173,7 +4173,7 @@ template FileT()
   
       Deprecated: Use [gid.gio2.file.File.unmountMountableWithOperation] instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUnmountMountable(gid.gio2.types.MountUnmountFlags flags, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4215,12 +4215,12 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncUnmountMountableFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   
       Deprecated: Use [gid.gio2.file.File.unmountMountableWithOperationFinish]
           instead.
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncUnmountMountableFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4260,7 +4260,7 @@ template FileT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUnmountMountableWithOperation(gid.gio2.types.MountUnmountFlags flags, gid.gio2.mount_operation.MountOperation mountOperation = null, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -4303,9 +4303,9 @@ template FileT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncUnmountMountableWithOperationFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncUnmountMountableWithOperationFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GFileIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.file.File._getGType);
@@ -8331,11 +8331,11 @@ template FileT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.file.File (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_file_File(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendTo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopy", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreate", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwrite", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFile", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDup", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountable", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperation", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperationFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildren", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEqual", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMount", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBasename", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildForDisplayName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParent", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParseName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRelativePath", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUri", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUriScheme", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasUriScheme", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHash", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsNative", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectory", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLink", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsage", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsageFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorDir", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorFile", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolume", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolumeFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountable", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMove", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwrite", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountable", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPrefixMatches", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryExists", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQuerySettableAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryWritableNamespaces", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFn", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplace", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwrite", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncResolveRelativePath", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttribute", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFromInfo", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayName", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountable", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountable", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrash", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountable", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperation", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperationFinish", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_file_File(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendTo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopy", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreate", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwrite", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFile", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDup", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountable", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperation", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperationFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildren", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEqual", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMount", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBasename", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildForDisplayName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParent", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParseName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRelativePath", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUri", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUriScheme", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasUriScheme", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHash", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsNative", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectory", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLink", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsage", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsageFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorDir", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorFile", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolume", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolumeFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountable", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMove", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwrite", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountable", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPrefixMatches", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryExists", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQuerySettableAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryWritableNamespaces", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFn", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplace", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwrite", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncResolveRelativePath", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttribute", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFromInfo", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayName", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountable", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountable", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrash", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountable", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperation", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperationFinish", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.file.File vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -8343,201 +8343,201 @@ template FileT()
   */
   static void _installIfaceVfuncs_gid_gio2_file_File(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendTo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendTo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "append_to");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncAppendToAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAppendToFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "append_to_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopy", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopy", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncCopy is not supported: parameter 'progress_callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncCopyAsync is not supported: parameter 'progress_callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCopyFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "copy_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreate", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreate", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "create");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncCreateAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "create_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwrite", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwrite", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "create_readwrite");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncCreateReadwriteAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncCreateReadwriteFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "create_readwrite_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFile", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFile", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "delete_file");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncDeleteFileAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDeleteFileFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "delete_file_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDup", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDup", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "dup");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncEjectMountable is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "eject_mountable_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperation", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperation", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncEjectMountableWithOperation is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperationFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEjectMountableWithOperationFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "eject_mountable_with_operation_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildren", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildren", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "enumerate_children");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncEnumerateChildrenAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEnumerateChildrenFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "enumerate_children_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEqual", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncEqual", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "equal");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMount", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMount", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "find_enclosing_mount");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncFindEnclosingMountAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncFindEnclosingMountFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "find_enclosing_mount_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBasename", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBasename", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_basename");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildForDisplayName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetChildForDisplayName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_child_for_display_name");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParent", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParent", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_parent");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParseName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetParseName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_parse_name");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_path");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRelativePath", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetRelativePath", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_relative_path");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUri", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUri", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_uri");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUriScheme", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetUriScheme", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "get_uri_scheme");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasUriScheme", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHasUriScheme", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "has_uri_scheme");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHash", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHash", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "hash");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsNative", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIsNative", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "is_native");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectory", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectory", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "make_directory");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncMakeDirectoryAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeDirectoryFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "make_directory_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLink", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLink", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "make_symbolic_link");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncMakeSymbolicLinkAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMakeSymbolicLinkFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "make_symbolic_link_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsage", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsage", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncMeasureDiskUsage is not supported: parameter 'progress_callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsageFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMeasureDiskUsageFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "measure_disk_usage_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorDir", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorDir", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "monitor_dir");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorFile", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMonitorFile", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "monitor_file");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolume", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolume", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncMountEnclosingVolume is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolumeFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountEnclosingVolumeFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "mount_enclosing_volume_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncMountMountable is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMountMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "mount_mountable_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMove", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMove", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncMove is not supported: parameter 'progress_callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncMoveAsync is not supported: parameter 'progress_callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncMoveFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "move_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwrite", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwrite", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "open_readwrite");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncOpenReadwriteAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncOpenReadwriteFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "open_readwrite_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncPollMountable is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPollMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "poll_mountable_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPrefixMatches", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPrefixMatches", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "prefix_matches");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryExists", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryExists", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "query_exists");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "query_filesystem_info");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncQueryFilesystemInfoAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryFilesystemInfoFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "query_filesystem_info_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "query_info");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncQueryInfoAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryInfoFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "query_info_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQuerySettableAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQuerySettableAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "query_settable_attributes");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryWritableNamespaces", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncQueryWritableNamespaces", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "query_writable_namespaces");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncReadAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "read_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFn", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReadFn", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "read_fn");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplace", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplace", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "replace");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncReplaceAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "replace_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwrite", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwrite", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "replace_readwrite");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncReplaceReadwriteAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReplaceReadwriteFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "replace_readwrite_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncResolveRelativePath", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncResolveRelativePath", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "resolve_relative_path");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttribute", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttribute", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "set_attribute");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncSetAttributesAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "set_attributes_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFromInfo", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAttributesFromInfo", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "set_attributes_from_info");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayName", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayName", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "set_display_name");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncSetDisplayNameAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetDisplayNameFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "set_display_name_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncStartMountable is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStartMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "start_mountable_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncStopMountable is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStopMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "stop_mountable_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrash", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrash", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "trash");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncTrashAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncTrashFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "trash_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncUnmountMountable is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "unmount_mountable_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperation", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperation", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.file.File.vfuncUnmountMountableWithOperation is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperationFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnmountMountableWithOperationFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_file_File(iface, "unmount_mountable_with_operation_finish");
   }
 

@@ -219,9 +219,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAddFilter`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncAddFilter(gid.gtk3.recent_filter.RecentFilter filter)
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -238,9 +238,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetCurrentUri`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetCurrentUri()
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -266,9 +266,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetItems`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk3.recent_info.RecentInfo[] vfuncGetItems()
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -288,9 +288,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncItemActivated`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncItemActivated()
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -311,7 +311,7 @@ template RecentChooserT()
       to chain up from an override.
       Overriding it from D is not supported (callback return container type 'SList' ownership 'Container' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk3.recent_filter.RecentFilter[] vfuncListFilters()
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -333,9 +333,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRemoveFilter`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRemoveFilter(gid.gtk3.recent_filter.RecentFilter filter)
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -352,9 +352,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSelectAll`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSelectAll()
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -375,9 +375,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSelectUri`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSelectUri(string uri)
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -400,9 +400,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSelectionChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSelectionChanged()
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -423,9 +423,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetCurrentUri`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSetCurrentUri(string uri)
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -459,7 +459,7 @@ template RecentChooserT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'sort_func' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetSortFunc(gid.gtk3.types.RecentSortFunc sortFunc)
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -501,9 +501,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncUnselectAll`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUnselectAll()
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -522,9 +522,9 @@ template RecentChooserT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncUnselectUri`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUnselectUri(string uri)
   {
     auto _klass = cast(GtkRecentChooserIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.recent_chooser.RecentChooser._getGType);
@@ -1071,11 +1071,11 @@ template RecentChooserT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk3.recent_chooser.RecentChooser (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk3_recent_chooser_RecentChooser(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddFilter", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentUri", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItems", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncItemActivated", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListFilters", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFilter", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAll", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectUri", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCurrentUri", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectAll", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectUri", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk3_recent_chooser_RecentChooser(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddFilter", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentUri", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItems", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncItemActivated", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListFilters", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFilter", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAll", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectUri", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCurrentUri", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectAll", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectUri", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk3.recent_chooser.RecentChooser vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -1083,31 +1083,31 @@ template RecentChooserT()
   */
   static void _installIfaceVfuncs_gid_gtk3_recent_chooser_RecentChooser(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddFilter", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddFilter", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "add_filter");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentUri", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCurrentUri", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "get_current_uri");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItems", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetItems", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "get_items");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncItemActivated", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncItemActivated", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "item_activated");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListFilters", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncListFilters", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk3.recent_chooser.RecentChooser.vfuncListFilters is not supported: callback return container type 'SList' ownership 'Container' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFilter", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRemoveFilter", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "remove_filter");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAll", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectAll", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "select_all");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectUri", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectUri", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "select_uri");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSelectionChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "selection_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCurrentUri", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCurrentUri", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "set_current_uri");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetSortFunc", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk3.recent_chooser.RecentChooser.vfuncSetSortFunc is not supported: parameter 'sort_func' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectAll", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectAll", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "unselect_all");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectUri", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnselectUri", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_recent_chooser_RecentChooser(iface, "unselect_uri");
   }
 

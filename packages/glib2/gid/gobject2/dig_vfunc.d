@@ -4,7 +4,7 @@ module gid.gobject2.dig_vfunc;
 public import gid.core.basictypes;
 
 /**
-* `@gVirtual` and the helpers that add new virtual methods to the class struct of a D class (see GObjectSubclass).
+* `@digVirtual` and the helpers that add new virtual methods to the class struct of a D class (see DigSubclass).
 */
 import std.traits : OriginalType, Parameters, ReturnType, hasUDA, isFloatingPoint, isIntegral;
 import std.meta : staticMap;
@@ -24,14 +24,14 @@ import gid.gobject2.c.types : GObject, GTypeClass, GTypeInstance;
 * ---
 * class Shape : ObjectWrap
 * {
-*   mixin GObjectSubclass;
+*   mixin DigSubclass;
 *
-*   @gVirtual protected double vfuncArea() { return 0; }
+*   @digVirtual protected double vfuncArea() { return 0; }
 * }
 *
 * class Square : Shape
 * {
-*   mixin GObjectSubclass;
+*   mixin DigSubclass;
 *
 *   override protected double vfuncArea() { return side * side; }
 * }
@@ -39,7 +39,7 @@ import gid.gobject2.c.types : GObject, GTypeClass, GTypeInstance;
 * double a = shape.area(); // Calls the implementation of the subclass
 * ---
 *
-* The class struct of a type with `@gVirtual` methods is the class struct of the parent type followed by one function
+* The class struct of a type with `@digVirtual` methods is the class struct of the parent type followed by one function
 * pointer per method, in the order of declaration: `void*`-aligned `ReturnType function(Instance* self, Params...)`,
 * with the instance first and with `gboolean` for `bool`, `char*` for `string`, and `GObject*` for objects.
 *
@@ -47,24 +47,24 @@ import gid.gobject2.c.types : GObject, GTypeClass, GTypeInstance;
 * The return type can be `void`, `bool`, an integer, `float`, `double`, or an enum. Parameters can't be `ref`, `out`
 * or `lazy`. Strings and objects are not owned by the callee, as for `const` parameters of C functions.
 */
-struct gVirtual {}
+struct digVirtual {}
 
-// Placeholder for "no @gVirtual overload"
+// Placeholder for "no @digVirtual overload"
 private struct _DNoVirtualFn {}
 
-// First overload of a method that is marked @gVirtual and is not an override
+// First overload of a method that is marked @digVirtual and is not an override
 private template _dFirstVirtualFn(fns...)
 {
   static if (fns.length == 0)
     alias _dFirstVirtualFn = _DNoVirtualFn;
-  else static if (hasUDA!(fns[0], gVirtual) && !__traits(isOverrideFunction, fns[0]))
+  else static if (hasUDA!(fns[0], digVirtual) && !__traits(isOverrideFunction, fns[0]))
   alias _dFirstVirtualFn = fns[0];
   else
     alias _dFirstVirtualFn = _dFirstVirtualFn!(fns[1 .. $]);
 }
 
 /**
-* True if T declares a method named mem that is marked @gVirtual (see GObjectSubclass)
+* True if T declares a method named mem that is marked @digVirtual (see DigSubclass)
 */
 template _isDVirtualMember(T, string mem)
 {
@@ -74,26 +74,26 @@ template _isDVirtualMember(T, string mem)
     enum bool _isDVirtualMember = !__traits(isSame, _dFirstVirtualFn!(__traits(getOverloads, T, mem, true)), _DNoVirtualFn);
 }
 
-// The @gVirtual method
+// The @digVirtual method
 package alias _dVirtualFn(T, string mem) = _dFirstVirtualFn!(__traits(getOverloads, T, mem, true));
 
 /**
-* Argument types of a @gVirtual method
+* Argument types of a @digVirtual method
 */
 alias _dVfuncParams(T, string mem) = Parameters!(_dVirtualFn!(T, mem));
 
 /**
-* Return type of a @gVirtual method
+* Return type of a @digVirtual method
 */
 alias _dVfuncReturn(T, string mem) = ReturnType!(_dVirtualFn!(T, mem));
 
 /**
-* Name of the public method that calls a @gVirtual method (`vfuncDoThing` has the invoker `doThing`)
+* Name of the public method that calls a @digVirtual method (`vfuncDoThing` has the invoker `doThing`)
 */
 static string _dVfuncInvokerName(string mem) pure nothrow
 {
   assert(mem.length > 5 && mem[0 .. 5] == "vfunc" && mem[5] >= 'A' && mem[5] <= 'Z',
-  "@gVirtual method " ~ mem ~ " must be named vfunc followed by a name that starts in upper case");
+  "@digVirtual method " ~ mem ~ " must be named vfunc followed by a name that starts in upper case");
 
   return cast(char)(mem[5] - 'A' + 'a') ~ mem[6 .. $];
 }
@@ -113,8 +113,8 @@ private template _dVfuncCType(PT)
   else static if (is(PT : imported!"gid.gobject2.object".ObjectWrap))
   alias _dVfuncCType = GObject*;
   else
-    static assert(0, "Type " ~ PT.stringof ~ " is not supported by @gVirtual, use bool, integers, float, double, enums,"
-  ~ " string, or ObjectWrap classes");
+    static assert(0, "Type " ~ PT.stringof ~ " is not supported by @digVirtual, use bool, integers, float, double,"
+  ~ " enums, string, or ObjectWrap classes");
 }
 
 /// Argument types of the vfunc function pointer after the instance
@@ -130,8 +130,8 @@ template _dVfuncCReturn(T, string mem)
   else static if (is(R == bool) || is(R == enum) || isIntegral!R || isFloatingPoint!R)
   alias _dVfuncCReturn = _dVfuncCType!R;
   else
-    static assert(0, "Return type " ~ R.stringof ~ " of " ~ T.stringof ~ "." ~ mem ~ " is not supported by @gVirtual, use"
-  ~ " void, bool, integers, float, double, or an enum");
+    static assert(0, "Return type " ~ R.stringof ~ " of " ~ T.stringof ~ "." ~ mem ~ " is not supported by"
+  ~ " @digVirtual, use void, bool, integers, float, double, or an enum");
 }
 
 /// Value returned when no implementation is called (0 also for floating point types, whose init is NaN)
@@ -176,7 +176,7 @@ private static PT _dVfuncFromC(PT, CT)(CT val)
     return val;
 }
 
-// Offset of the function pointer of a @gVirtual method of T from the start of the class struct. The slots of T follow
+// Offset of the function pointer of a @digVirtual method of T from the start of the class struct. The slots of T follow
 // the class struct of its parent type. The start is set when the GType of T is registered.
 private template _dVfuncBase(T)
 {
@@ -184,7 +184,7 @@ private template _dVfuncBase(T)
 }
 
 /**
-* Names of the @gVirtual methods declared by T, in order of declaration
+* Names of the @digVirtual methods declared by T, in order of declaration
 */
 template _dVfuncMembers(T)
 {
@@ -221,13 +221,13 @@ private static size_t _dVfuncOffset(T, string mem)() nothrow
 }
 
 /**
-* Number of @gVirtual methods declared by T
+* Number of @digVirtual methods declared by T
 */
 enum size_t _dVfuncCount(T) = _dVfuncMembers!T.length;
 
 /**
 * Class struct size of T given the size of the class struct of its parent: the slots follow the parent's class struct.
-* Sets the position of the slots. The size of the parent if T has no @gVirtual methods.
+* Sets the position of the slots. The size of the parent if T has no @digVirtual methods.
 */
 package static uint _dVfuncClassSize(T)(uint parentSize) nothrow
 {
@@ -243,7 +243,7 @@ package static uint _dVfuncClassSize(T)(uint parentSize) nothrow
 }
 
 /**
-* Call a @gVirtual method through the class struct of the object (or its interface struct if T is an interface), so
+* Call a @digVirtual method through the class struct of the object (or its interface struct if T is an interface), so
 * that implementations in other languages are used. Returns 0 (or the init value) if the slot is not set.
 */
 static _dVfuncReturn!(T, mem) _dVfuncInvoke(T, string mem)(T self, _dVfuncParams!(T, mem) args)
@@ -326,8 +326,8 @@ _dVfuncCParams!(T, mem) cargs) nothrow
 }
 
 /**
-* Install the trampolines of the @gVirtual methods of T into its class struct, or into an interface struct if T is an
-* interface (see GObjectSubclass and GInterfaceDef). No-op if T has none.
+* Install the trampolines of the @digVirtual methods of T into its class struct, or into an interface struct if T is an
+* interface (see DigSubclass and DigInterface). No-op if T has none.
 */
 package static void _installDVfuncs(T)(void* klass) nothrow
 {
@@ -336,7 +336,7 @@ package static void _installDVfuncs(T)(void* klass) nothrow
 }
 
 /**
-* Exported C invoker of a @gVirtual method of a GObjectExport class or GInterfaceExport interface (see
+* Exported C invoker of a @digVirtual method of a DigObjectExport class or DigInterfaceExport interface (see
 * _GObjectExportVfuncInvoker): calls the function pointer of the class struct (or interface struct) of the instance,
 * so that implementations in C, D or other languages are used. The arguments and return value are already C values.
 * Returns 0 (or does nothing) if the slot is not set, and logs a critical error if self is not an instance of T, as
@@ -382,9 +382,9 @@ static _dVfuncCReturn!(T, mem) _dVfuncCInvoke(T, string mem)(GObject* self, _dVf
 }
 
 /**
-* Adds the exported C invoker `<symbolBase>_<invoker>` of the @gVirtual method mem of the GObjectExport class or
-* GInterfaceExport interface T (for example `mylib_shape_area` for `vfuncArea` of `MylibShape`). Its first
-* parameter is the instance, followed by the C types of the arguments (see gVirtual).
+* Adds the exported C invoker `<symbolBase>_<invoker>` of the @digVirtual method mem of the DigObjectExport class or
+* DigInterfaceExport interface T (for example `mylib_shape_area` for `vfuncArea` of `MylibShape`). Its first
+* parameter is the instance, followed by the C types of the arguments (see digVirtual).
 */
 mixin template _GObjectExportVfuncInvoker(T, string mem, string symbolBase)
 {

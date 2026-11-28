@@ -294,9 +294,9 @@ template DtlsConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAcceptCertificate`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncAcceptCertificate(gid.gio2.tls_certificate.TlsCertificate peerCert, gid.gio2.types.TlsCertificateFlags errors)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -320,9 +320,9 @@ template DtlsConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetBindingData`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetBindingData(gid.gio2.types.TlsChannelBindingType type, ubyte[] data)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -354,7 +354,7 @@ template DtlsConnectionT()
       to chain up from an override.
       Overriding it from D is not supported (callback string return value with transfer none is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected string vfuncGetNegotiatedProtocol()
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -403,9 +403,9 @@ template DtlsConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncHandshake`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncHandshake(gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -434,7 +434,7 @@ template DtlsConnectionT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncHandshakeAsync(int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -474,9 +474,9 @@ template DtlsConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncHandshakeFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncHandshakeFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -510,9 +510,9 @@ template DtlsConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSetAdvertisedProtocols`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetAdvertisedProtocols(string[] protocols = null)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -553,9 +553,9 @@ template DtlsConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncShutdown`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncShutdown(bool shutdownRead, bool shutdownWrite, gid.gio2.cancellable.Cancellable cancellable = null)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -586,7 +586,7 @@ template DtlsConnectionT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'callback' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncShutdownAsync(bool shutdownRead, bool shutdownWrite, int ioPriority, gid.gio2.cancellable.Cancellable cancellable = null, gid.gio2.types.AsyncReadyCallback callback = null)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -626,9 +626,9 @@ template DtlsConnectionT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncShutdownFinish`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncShutdownFinish(gid.gio2.async_result.AsyncResult result)
   {
     auto _klass = cast(GDtlsConnectionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.dtls_connection.DtlsConnection._getGType);
@@ -1362,11 +1362,11 @@ template DtlsConnectionT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.dtls_connection.DtlsConnection (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_dtls_connection_DtlsConnection(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAcceptCertificate", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBindingData", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNegotiatedProtocol", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshake", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeFinish", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAdvertisedProtocols", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdown", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownAsync", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownFinish", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_dtls_connection_DtlsConnection(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAcceptCertificate", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBindingData", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNegotiatedProtocol", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshake", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeFinish", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAdvertisedProtocols", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdown", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownAsync", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownFinish", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.dtls_connection.DtlsConnection vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -1374,25 +1374,25 @@ template DtlsConnectionT()
   */
   static void _installIfaceVfuncs_gid_gio2_dtls_connection_DtlsConnection(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAcceptCertificate", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAcceptCertificate", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dtls_connection_DtlsConnection(iface, "accept_certificate");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBindingData", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetBindingData", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dtls_connection_DtlsConnection(iface, "get_binding_data");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNegotiatedProtocol", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNegotiatedProtocol", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.dtls_connection.DtlsConnection.vfuncGetNegotiatedProtocol is not supported: callback string return value with transfer none is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshake", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshake", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dtls_connection_DtlsConnection(iface, "handshake");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.dtls_connection.DtlsConnection.vfuncHandshakeAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncHandshakeFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dtls_connection_DtlsConnection(iface, "handshake_finish");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAdvertisedProtocols", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetAdvertisedProtocols", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dtls_connection_DtlsConnection(iface, "set_advertised_protocols");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdown", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdown", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dtls_connection_DtlsConnection(iface, "shutdown");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownAsync", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownAsync", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gio2.dtls_connection.DtlsConnection.vfuncShutdownAsync is not supported: parameter 'callback' of kind 'Callback' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownFinish", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncShutdownFinish", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_dtls_connection_DtlsConnection(iface, "shutdown_finish");
   }
 

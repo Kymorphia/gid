@@ -69,7 +69,7 @@ class Scrollbar : gid.gtk3.range.Range
 
   /**
       Constructor for D subclasses, creates an instance of the GType of the D class (see
-      [gid.gobject2.object.GObjectSubclass]).
+      [gid.gobject2.object.DigSubclass]).
   */
   protected this() nothrow
   {
@@ -120,7 +120,7 @@ class Scrollbar : gid.gtk3.range.Range
   */
   this(gid.gtk3.types.Orientation orientation, gid.gtk3.adjustment.Adjustment adjustment = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
     }

@@ -96,7 +96,7 @@ class RadioToolButton : gid.gtk3.toggle_tool_button.ToggleToolButton
   */
   this(gid.gtk3.radio_button.RadioButton[] group = null) nothrow
   {
-    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.GObjectSubclass)
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
     {
       this(_newDSubclassGObject(_dSubclassGType, group !is null), Yes.Take);
     }

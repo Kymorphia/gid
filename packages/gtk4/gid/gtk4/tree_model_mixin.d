@@ -231,9 +231,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetColumnType`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gobject2.types.GType vfuncGetColumnType(int index)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -256,9 +256,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetFlags`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk4.types.TreeModelFlags vfuncGetFlags()
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -285,9 +285,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetIter`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncGetIter(out gid.gtk4.tree_iter.TreeIter iter, gid.gtk4.tree_path.TreePath path)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -308,9 +308,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetNColumns`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncGetNColumns()
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -334,9 +334,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetPath`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk4.tree_path.TreePath vfuncGetPath(gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -363,9 +363,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetValue`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncGetValue(gid.gtk4.tree_iter.TreeIter iter, int column, out gid.gobject2.value.Value value)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -395,9 +395,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIterChildren`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIterChildren(out gid.gtk4.tree_iter.TreeIter iter, gid.gtk4.tree_iter.TreeIter parent = null)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -421,9 +421,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIterHasChild`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIterHasChild(gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -448,9 +448,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIterNChildren`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected int vfuncIterNChildren(gid.gtk4.tree_iter.TreeIter iter = null)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -475,9 +475,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIterNext`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIterNext(gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -507,9 +507,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIterNthChild`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIterNthChild(out gid.gtk4.tree_iter.TreeIter iter, gid.gtk4.tree_iter.TreeIter parent, int n)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -542,9 +542,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIterParent`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIterParent(out gid.gtk4.tree_iter.TreeIter iter, gid.gtk4.tree_iter.TreeIter child)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -571,9 +571,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncIterPrevious`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncIterPrevious(gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -610,9 +610,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRefNode`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRefNode(gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -634,9 +634,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRowChanged`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRowChanged(gid.gtk4.tree_path.TreePath path, gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -665,9 +665,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRowDeleted`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRowDeleted(gid.gtk4.tree_path.TreePath path)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -692,9 +692,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRowHasChildToggled`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRowHasChildToggled(gid.gtk4.tree_path.TreePath path, gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -716,9 +716,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRowInserted`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncRowInserted(gid.gtk4.tree_path.TreePath path, gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -744,9 +744,9 @@ template TreeModelT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncUnrefNode`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncUnrefNode(gid.gtk4.tree_iter.TreeIter iter)
   {
     auto _klass = cast(GtkTreeModelIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.tree_model.TreeModel._getGType);
@@ -1481,11 +1481,11 @@ template TreeModelT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk4.tree_model.TreeModel (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk4_tree_model_TreeModel(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnType", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFlags", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIter", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNColumns", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetValue", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterChildren", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterHasChild", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNChildren", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNext", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNthChild", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterParent", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterPrevious", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefNode", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowChanged", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDeleted", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowHasChildToggled", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowInserted", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnrefNode", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk4_tree_model_TreeModel(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnType", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFlags", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIter", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNColumns", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetValue", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterChildren", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterHasChild", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNChildren", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNext", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNthChild", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterParent", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterPrevious", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefNode", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowChanged", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDeleted", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowHasChildToggled", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowInserted", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnrefNode", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk4.tree_model.TreeModel vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -1493,43 +1493,43 @@ template TreeModelT()
   */
   static void _installIfaceVfuncs_gid_gtk4_tree_model_TreeModel(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnType", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetColumnType", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "get_column_type");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFlags", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetFlags", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "get_flags");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIter", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetIter", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "get_iter");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNColumns", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetNColumns", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "get_n_columns");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetPath", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "get_path");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetValue", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetValue", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "get_value");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterChildren", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterChildren", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "iter_children");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterHasChild", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterHasChild", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "iter_has_child");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNChildren", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNChildren", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "iter_n_children");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNext", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNext", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "iter_next");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNthChild", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterNthChild", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "iter_nth_child");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterParent", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterParent", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "iter_parent");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterPrevious", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncIterPrevious", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "iter_previous");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefNode", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRefNode", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "ref_node");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowChanged", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowChanged", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "row_changed");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDeleted", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDeleted", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "row_deleted");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowHasChildToggled", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowHasChildToggled", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "row_has_child_toggled");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowInserted", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowInserted", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "row_inserted");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnrefNode", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncUnrefNode", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_tree_model_TreeModel(iface, "unref_node");
   }
 

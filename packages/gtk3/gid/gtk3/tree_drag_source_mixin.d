@@ -33,9 +33,9 @@ template TreeDragSourceT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncDragDataDelete`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncDragDataDelete(gid.gtk3.tree_path.TreePath path)
   {
     auto _klass = cast(GtkTreeDragSourceIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_drag_source.TreeDragSource._getGType);
@@ -62,9 +62,9 @@ template TreeDragSourceT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncDragDataGet`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncDragDataGet(gid.gtk3.tree_path.TreePath path, gid.gtk3.selection_data.SelectionData selectionData)
   {
     auto _klass = cast(GtkTreeDragSourceIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_drag_source.TreeDragSource._getGType);
@@ -88,9 +88,9 @@ template TreeDragSourceT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncRowDraggable`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncRowDraggable(gid.gtk3.tree_path.TreePath path)
   {
     auto _klass = cast(GtkTreeDragSourceIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk3.tree_drag_source.TreeDragSource._getGType);
@@ -156,11 +156,11 @@ template TreeDragSourceT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk3.tree_drag_source.TreeDragSource (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk3_tree_drag_source_TreeDragSource(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataDelete", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataGet", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDraggable", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk3_tree_drag_source_TreeDragSource(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataDelete", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataGet", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDraggable", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk3.tree_drag_source.TreeDragSource vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -168,11 +168,11 @@ template TreeDragSourceT()
   */
   static void _installIfaceVfuncs_gid_gtk3_tree_drag_source_TreeDragSource(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataDelete", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataDelete", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_tree_drag_source_TreeDragSource(iface, "drag_data_delete");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataGet", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDragDataGet", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_tree_drag_source_TreeDragSource(iface, "drag_data_get");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDraggable", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncRowDraggable", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk3_tree_drag_source_TreeDragSource(iface, "row_draggable");
   }
 

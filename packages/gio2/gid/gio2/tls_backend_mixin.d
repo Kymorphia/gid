@@ -32,9 +32,9 @@ template TlsBackendT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetDefaultDatabase`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gio2.tls_database.TlsDatabase vfuncGetDefaultDatabase()
   {
     auto _klass = cast(GTlsBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.tls_backend.TlsBackend._getGType);
@@ -55,9 +55,9 @@ template TlsBackendT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSupportsDtls`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSupportsDtls()
   {
     auto _klass = cast(GTlsBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.tls_backend.TlsBackend._getGType);
@@ -77,9 +77,9 @@ template TlsBackendT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncSupportsTls`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncSupportsTls()
   {
     auto _klass = cast(GTlsBackendInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gio2.tls_backend.TlsBackend._getGType);
@@ -218,11 +218,11 @@ template TlsBackendT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gio2.tls_backend.TlsBackend (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gio2_tls_backend_TlsBackend(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultDatabase", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsDtls", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsTls", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gio2_tls_backend_TlsBackend(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultDatabase", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsDtls", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsTls", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gio2.tls_backend.TlsBackend vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -230,11 +230,11 @@ template TlsBackendT()
   */
   static void _installIfaceVfuncs_gid_gio2_tls_backend_TlsBackend(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultDatabase", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetDefaultDatabase", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_tls_backend_TlsBackend(iface, "get_default_database");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsDtls", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsDtls", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_tls_backend_TlsBackend(iface, "supports_dtls");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsTls", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSupportsTls", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gio2_tls_backend_TlsBackend(iface, "supports_tls");
   }
 

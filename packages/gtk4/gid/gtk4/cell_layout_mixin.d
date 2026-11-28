@@ -150,9 +150,9 @@ template CellLayoutT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncAddAttribute`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncAddAttribute(gid.gtk4.cell_renderer.CellRenderer cell, string attribute, int column)
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -170,9 +170,9 @@ template CellLayoutT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncClear`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncClear()
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -192,9 +192,9 @@ template CellLayoutT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncClearAttributes`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncClearAttributes(gid.gtk4.cell_renderer.CellRenderer cell)
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -213,9 +213,9 @@ template CellLayoutT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncGetArea`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk4.cell_area.CellArea vfuncGetArea()
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -239,7 +239,7 @@ template CellLayoutT()
       to chain up from an override.
       Overriding it from D is not supported (callback return container type 'List' ownership 'Container' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gtk4.cell_renderer.CellRenderer[] vfuncGetCells()
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -266,9 +266,9 @@ template CellLayoutT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncPackEnd`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncPackEnd(gid.gtk4.cell_renderer.CellRenderer cell, bool expand)
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -292,9 +292,9 @@ template CellLayoutT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncPackStart`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncPackStart(gid.gtk4.cell_renderer.CellRenderer cell, bool expand)
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -317,9 +317,9 @@ template CellLayoutT()
       Interface virtual method: calls the C implementation of the interface of the object's class (or of the
       nearest C ancestor class of a D subclass type, a no-op if it does not implement the interface), use `super.vfuncReorder`
       to chain up from an override.
-      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.GObjectSubclass`).
+      Overrides are installed in the interface structure of the D subclass GType (see `gid.gobject2.object.DigSubclass`).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncReorder(gid.gtk4.cell_renderer.CellRenderer cell, int position)
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -347,7 +347,7 @@ template CellLayoutT()
       to chain up from an override.
       Overriding it from D is not supported (parameter 'func' of kind 'Callback' is not supported).
   */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected void vfuncSetCellDataFunc(gid.gtk4.cell_renderer.CellRenderer cell, gid.gtk4.types.CellLayoutDataFunc func = null)
   {
     auto _klass = cast(GtkCellLayoutIface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gtk4.cell_layout.CellLayout._getGType);
@@ -534,11 +534,11 @@ template CellLayoutT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gtk4.cell_layout.CellLayout (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gtk4_cell_layout_CellLayout(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddAttribute", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClear", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetArea", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCells", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackEnd", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackStart", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReorder", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCellDataFunc", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gtk4_cell_layout_CellLayout(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddAttribute", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClear", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetArea", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCells", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackEnd", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackStart", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReorder", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCellDataFunc", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gtk4.cell_layout.CellLayout vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -546,23 +546,23 @@ template CellLayoutT()
   */
   static void _installIfaceVfuncs_gid_gtk4_cell_layout_CellLayout(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddAttribute", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAddAttribute", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_cell_layout_CellLayout(iface, "add_attribute");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClear", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClear", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_cell_layout_CellLayout(iface, "clear");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearAttributes", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncClearAttributes", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_cell_layout_CellLayout(iface, "clear_attributes");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetArea", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetArea", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_cell_layout_CellLayout(iface, "get_area");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCells", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncGetCells", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk4.cell_layout.CellLayout.vfuncGetCells is not supported: callback return container type 'List' ownership 'Container' is not supported");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackEnd", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackEnd", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_cell_layout_CellLayout(iface, "pack_end");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackStart", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncPackStart", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_cell_layout_CellLayout(iface, "pack_start");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReorder", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReorder", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gtk4_cell_layout_CellLayout(iface, "reorder");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCellDataFunc", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetCellDataFunc", true)[0], gid.gobject2.object._gidIfaceVfunc))
       static assert(0, "Overriding gid.gtk4.cell_layout.CellLayout.vfuncSetCellDataFunc is not supported: parameter 'func' of kind 'Callback' is not supported");
   }
 

@@ -28,7 +28,7 @@ template RTSPExtensionT()
 {
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gstrtsp1.types.RTSPResult vfuncAfterSend(gid.gstrtsp1.rtspmessage.RTSPMessage req, gid.gstrtsp1.rtspmessage.RTSPMessage resp)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -42,7 +42,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gstrtsp1.types.RTSPResult vfuncBeforeSend(gid.gstrtsp1.rtspmessage.RTSPMessage req)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -56,7 +56,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncConfigureStream(gid.gst1.caps.Caps caps)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -69,7 +69,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected bool vfuncDetectServer(gid.gstrtsp1.rtspmessage.RTSPMessage resp)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -82,7 +82,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gstrtsp1.types.RTSPResult vfuncParseSdp(gid.gstsdp1.sdpmessage.SDPMessage sdp, gid.gst1.structure.Structure s)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -96,7 +96,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gstrtsp1.types.RTSPResult vfuncReceiveRequest(gid.gstrtsp1.rtspmessage.RTSPMessage req)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -110,7 +110,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gstrtsp1.types.RTSPResult vfuncSend(gid.gstrtsp1.rtspmessage.RTSPMessage req, gid.gstrtsp1.rtspmessage.RTSPMessage resp)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -124,7 +124,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gstrtsp1.types.RTSPResult vfuncSetupMedia(gid.gstsdp1.sdpmedia.SDPMedia media)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -138,7 +138,7 @@ template RTSPExtensionT()
   }
 
   /** */
-  @(gid.gobject2.object.GidIfaceVfunc)
+  @(gid.gobject2.object._gidIfaceVfunc)
   protected gid.gstrtsp1.types.RTSPResult vfuncStreamSelect(gid.gstrtsp1.rtspurl.RTSPUrl url)
   {
     auto _klass = cast(GstRTSPExtensionInterface*)g_type_interface_peek(cast(GTypeClass*)_vfuncClass, gid.gstrtsp1.rtspextension.RTSPExtension._getGType);
@@ -302,11 +302,11 @@ template RTSPExtensionT()
   }
 
   /// True if the D class T overrides any vfunc method of gid.gstrtsp1.rtspextension.RTSPExtension (DiG)
-  enum bool _ifaceVfuncsOverridden_gid_gstrtsp1_rtspextension_RTSPExtension(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAfterSend", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeforeSend", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConfigureStream", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDetectServer", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParseSdp", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveRequest", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSend", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetupMedia", true)[0], gid.gobject2.object.GidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStreamSelect", true)[0], gid.gobject2.object.GidIfaceVfunc);
+  enum bool _ifaceVfuncsOverridden_gid_gstrtsp1_rtspextension_RTSPExtension(T) = !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAfterSend", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeforeSend", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConfigureStream", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDetectServer", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParseSdp", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveRequest", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSend", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetupMedia", true)[0], gid.gobject2.object._gidIfaceVfunc) || !imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStreamSelect", true)[0], gid.gobject2.object._gidIfaceVfunc);
 
   /**
       Install the C trampolines of the gid.gstrtsp1.rtspextension.RTSPExtension vfunc methods which a D class overrides into the interface
-      structure of its GType (DiG, see gid.gobject2.object.GObjectSubclass). Overriding a vfunc method which has no
+      structure of its GType (DiG, see gid.gobject2.object.DigSubclass). Overriding a vfunc method which has no
       trampoline is a compile error.
       Params:
         T = D class
@@ -314,23 +314,23 @@ template RTSPExtensionT()
   */
   static void _installIfaceVfuncs_gid_gstrtsp1_rtspextension_RTSPExtension(T)(void* iface) nothrow
   {
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAfterSend", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncAfterSend", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "after_send");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeforeSend", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncBeforeSend", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "before_send");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConfigureStream", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncConfigureStream", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "configure_stream");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDetectServer", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncDetectServer", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "detect_server");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParseSdp", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncParseSdp", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "parse_sdp");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveRequest", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncReceiveRequest", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "receive_request");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSend", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSend", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "send");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetupMedia", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncSetupMedia", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "setup_media");
-    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStreamSelect", true)[0], gid.gobject2.object.GidIfaceVfunc))
+    static if (!imported!"std.traits".hasUDA!(__traits(getOverloads, T, "vfuncStreamSelect", true)[0], gid.gobject2.object._gidIfaceVfunc))
       _installIfaceVfunc_gid_gstrtsp1_rtspextension_RTSPExtension(iface, "stream_select");
   }
 
