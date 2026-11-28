@@ -20,6 +20,18 @@ public import gid.gstvideo1.types;
 */
 template VideoOrientationT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.video_orientation;
+  static import gid.gstvideo1.video_orientation_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.tag_list;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 
 
   /**
@@ -640,4 +652,16 @@ template VideoOrientationT()
 /// Fluent builder implementation template for [gid.gstvideo1.video_orientation.VideoOrientation]
 template VideoOrientationGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.video_orientation;
+  static import gid.gstvideo1.video_orientation_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.tag_list;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 }

@@ -29,6 +29,19 @@ public import gid.gobject2.object;
 */
 template DocumentT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.document;
+  static import gid.atk1.document_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.text_selection;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Retrieves the current page number inside document.
@@ -849,4 +862,17 @@ template DocumentT()
 /// Fluent builder implementation template for [gid.atk1.document.Document]
 template DocumentGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.document;
+  static import gid.atk1.document_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.text_selection;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

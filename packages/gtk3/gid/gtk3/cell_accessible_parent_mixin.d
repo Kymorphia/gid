@@ -21,6 +21,22 @@ public import gid.gtk3.types;
 /** */
 template CellAccessibleParentT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.cell_accessible_parent;
+  static import gid.gtk3.cell_accessible_parent_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.object;
+  static import gid.atk1.relation_set;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gdk3.rectangle;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.cell_accessible;
+  static import gid.gtk3.types;
 
   /** */
   @(gid.gobject2.object._gidIfaceVfunc)
@@ -653,4 +669,20 @@ template CellAccessibleParentT()
 /// Fluent builder implementation template for [gid.gtk3.cell_accessible_parent.CellAccessibleParent]
 template CellAccessibleParentGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.cell_accessible_parent;
+  static import gid.gtk3.cell_accessible_parent_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.object;
+  static import gid.atk1.relation_set;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gdk3.rectangle;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.cell_accessible;
+  static import gid.gtk3.types;
 }

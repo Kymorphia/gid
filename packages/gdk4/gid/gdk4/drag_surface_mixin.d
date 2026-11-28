@@ -11,12 +11,24 @@ public import gid.gdk4.drag_surface_size;
 public import gid.gdk4.types;
 public import gid.gobject2.dclosure;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 
 /**
     A surface that is used during DND.
 */
 template DragSurfaceT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.drag_surface;
+  static import gid.gdk4.drag_surface_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.drag_surface_size;
+  static import gid.gdk4.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Present drag_surface.
@@ -100,4 +112,15 @@ template DragSurfaceT()
 /// Fluent builder implementation template for [gid.gdk4.drag_surface.DragSurface]
 template DragSurfaceGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.drag_surface;
+  static import gid.gdk4.drag_surface_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.drag_surface_size;
+  static import gid.gdk4.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

@@ -31,6 +31,19 @@ public import gid.gtk4.types;
 */
 template SymbolicPaintableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.symbolic_paintable;
+  static import gid.gtk4.symbolic_paintable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.rgba;
+  static import gid.gdk4.snapshot;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Snapshots the paintable with the given colors.
@@ -238,4 +251,17 @@ template SymbolicPaintableT()
 /// Fluent builder implementation template for [gid.gtk4.symbolic_paintable.SymbolicPaintable]
 template SymbolicPaintableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.symbolic_paintable;
+  static import gid.gtk4.symbolic_paintable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.rgba;
+  static import gid.gdk4.snapshot;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

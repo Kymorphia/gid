@@ -17,6 +17,15 @@ public import gid.gstvideo1.types;
 */
 template VideoDirectionT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.video_direction;
+  static import gid.gstvideo1.video_direction_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 
   /** */
   @(gid.gobject2.object._gidGenerated) @property gid.gstvideo1.types.VideoOrientationMethod videoDirection() nothrow
@@ -34,6 +43,15 @@ template VideoDirectionT()
 /// Fluent builder implementation template for [gid.gstvideo1.video_direction.VideoDirection]
 template VideoDirectionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.video_direction;
+  static import gid.gstvideo1.video_direction_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 
   /** */
   T videoDirection(gid.gstvideo1.types.VideoOrientationMethod propval) nothrow

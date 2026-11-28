@@ -6,6 +6,7 @@ public import gid.gsttag1.tag_xmp_writer;
 public import gid.gsttag1.tag_xmp_writer_iface_proxy;
 public import gid.core.utils;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid.gst1.buffer;
 public import gid.gst1.tag_list;
 public import gid.gsttag1.c.functions;
@@ -22,6 +23,17 @@ public import gid.gsttag1.types;
 */
 template TagXmpWriterT()
 {
+  static import gid.core.basictypes;
+  static import gid.gsttag1.tag_xmp_writer;
+  static import gid.gsttag1.tag_xmp_writer_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.buffer;
+  static import gid.gst1.tag_list;
+  static import gid.gsttag1.c.functions;
+  static import gid.gsttag1.c.types;
+  static import gid.gsttag1.types;
 
   /**
       Adds all available XMP schemas to the configuration. Meaning that
@@ -94,4 +106,15 @@ template TagXmpWriterT()
 /// Fluent builder implementation template for [gid.gsttag1.tag_xmp_writer.TagXmpWriter]
 template TagXmpWriterGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gsttag1.tag_xmp_writer;
+  static import gid.gsttag1.tag_xmp_writer_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.buffer;
+  static import gid.gst1.tag_list;
+  static import gid.gsttag1.c.functions;
+  static import gid.gsttag1.c.types;
+  static import gid.gsttag1.types;
 }

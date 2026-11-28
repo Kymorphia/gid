@@ -37,6 +37,17 @@ public import gid.gobject2.object;
 */
 template ActionT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.action;
+  static import gid.atk1.action_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Perform the specified action on the object.
@@ -531,4 +542,15 @@ template ActionT()
 /// Fluent builder implementation template for [gid.atk1.action.Action]
 template ActionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.action;
+  static import gid.atk1.action_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

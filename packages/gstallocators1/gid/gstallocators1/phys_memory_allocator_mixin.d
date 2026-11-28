@@ -17,6 +17,18 @@ public import gid.gstallocators1.types;
 /** */
 template PhysMemoryAllocatorT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstallocators1.phys_memory_allocator;
+  static import gid.gstallocators1.phys_memory_allocator_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.memory;
+  static import gid.gstallocators1.c.functions;
+  static import gid.gstallocators1.c.types;
+  static import gid.gstallocators1.types;
 
   /**
       Implementations shall return the physicall memory address
@@ -109,4 +121,16 @@ template PhysMemoryAllocatorT()
 /// Fluent builder implementation template for [gid.gstallocators1.phys_memory_allocator.PhysMemoryAllocator]
 template PhysMemoryAllocatorGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstallocators1.phys_memory_allocator;
+  static import gid.gstallocators1.phys_memory_allocator_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.memory;
+  static import gid.gstallocators1.c.functions;
+  static import gid.gstallocators1.c.types;
+  static import gid.gstallocators1.types;
 }

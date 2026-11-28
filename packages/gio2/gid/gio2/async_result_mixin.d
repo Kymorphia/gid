@@ -103,6 +103,18 @@ public import gid.gobject2.object;
 */
 template AsyncResultT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.async_result;
+  static import gid.gio2.async_result_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Gets the source object from a [gid.gio2.async_result.AsyncResult].
@@ -367,4 +379,16 @@ template AsyncResultT()
 /// Fluent builder implementation template for [gid.gio2.async_result.AsyncResult]
 template AsyncResultGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.async_result;
+  static import gid.gio2.async_result_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

@@ -276,6 +276,18 @@ public import gid.gstvideo1.types;
 */
 template VideoOverlayT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.video_overlay;
+  static import gid.gstvideo1.video_overlay_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 
 
   /**
@@ -606,4 +618,16 @@ template VideoOverlayT()
 /// Fluent builder implementation template for [gid.gstvideo1.video_overlay.VideoOverlay]
 template VideoOverlayGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.video_overlay;
+  static import gid.gstvideo1.video_overlay_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 }

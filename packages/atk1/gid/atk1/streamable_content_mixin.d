@@ -36,6 +36,18 @@ public import gid.gobject2.object;
 */
 template StreamableContentT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.streamable_content;
+  static import gid.atk1.streamable_content_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.glib2.iochannel;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Gets the character string of the specified mime type. The first mime
@@ -318,4 +330,16 @@ template StreamableContentT()
 /// Fluent builder implementation template for [gid.atk1.streamable_content.StreamableContent]
 template StreamableContentGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.streamable_content;
+  static import gid.atk1.streamable_content_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.glib2.iochannel;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

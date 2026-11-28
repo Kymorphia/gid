@@ -31,6 +31,22 @@ public import gid.pango1.font_map;
 */
 template FontChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.font_chooser;
+  static import gid.gtk4.font_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
+  static import gid.pango1.font_description;
+  static import gid.pango1.font_face;
+  static import gid.pango1.font_family;
+  static import gid.pango1.font_map;
 
   /**
       Get `font` property.
@@ -1044,6 +1060,22 @@ template FontChooserT()
 /// Fluent builder implementation template for [gid.gtk4.font_chooser.FontChooser]
 template FontChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.font_chooser;
+  static import gid.gtk4.font_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
+  static import gid.pango1.font_description;
+  static import gid.pango1.font_face;
+  static import gid.pango1.font_family;
+  static import gid.pango1.font_map;
 
   /**
       Set `font` property.

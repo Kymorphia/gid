@@ -33,6 +33,23 @@ public import gid.gtksource5.types;
 */
 template HoverProviderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.hover_provider;
+  static import gid.gtksource5.hover_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.hover_context;
+  static import gid.gtksource5.hover_display;
+  static import gid.gtksource5.types;
 
   /** */
   @(gid.gobject2.object._gidIfaceVfunc)
@@ -228,4 +245,21 @@ template HoverProviderT()
 /// Fluent builder implementation template for [gid.gtksource5.hover_provider.HoverProvider]
 template HoverProviderGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.hover_provider;
+  static import gid.gtksource5.hover_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.hover_context;
+  static import gid.gtksource5.hover_display;
+  static import gid.gtksource5.types;
 }

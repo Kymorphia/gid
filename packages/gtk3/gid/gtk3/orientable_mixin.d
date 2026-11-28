@@ -6,6 +6,7 @@ public import gid.gtk3.orientable;
 public import gid.gtk3.orientable_iface_proxy;
 public import gid.core.utils;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid.gtk3.c.functions;
 public import gid.gtk3.c.types;
 public import gid.gtk3.types;
@@ -22,6 +23,15 @@ public import gid.gtk3.types;
 */
 template OrientableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.orientable;
+  static import gid.gtk3.orientable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Get `orientation` property.
@@ -69,6 +79,15 @@ template OrientableT()
 /// Fluent builder implementation template for [gid.gtk3.orientable.Orientable]
 template OrientableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.orientable;
+  static import gid.gtk3.orientable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Set `orientation` property.

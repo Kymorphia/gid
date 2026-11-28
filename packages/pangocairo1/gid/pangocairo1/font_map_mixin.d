@@ -22,6 +22,17 @@ public import gid.pangocairo1.types;
 */
 template FontMapT()
 {
+  static import gid.core.basictypes;
+  static import gid.pangocairo1.font_map;
+  static import gid.pangocairo1.font_map_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.cairo1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.pango1.font_map;
+  static import gid.pangocairo1.c.functions;
+  static import gid.pangocairo1.c.types;
+  static import gid.pangocairo1.types;
 
 
 
@@ -94,4 +105,15 @@ template FontMapT()
 /// Fluent builder implementation template for [gid.pangocairo1.font_map.FontMap]
 template FontMapGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.pangocairo1.font_map;
+  static import gid.pangocairo1.font_map_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.cairo1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.pango1.font_map;
+  static import gid.pangocairo1.c.functions;
+  static import gid.pangocairo1.c.types;
+  static import gid.pangocairo1.types;
 }

@@ -27,6 +27,20 @@ public import gid.gobject2.object;
 */
 template DBusObjectManagerT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dbus_object_manager;
+  static import gid.gio2.dbus_object_manager_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.dbus_interface;
+  static import gid.gio2.dbus_object;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Gets the interface proxy for interface_name at object_path, if
@@ -757,4 +771,18 @@ template DBusObjectManagerT()
 /// Fluent builder implementation template for [gid.gio2.dbus_object_manager.DBusObjectManager]
 template DBusObjectManagerGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dbus_object_manager;
+  static import gid.gio2.dbus_object_manager_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.dbus_interface;
+  static import gid.gio2.dbus_object;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

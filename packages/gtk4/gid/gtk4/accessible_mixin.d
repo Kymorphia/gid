@@ -49,6 +49,19 @@ public import gid.gtk4.types;
 */
 template AccessibleT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.accessible;
+  static import gid.gtk4.accessible_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gtk4.atcontext;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Get `accessibleRole` property.
@@ -824,6 +837,19 @@ template AccessibleT()
 /// Fluent builder implementation template for [gid.gtk4.accessible.Accessible]
 template AccessibleGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.accessible;
+  static import gid.gtk4.accessible_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gtk4.atcontext;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Set `accessibleRole` property.

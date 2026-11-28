@@ -162,6 +162,20 @@ public import gid.gobject2.value;
 */
 template ValueT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.value;
+  static import gid.atk1.value_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.range;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
 
   /**
       Gets the value of this object.
@@ -1042,4 +1056,18 @@ template ValueT()
 /// Fluent builder implementation template for [gid.atk1.value.Value]
 template ValueGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.value;
+  static import gid.atk1.value_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.range;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
 }

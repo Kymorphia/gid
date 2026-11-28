@@ -26,6 +26,18 @@ public import gid.gst1.types;
 */
 template URIHandlerT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.urihandler;
+  static import gid.gst1.urihandler_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.types;
 
   /**
       Gets the currently handled URI.
@@ -253,4 +265,16 @@ template URIHandlerT()
 /// Fluent builder implementation template for [gid.gst1.urihandler.URIHandler]
 template URIHandlerGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.urihandler;
+  static import gid.gst1.urihandler_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.types;
 }

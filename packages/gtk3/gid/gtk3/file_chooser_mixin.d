@@ -144,6 +144,20 @@ public import gid.gtk3.widget;
 */
 template FileChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.file_chooser;
+  static import gid.gtk3.file_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.file;
+  static import gid.glib2.error;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.file_filter;
+  static import gid.gtk3.types;
+  static import gid.gtk3.widget;
 
   /** */
   @(gid.gobject2.object._gidGenerated) @property gid.gtk3.types.FileChooserAction action() nothrow
@@ -1768,6 +1782,20 @@ template FileChooserT()
 /// Fluent builder implementation template for [gid.gtk3.file_chooser.FileChooser]
 template FileChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.file_chooser;
+  static import gid.gtk3.file_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.file;
+  static import gid.glib2.error;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.file_filter;
+  static import gid.gtk3.types;
+  static import gid.gtk3.widget;
 
   /** */
   T action(gid.gtk3.types.FileChooserAction propval) nothrow

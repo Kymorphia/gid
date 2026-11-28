@@ -216,6 +216,22 @@ public import gid.gtk3.types;
 */
 template TreeModelT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tree_model;
+  static import gid.gtk3.tree_model_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.types;
+  static import gid.gobject2.value;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.tree_iter;
+  static import gid.gtk3.tree_path;
+  static import gid.gtk3.types;
 
   /**
       Returns the type of the column.
@@ -2194,4 +2210,20 @@ template TreeModelT()
 /// Fluent builder implementation template for [gid.gtk3.tree_model.TreeModel]
 template TreeModelGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tree_model;
+  static import gid.gtk3.tree_model_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.types;
+  static import gid.gobject2.value;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.tree_iter;
+  static import gid.gtk3.tree_path;
+  static import gid.gtk3.types;
 }

@@ -46,6 +46,25 @@ public import gid.gobject2.object;
 */
 template DtlsConnectionT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dtls_connection;
+  static import gid.gio2.dtls_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.tls_certificate;
+  static import gid.gio2.tls_database;
+  static import gid.gio2.tls_interaction;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `advertisedProtocols` property.
@@ -1644,6 +1663,25 @@ template DtlsConnectionT()
 /// Fluent builder implementation template for [gid.gio2.dtls_connection.DtlsConnection]
 template DtlsConnectionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dtls_connection;
+  static import gid.gio2.dtls_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.tls_certificate;
+  static import gid.gio2.tls_database;
+  static import gid.gio2.tls_interaction;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `advertisedProtocols` property.

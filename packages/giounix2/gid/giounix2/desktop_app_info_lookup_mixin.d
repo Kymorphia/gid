@@ -23,6 +23,18 @@ public import gid.gobject2.object;
 */
 template DesktopAppInfoLookupT()
 {
+  static import gid.core.basictypes;
+  static import gid.giounix2.desktop_app_info_lookup;
+  static import gid.giounix2.desktop_app_info_lookup_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.app_info;
+  static import gid.giounix2.c.functions;
+  static import gid.giounix2.c.types;
+  static import gid.giounix2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Gets the default application for launching applications
@@ -155,4 +167,16 @@ template DesktopAppInfoLookupT()
 /// Fluent builder implementation template for [gid.giounix2.desktop_app_info_lookup.DesktopAppInfoLookup]
 template DesktopAppInfoLookupGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.giounix2.desktop_app_info_lookup;
+  static import gid.giounix2.desktop_app_info_lookup_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.app_info;
+  static import gid.giounix2.c.functions;
+  static import gid.giounix2.c.types;
+  static import gid.giounix2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

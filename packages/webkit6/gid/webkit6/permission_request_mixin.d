@@ -25,6 +25,17 @@ public import gid.webkit6.types;
 */
 template PermissionRequestT()
 {
+  static import gid.core.basictypes;
+  static import gid.webkit6.permission_request;
+  static import gid.webkit6.permission_request_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.webkit6.c.functions;
+  static import gid.webkit6.c.types;
+  static import gid.webkit6.types;
 
   /**
       Allow the action which triggered this request.
@@ -166,4 +177,15 @@ template PermissionRequestT()
 /// Fluent builder implementation template for [gid.webkit6.permission_request.PermissionRequest]
 template PermissionRequestGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.webkit6.permission_request;
+  static import gid.webkit6.permission_request_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.webkit6.c.functions;
+  static import gid.webkit6.c.types;
+  static import gid.webkit6.types;
 }

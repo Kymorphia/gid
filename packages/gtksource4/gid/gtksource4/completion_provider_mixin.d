@@ -23,6 +23,24 @@ public import gid.gtksource4.types;
 /** */
 template CompletionProviderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource4.completion_provider;
+  static import gid.gtksource4.completion_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdkpixbuf2.pixbuf;
+  static import gid.gio2.icon;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.text_iter;
+  static import gid.gtk3.widget;
+  static import gid.gtksource4.c.functions;
+  static import gid.gtksource4.c.types;
+  static import gid.gtksource4.completion_context;
+  static import gid.gtksource4.completion_info;
+  static import gid.gtksource4.completion_proposal;
+  static import gid.gtksource4.types;
 
   /**
       Activate proposal at iter. When this functions returns false, the default
@@ -1034,4 +1052,22 @@ template CompletionProviderT()
 /// Fluent builder implementation template for [gid.gtksource4.completion_provider.CompletionProvider]
 template CompletionProviderGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource4.completion_provider;
+  static import gid.gtksource4.completion_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdkpixbuf2.pixbuf;
+  static import gid.gio2.icon;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.text_iter;
+  static import gid.gtk3.widget;
+  static import gid.gtksource4.c.functions;
+  static import gid.gtksource4.c.types;
+  static import gid.gtksource4.completion_context;
+  static import gid.gtksource4.completion_info;
+  static import gid.gtksource4.completion_proposal;
+  static import gid.gtksource4.types;
 }

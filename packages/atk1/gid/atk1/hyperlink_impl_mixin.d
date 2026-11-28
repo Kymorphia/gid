@@ -23,6 +23,18 @@ public import gid.gobject2.object;
 */
 template HyperlinkImplT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.hyperlink_impl;
+  static import gid.atk1.hyperlink_impl_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.hyperlink;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Gets the hyperlink associated with this object.
@@ -124,4 +136,16 @@ template HyperlinkImplT()
 /// Fluent builder implementation template for [gid.atk1.hyperlink_impl.HyperlinkImpl]
 template HyperlinkImplGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.hyperlink_impl;
+  static import gid.atk1.hyperlink_impl_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.hyperlink;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

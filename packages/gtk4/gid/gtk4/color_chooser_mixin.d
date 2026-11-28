@@ -30,6 +30,19 @@ public import gid.gtk4.types;
 */
 template ColorChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.color_chooser;
+  static import gid.gtk4.color_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.rgba;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Get `rgba` property.
@@ -503,6 +516,19 @@ template ColorChooserT()
 /// Fluent builder implementation template for [gid.gtk4.color_chooser.ColorChooser]
 template ColorChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.color_chooser;
+  static import gid.gtk4.color_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.rgba;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Set `rgba` property.

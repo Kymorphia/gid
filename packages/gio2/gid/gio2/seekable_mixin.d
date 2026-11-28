@@ -34,6 +34,20 @@ public import gid.gobject2.object;
 */
 template SeekableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.seekable;
+  static import gid.gio2.seekable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Tests if the stream supports the #GSeekableIface.
@@ -481,4 +495,18 @@ template SeekableT()
 /// Fluent builder implementation template for [gid.gio2.seekable.Seekable]
 template SeekableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.seekable;
+  static import gid.gio2.seekable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

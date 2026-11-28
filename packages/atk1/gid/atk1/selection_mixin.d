@@ -31,6 +31,19 @@ public import gid.gobject2.object;
 */
 template SelectionT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.selection;
+  static import gid.atk1.selection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.object;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Adds the specified accessible child of the object to the
@@ -678,4 +691,17 @@ template SelectionT()
 /// Fluent builder implementation template for [gid.atk1.selection.Selection]
 template SelectionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.selection;
+  static import gid.atk1.selection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.object;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

@@ -18,6 +18,19 @@ public import gid.gtk3.types;
 /** */
 template TreeDragSourceT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tree_drag_source;
+  static import gid.gtk3.tree_drag_source_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.selection_data;
+  static import gid.gtk3.tree_path;
+  static import gid.gtk3.types;
 
   /**
       Asks the #GtkTreeDragSource to delete the row at path, because
@@ -299,4 +312,17 @@ template TreeDragSourceT()
 /// Fluent builder implementation template for [gid.gtk3.tree_drag_source.TreeDragSource]
 template TreeDragSourceGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tree_drag_source;
+  static import gid.gtk3.tree_drag_source_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.selection_data;
+  static import gid.gtk3.tree_path;
+  static import gid.gtk3.types;
 }

@@ -26,6 +26,20 @@ public import gid.json1.types;
 */
 template SerializableT()
 {
+  static import gid.core.basictypes;
+  static import gid.json1.serializable;
+  static import gid.json1.serializable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.json1.c.functions;
+  static import gid.json1.c.types;
+  static import gid.json1.node;
+  static import gid.json1.types;
 
   /**
       Asks a [gid.json1.serializable.Serializable] implementation to deserialize the
@@ -582,4 +596,18 @@ template SerializableT()
 /// Fluent builder implementation template for [gid.json1.serializable.Serializable]
 template SerializableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.json1.serializable;
+  static import gid.json1.serializable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.json1.c.functions;
+  static import gid.json1.c.types;
+  static import gid.json1.node;
+  static import gid.json1.types;
 }

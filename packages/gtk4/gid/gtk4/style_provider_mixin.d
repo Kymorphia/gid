@@ -7,6 +7,7 @@ public import gid.gtk4.style_provider_iface_proxy;
 public import gid.core.utils;
 public import gid.gobject2.dclosure;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid.gtk4.c.functions;
 public import gid.gtk4.c.types;
 public import gid.gtk4.types;
@@ -23,6 +24,16 @@ public import gid.gtk4.types;
 */
 template StyleProviderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.style_provider;
+  static import gid.gtk4.style_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Connect to `GtkPrivateChanged` signal.
@@ -73,4 +84,14 @@ template StyleProviderT()
 /// Fluent builder implementation template for [gid.gtk4.style_provider.StyleProvider]
 template StyleProviderGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.style_provider;
+  static import gid.gtk4.style_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

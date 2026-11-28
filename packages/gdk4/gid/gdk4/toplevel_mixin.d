@@ -27,6 +27,22 @@ public import gid.gobject2.object;
 */
 template ToplevelT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.toplevel;
+  static import gid.gdk4.toplevel_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.device;
+  static import gid.gdk4.event;
+  static import gid.gdk4.surface;
+  static import gid.gdk4.texture;
+  static import gid.gdk4.toplevel_layout;
+  static import gid.gdk4.toplevel_size;
+  static import gid.gdk4.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `capabilities` property.
@@ -673,6 +689,22 @@ template ToplevelT()
 /// Fluent builder implementation template for [gid.gdk4.toplevel.Toplevel]
 template ToplevelGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.toplevel;
+  static import gid.gdk4.toplevel_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.device;
+  static import gid.gdk4.event;
+  static import gid.gdk4.surface;
+  static import gid.gdk4.texture;
+  static import gid.gdk4.toplevel_layout;
+  static import gid.gdk4.toplevel_size;
+  static import gid.gdk4.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `decorated` property.

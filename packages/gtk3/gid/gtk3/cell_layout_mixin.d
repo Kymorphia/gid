@@ -125,6 +125,21 @@ public import gid.gtk3.types;
 */
 template CellLayoutT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.cell_layout;
+  static import gid.gtk3.cell_layout_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.cell_area;
+  static import gid.gtk3.cell_renderer;
+  static import gid.gtk3.tree_iter;
+  static import gid.gtk3.tree_model;
+  static import gid.gtk3.types;
 
   /**
       Adds an attribute mapping to the list in cell_layout.
@@ -770,4 +785,19 @@ template CellLayoutT()
 /// Fluent builder implementation template for [gid.gtk3.cell_layout.CellLayout]
 template CellLayoutGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.cell_layout;
+  static import gid.gtk3.cell_layout_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.cell_area;
+  static import gid.gtk3.cell_renderer;
+  static import gid.gtk3.tree_iter;
+  static import gid.gtk3.tree_model;
+  static import gid.gtk3.types;
 }

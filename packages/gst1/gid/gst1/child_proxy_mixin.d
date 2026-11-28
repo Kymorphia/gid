@@ -33,6 +33,20 @@ public import gid.gst1.types;
 */
 template ChildProxyT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.child_proxy;
+  static import gid.gst1.child_proxy_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.types;
 
   /**
       Emits the #GstChildProxy::child-added signal.
@@ -618,4 +632,18 @@ template ChildProxyT()
 /// Fluent builder implementation template for [gid.gst1.child_proxy.ChildProxy]
 template ChildProxyGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.child_proxy;
+  static import gid.gst1.child_proxy_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.types;
 }

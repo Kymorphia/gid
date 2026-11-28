@@ -26,6 +26,24 @@ public import gid.gstsdp1.sdpmessage;
 */
 template RTSPExtensionT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstrtsp1.rtspextension;
+  static import gid.gstrtsp1.rtspextension_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.caps;
+  static import gid.gst1.structure;
+  static import gid.gstrtsp1.c.functions;
+  static import gid.gstrtsp1.c.types;
+  static import gid.gstrtsp1.rtspmessage;
+  static import gid.gstrtsp1.rtspurl;
+  static import gid.gstrtsp1.types;
+  static import gid.gstsdp1.sdpmedia;
+  static import gid.gstsdp1.sdpmessage;
 
   /** */
   @(gid.gobject2.object._gidIfaceVfunc)
@@ -671,4 +689,22 @@ template RTSPExtensionT()
 /// Fluent builder implementation template for [gid.gstrtsp1.rtspextension.RTSPExtension]
 template RTSPExtensionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstrtsp1.rtspextension;
+  static import gid.gstrtsp1.rtspextension_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.caps;
+  static import gid.gst1.structure;
+  static import gid.gstrtsp1.c.functions;
+  static import gid.gstrtsp1.c.types;
+  static import gid.gstrtsp1.rtspmessage;
+  static import gid.gstrtsp1.rtspurl;
+  static import gid.gstrtsp1.types;
+  static import gid.gstsdp1.sdpmedia;
+  static import gid.gstsdp1.sdpmessage;
 }

@@ -28,6 +28,22 @@ public import gid.gtk3.types;
 */
 template RecentChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.recent_chooser;
+  static import gid.gtk3.recent_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.recent_filter;
+  static import gid.gtk3.recent_info;
+  static import gid.gtk3.recent_manager;
+  static import gid.gtk3.types;
 
   /**
       Get `filter` property.
@@ -1447,6 +1463,22 @@ template RecentChooserT()
 /// Fluent builder implementation template for [gid.gtk3.recent_chooser.RecentChooser]
 template RecentChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.recent_chooser;
+  static import gid.gtk3.recent_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.recent_filter;
+  static import gid.gtk3.recent_info;
+  static import gid.gtk3.recent_manager;
+  static import gid.gtk3.types;
 
   /**
       Set `filter` property.

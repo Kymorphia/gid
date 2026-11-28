@@ -56,6 +56,19 @@ public import gid.gtk4.types;
 */
 template SelectionModelT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.selection_model;
+  static import gid.gtk4.selection_model_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.bitset;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Gets the set of selected items in a range.
@@ -934,4 +947,17 @@ template SelectionModelT()
 /// Fluent builder implementation template for [gid.gtk4.selection_model.SelectionModel]
 template SelectionModelGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.selection_model;
+  static import gid.gtk4.selection_model_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.bitset;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

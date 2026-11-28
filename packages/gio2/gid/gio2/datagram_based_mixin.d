@@ -77,6 +77,23 @@ import gid.gobject2.object;
 */
 template DatagramBasedT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.datagram_based_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.input_message;
+  static import gid.gio2.output_message;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.source;
+  static import gid.glib2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
   Receive one or more data messages from datagram_based in one go.
@@ -814,4 +831,21 @@ template DatagramBasedT()
 /// Fluent builder implementation template for [gid.gio2.datagram_based.DatagramBased]
 template DatagramBasedGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.datagram_based_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.input_message;
+  static import gid.gio2.output_message;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.source;
+  static import gid.glib2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

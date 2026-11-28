@@ -26,6 +26,17 @@ public import gid.gtksource5.types;
 */
 template CompletionProposalT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.completion_proposal;
+  static import gid.gtksource5.completion_proposal_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.types;
 
   /**
       Gets the typed-text for the proposal, if supported by the implementation.
@@ -131,4 +142,15 @@ template CompletionProposalT()
 /// Fluent builder implementation template for [gid.gtksource5.completion_proposal.CompletionProposal]
 template CompletionProposalGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.completion_proposal;
+  static import gid.gtksource5.completion_proposal_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.types;
 }

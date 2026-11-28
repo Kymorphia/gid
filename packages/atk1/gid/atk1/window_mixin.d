@@ -10,6 +10,7 @@ public import gid.atk1.types;
 public import gid.core.utils;
 public import gid.gobject2.dclosure;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 
 /**
     The ATK Interface provided by UI components that represent a top-level window.
@@ -22,6 +23,16 @@ public import gid.gobject2.gid_builder;
 */
 template WindowT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.window;
+  static import gid.atk1.window_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Connect to `Activate` signal.
@@ -441,4 +452,14 @@ template WindowT()
 /// Fluent builder implementation template for [gid.atk1.window.Window]
 template WindowGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.window;
+  static import gid.atk1.window_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

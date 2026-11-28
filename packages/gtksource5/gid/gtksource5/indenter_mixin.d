@@ -48,6 +48,20 @@ public import gid.gtksource5.view;
 */
 template IndenterT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.indenter;
+  static import gid.gtksource5.indenter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.text_iter;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.types;
+  static import gid.gtksource5.view;
 
   /**
       This function should be implemented to alter the indentation of text
@@ -243,4 +257,18 @@ template IndenterT()
 /// Fluent builder implementation template for [gid.gtksource5.indenter.Indenter]
 template IndenterGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.indenter;
+  static import gid.gtksource5.indenter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.text_iter;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.types;
+  static import gid.gtksource5.view;
 }

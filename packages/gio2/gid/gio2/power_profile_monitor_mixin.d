@@ -39,6 +39,15 @@ public import gid.gobject2.object;
 */
 template PowerProfileMonitorT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.power_profile_monitor;
+  static import gid.gio2.power_profile_monitor_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `powerSaverEnabled` property.
@@ -69,4 +78,13 @@ template PowerProfileMonitorT()
 /// Fluent builder implementation template for [gid.gio2.power_profile_monitor.PowerProfileMonitor]
 template PowerProfileMonitorGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.power_profile_monitor;
+  static import gid.gio2.power_profile_monitor_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.gobject2.gid_builder;
 }

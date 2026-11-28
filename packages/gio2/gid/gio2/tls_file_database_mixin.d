@@ -19,6 +19,16 @@ public import gid.gobject2.object;
 */
 template TlsFileDatabaseT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.tls_file_database;
+  static import gid.gio2.tls_file_database_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `anchors` property.
@@ -50,6 +60,16 @@ template TlsFileDatabaseT()
 /// Fluent builder implementation template for [gid.gio2.tls_file_database.TlsFileDatabase]
 template TlsFileDatabaseGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.tls_file_database;
+  static import gid.gio2.tls_file_database_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `anchors` property.

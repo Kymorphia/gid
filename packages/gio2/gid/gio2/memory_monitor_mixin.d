@@ -66,6 +66,18 @@ public import gid.gobject2.object;
 */
 template MemoryMonitorT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.memory_monitor;
+  static import gid.gio2.memory_monitor_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
 
   /**
@@ -209,4 +221,16 @@ template MemoryMonitorT()
 /// Fluent builder implementation template for [gid.gio2.memory_monitor.MemoryMonitor]
 template MemoryMonitorGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.memory_monitor;
+  static import gid.gio2.memory_monitor_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

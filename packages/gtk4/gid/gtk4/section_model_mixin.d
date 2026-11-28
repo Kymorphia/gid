@@ -33,6 +33,18 @@ public import gid.gtk4.types;
 */
 template SectionModelT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.section_model;
+  static import gid.gtk4.section_model_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Query the section that covers the given position. The number of
@@ -231,4 +243,16 @@ template SectionModelT()
 /// Fluent builder implementation template for [gid.gtk4.section_model.SectionModel]
 template SectionModelGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.section_model;
+  static import gid.gtk4.section_model_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

@@ -78,6 +78,23 @@ public import gid.gobject2.object;
 */
 template AppInfoT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.app_info;
+  static import gid.gio2.app_info_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.app_launch_context;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.file;
+  static import gid.gio2.icon;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
 
 
@@ -1909,4 +1926,21 @@ template AppInfoT()
 /// Fluent builder implementation template for [gid.gio2.app_info.AppInfo]
 template AppInfoGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.app_info;
+  static import gid.gio2.app_info_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.app_launch_context;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.file;
+  static import gid.gio2.icon;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

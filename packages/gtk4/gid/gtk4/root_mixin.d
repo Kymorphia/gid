@@ -30,6 +30,17 @@ public import gid.gtk4.widget;
 */
 template RootT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.root;
+  static import gid.gtk4.root_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.display;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
+  static import gid.gtk4.widget;
 
   /**
       Returns the display that this [gid.gtk4.root.Root] is on.
@@ -83,4 +94,15 @@ template RootT()
 /// Fluent builder implementation template for [gid.gtk4.root.Root]
 template RootGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.root;
+  static import gid.gtk4.root_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.display;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
+  static import gid.gtk4.widget;
 }

@@ -46,6 +46,19 @@ public import gid.gtk3.types;
 */
 template ScrollableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.scrollable;
+  static import gid.gtk3.scrollable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.adjustment;
+  static import gid.gtk3.border;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Get `hadjustment` property.
@@ -337,6 +350,19 @@ template ScrollableT()
 /// Fluent builder implementation template for [gid.gtk3.scrollable.Scrollable]
 template ScrollableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.scrollable;
+  static import gid.gtk3.scrollable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.adjustment;
+  static import gid.gtk3.border;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Set `hadjustment` property.

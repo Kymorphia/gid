@@ -19,6 +19,20 @@ public import gid.gtksource4.types;
 /** */
 template CompletionProposalT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource4.completion_proposal;
+  static import gid.gtksource4.completion_proposal_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdkpixbuf2.pixbuf;
+  static import gid.gio2.icon;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource4.c.functions;
+  static import gid.gtksource4.c.types;
+  static import gid.gtksource4.types;
 
   /**
       Emits the "changed" signal on proposal. This should be called by
@@ -773,4 +787,18 @@ template CompletionProposalT()
 /// Fluent builder implementation template for [gid.gtksource4.completion_proposal.CompletionProposal]
 template CompletionProposalGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource4.completion_proposal;
+  static import gid.gtksource4.completion_proposal_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdkpixbuf2.pixbuf;
+  static import gid.gio2.icon;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource4.c.functions;
+  static import gid.gtksource4.c.types;
+  static import gid.gtksource4.types;
 }

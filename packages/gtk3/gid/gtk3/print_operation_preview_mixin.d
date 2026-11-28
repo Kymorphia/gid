@@ -19,6 +19,20 @@ public import gid.gtk3.types;
 /** */
 template PrintOperationPreviewT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.print_operation_preview;
+  static import gid.gtk3.print_operation_preview_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.page_setup;
+  static import gid.gtk3.print_context;
+  static import gid.gtk3.types;
 
   /**
       Ends a preview.
@@ -456,4 +470,18 @@ template PrintOperationPreviewT()
 /// Fluent builder implementation template for [gid.gtk3.print_operation_preview.PrintOperationPreview]
 template PrintOperationPreviewGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.print_operation_preview;
+  static import gid.gtk3.print_operation_preview_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.page_setup;
+  static import gid.gtk3.print_context;
+  static import gid.gtk3.types;
 }

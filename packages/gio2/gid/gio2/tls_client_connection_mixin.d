@@ -22,6 +22,20 @@ public import gid.gobject2.object;
 */
 template TlsClientConnectionT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.tls_client_connection;
+  static import gid.gio2.tls_client_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.iostream;
+  static import gid.gio2.socket_connectable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `serverIdentity` property.
@@ -421,6 +435,20 @@ template TlsClientConnectionT()
 /// Fluent builder implementation template for [gid.gio2.tls_client_connection.TlsClientConnection]
 template TlsClientConnectionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.tls_client_connection;
+  static import gid.gio2.tls_client_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.iostream;
+  static import gid.gio2.socket_connectable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `serverIdentity` property.

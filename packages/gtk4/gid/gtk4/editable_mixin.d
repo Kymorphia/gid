@@ -148,6 +148,20 @@ public import gid.gtk4.types;
 */
 template EditableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.editable;
+  static import gid.gtk4.editable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Get `cursorPosition` property.
@@ -1387,6 +1401,20 @@ template EditableT()
 /// Fluent builder implementation template for [gid.gtk4.editable.Editable]
 template EditableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.editable;
+  static import gid.gtk4.editable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Set `editable` property.

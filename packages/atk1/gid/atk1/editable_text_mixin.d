@@ -28,6 +28,17 @@ public import gid.gobject2.object;
 */
 template EditableTextT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.editable_text;
+  static import gid.atk1.editable_text_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Copy text from start_pos up to, but not including end_pos
@@ -397,4 +408,15 @@ template EditableTextT()
 /// Fluent builder implementation template for [gid.atk1.editable_text.EditableText]
 template EditableTextGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.editable_text;
+  static import gid.atk1.editable_text_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

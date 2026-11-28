@@ -22,6 +22,19 @@ public import gid.gtk3.types;
 */
 template CellEditableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.cell_editable;
+  static import gid.gtk3.cell_editable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk3.event;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Get `editingCanceled` property.
@@ -379,6 +392,19 @@ template CellEditableT()
 /// Fluent builder implementation template for [gid.gtk3.cell_editable.CellEditable]
 template CellEditableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.cell_editable;
+  static import gid.gtk3.cell_editable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk3.event;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Set `editingCanceled` property.

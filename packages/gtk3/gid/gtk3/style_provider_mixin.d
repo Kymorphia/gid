@@ -24,6 +24,22 @@ public import gid.gtk3.widget_path;
 */
 template StyleProviderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.style_provider;
+  static import gid.gtk3.style_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.icon_factory;
+  static import gid.gtk3.style_properties;
+  static import gid.gtk3.types;
+  static import gid.gtk3.widget_path;
 
   /**
       Returns the #GtkIconFactory defined to be in use for path, or null if none
@@ -319,4 +335,20 @@ template StyleProviderT()
 /// Fluent builder implementation template for [gid.gtk3.style_provider.StyleProvider]
 template StyleProviderGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.style_provider;
+  static import gid.gtk3.style_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.param_spec;
+  static import gid.gobject2.value;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.icon_factory;
+  static import gid.gtk3.style_properties;
+  static import gid.gtk3.types;
+  static import gid.gtk3.widget_path;
 }

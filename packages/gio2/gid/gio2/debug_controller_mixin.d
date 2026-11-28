@@ -9,6 +9,7 @@ public import gid.gio2.c.functions;
 public import gid.gio2.c.types;
 public import gid.gio2.types;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 
 /**
     [gid.gio2.debug_controller.DebugController] is an interface to expose control of debugging features and
@@ -30,6 +31,15 @@ public import gid.gobject2.gid_builder;
 */
 template DebugControllerT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.debug_controller;
+  static import gid.gio2.debug_controller_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `debugEnabled` property.
@@ -78,6 +88,15 @@ template DebugControllerT()
 /// Fluent builder implementation template for [gid.gio2.debug_controller.DebugController]
 template DebugControllerGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.debug_controller;
+  static import gid.gio2.debug_controller_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `debugEnabled` property.

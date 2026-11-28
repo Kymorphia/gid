@@ -38,6 +38,21 @@ public import gid.gtk4.types;
 */
 template BuilderScopeT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.builder_scope;
+  static import gid.gtk4.builder_scope_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.closure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.types;
+  static import gid.gtk4.builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Create a closure with the given arguments. See [gid.gtk4.builder.Builder.createClosure]
@@ -271,4 +286,19 @@ template BuilderScopeT()
 /// Fluent builder implementation template for [gid.gtk4.builder_scope.BuilderScope]
 template BuilderScopeGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.builder_scope;
+  static import gid.gtk4.builder_scope_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.closure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.types;
+  static import gid.gtk4.builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

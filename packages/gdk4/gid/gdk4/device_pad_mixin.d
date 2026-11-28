@@ -9,6 +9,7 @@ public import gid.gdk4.c.functions;
 public import gid.gdk4.c.types;
 public import gid.gdk4.types;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 
 /**
     An interface for tablet pad devices.
@@ -30,6 +31,15 @@ public import gid.gobject2.gid_builder;
 */
 template DevicePadT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.device_pad;
+  static import gid.gdk4.device_pad_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Returns the group the given feature and idx belong to.
@@ -95,4 +105,13 @@ template DevicePadT()
 /// Fluent builder implementation template for [gid.gdk4.device_pad.DevicePad]
 template DevicePadGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.device_pad;
+  static import gid.gdk4.device_pad_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.types;
+  static import gid.gobject2.gid_builder;
 }

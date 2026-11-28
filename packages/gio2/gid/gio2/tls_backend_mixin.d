@@ -22,6 +22,19 @@ public import gid.gobject2.types;
 */
 template TlsBackendT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.tls_backend;
+  static import gid.gio2.tls_backend_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.tls_database;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.types;
 
 
   /**
@@ -349,4 +362,17 @@ template TlsBackendT()
 /// Fluent builder implementation template for [gid.gio2.tls_backend.TlsBackend]
 template TlsBackendGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.tls_backend;
+  static import gid.gio2.tls_backend_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.tls_database;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.types;
 }

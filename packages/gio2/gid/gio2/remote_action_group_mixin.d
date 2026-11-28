@@ -39,6 +39,18 @@ public import gid.gobject2.object;
 */
 template RemoteActionGroupT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.remote_action_group;
+  static import gid.gio2.remote_action_group_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.variant;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Activates the remote action.
@@ -240,4 +252,16 @@ template RemoteActionGroupT()
 /// Fluent builder implementation template for [gid.gio2.remote_action_group.RemoteActionGroup]
 template RemoteActionGroupGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.remote_action_group;
+  static import gid.gio2.remote_action_group_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.variant;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

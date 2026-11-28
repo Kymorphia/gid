@@ -45,6 +45,22 @@ public import gid.gstvideo1.types;
 */
 template NavigationT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.navigation;
+  static import gid.gstvideo1.navigation_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.event;
+  static import gid.gst1.message;
+  static import gid.gst1.object;
+  static import gid.gst1.query;
+  static import gid.gst1.structure;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 
 
 
@@ -296,4 +312,20 @@ template NavigationT()
 /// Fluent builder implementation template for [gid.gstvideo1.navigation.Navigation]
 template NavigationGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.navigation;
+  static import gid.gstvideo1.navigation_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.event;
+  static import gid.gst1.message;
+  static import gid.gst1.object;
+  static import gid.gst1.query;
+  static import gid.gst1.structure;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.types;
 }

@@ -21,6 +21,20 @@ public import gid.panel1.widget;
 */
 template FrameHeaderT()
 {
+  static import gid.core.basictypes;
+  static import gid.panel1.frame_header;
+  static import gid.panel1.frame_header_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.widget;
+  static import gid.panel1.c.functions;
+  static import gid.panel1.c.types;
+  static import gid.panel1.frame;
+  static import gid.panel1.types;
+  static import gid.panel1.widget;
 
   /**
       Get `frame` property.
@@ -357,6 +371,20 @@ template FrameHeaderT()
 /// Fluent builder implementation template for [gid.panel1.frame_header.FrameHeader]
 template FrameHeaderGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.panel1.frame_header;
+  static import gid.panel1.frame_header_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.widget;
+  static import gid.panel1.c.functions;
+  static import gid.panel1.c.types;
+  static import gid.panel1.frame;
+  static import gid.panel1.types;
+  static import gid.panel1.widget;
 
   /**
       Set `frame` property.

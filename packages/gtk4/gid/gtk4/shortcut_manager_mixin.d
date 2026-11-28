@@ -29,6 +29,18 @@ public import gid.gtk4.types;
 */
 template ShortcutManagerT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.shortcut_manager;
+  static import gid.gtk4.shortcut_manager_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.shortcut_controller;
+  static import gid.gtk4.types;
 
   /**
       Add a [gid.gtk4.shortcut_controller.ShortcutController] to be managed.
@@ -161,4 +173,16 @@ template ShortcutManagerT()
 /// Fluent builder implementation template for [gid.gtk4.shortcut_manager.ShortcutManager]
 template ShortcutManagerGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.shortcut_manager;
+  static import gid.gtk4.shortcut_manager_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.shortcut_controller;
+  static import gid.gtk4.types;
 }

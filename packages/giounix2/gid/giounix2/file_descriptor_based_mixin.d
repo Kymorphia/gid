@@ -25,6 +25,17 @@ public import gid.gobject2.object;
 */
 template FileDescriptorBasedT()
 {
+  static import gid.core.basictypes;
+  static import gid.giounix2.file_descriptor_based;
+  static import gid.giounix2.file_descriptor_based_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.giounix2.c.functions;
+  static import gid.giounix2.c.types;
+  static import gid.giounix2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Gets the underlying file descriptor.
@@ -120,4 +131,15 @@ template FileDescriptorBasedT()
 /// Fluent builder implementation template for [gid.giounix2.file_descriptor_based.FileDescriptorBased]
 template FileDescriptorBasedGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.giounix2.file_descriptor_based;
+  static import gid.giounix2.file_descriptor_based_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.giounix2.c.functions;
+  static import gid.giounix2.c.types;
+  static import gid.giounix2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

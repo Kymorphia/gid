@@ -24,6 +24,17 @@ public import gid.gobject2.object;
 */
 template PopupT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.popup;
+  static import gid.gdk4.popup_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.popup_layout;
+  static import gid.gdk4.surface;
+  static import gid.gdk4.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `autohide` property.
@@ -152,6 +163,17 @@ template PopupT()
 /// Fluent builder implementation template for [gid.gdk4.popup.Popup]
 template PopupGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk4.popup;
+  static import gid.gdk4.popup_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.c.functions;
+  static import gid.gdk4.c.types;
+  static import gid.gdk4.popup_layout;
+  static import gid.gdk4.surface;
+  static import gid.gdk4.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `autohide` property.

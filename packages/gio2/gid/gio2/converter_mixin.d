@@ -28,6 +28,19 @@ public import gid.gobject2.object;
 */
 template ConverterT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.converter;
+  static import gid.gio2.converter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.bytes;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       This is the main operation used when converting data. It is to be called
@@ -425,4 +438,17 @@ template ConverterT()
 /// Fluent builder implementation template for [gid.gio2.converter.Converter]
 template ConverterGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.converter;
+  static import gid.gio2.converter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.bytes;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

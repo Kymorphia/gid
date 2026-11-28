@@ -20,6 +20,18 @@ public import gid.gobject2.object;
 */
 template DtlsServerConnectionT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dtls_server_connection;
+  static import gid.gio2.dtls_server_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.tls_certificate;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `authenticationMode` property.
@@ -49,6 +61,18 @@ template DtlsServerConnectionT()
 /// Fluent builder implementation template for [gid.gio2.dtls_server_connection.DtlsServerConnection]
 template DtlsServerConnectionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dtls_server_connection;
+  static import gid.gio2.dtls_server_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.tls_certificate;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `authenticationMode` property.

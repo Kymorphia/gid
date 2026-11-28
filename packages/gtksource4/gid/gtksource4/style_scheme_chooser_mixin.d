@@ -17,6 +17,18 @@ public import gid.gtksource4.types;
 /** */
 template StyleSchemeChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource4.style_scheme_chooser;
+  static import gid.gtksource4.style_scheme_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource4.c.functions;
+  static import gid.gtksource4.c.types;
+  static import gid.gtksource4.style_scheme;
+  static import gid.gtksource4.types;
 
   /**
       Get `styleScheme` property.
@@ -200,6 +212,18 @@ template StyleSchemeChooserT()
 /// Fluent builder implementation template for [gid.gtksource4.style_scheme_chooser.StyleSchemeChooser]
 template StyleSchemeChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource4.style_scheme_chooser;
+  static import gid.gtksource4.style_scheme_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtksource4.c.functions;
+  static import gid.gtksource4.c.types;
+  static import gid.gtksource4.style_scheme;
+  static import gid.gtksource4.types;
 
   /**
       Set `styleScheme` property.

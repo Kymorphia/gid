@@ -31,6 +31,15 @@ public import gid.gstaudio1.types;
 */
 template StreamVolumeT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstaudio1.stream_volume;
+  static import gid.gstaudio1.stream_volume_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gstaudio1.c.functions;
+  static import gid.gstaudio1.c.types;
+  static import gid.gstaudio1.types;
 
   /** */
   @(gid.gobject2.object._gidGenerated) @property bool mute() nothrow
@@ -89,6 +98,15 @@ template StreamVolumeT()
 /// Fluent builder implementation template for [gid.gstaudio1.stream_volume.StreamVolume]
 template StreamVolumeGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstaudio1.stream_volume;
+  static import gid.gstaudio1.stream_volume_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gstaudio1.c.functions;
+  static import gid.gstaudio1.c.types;
+  static import gid.gstaudio1.types;
 
   /** */
   T mute(bool propval) nothrow

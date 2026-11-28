@@ -7,6 +7,7 @@ public import gid.pangocairo1.font_iface_proxy;
 public import gid.cairo1.scaled_font;
 public import gid.core.utils;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid.pangocairo1.c.functions;
 public import gid.pangocairo1.c.types;
 public import gid.pangocairo1.types;
@@ -20,6 +21,16 @@ public import gid.pangocairo1.types;
 */
 template FontT()
 {
+  static import gid.core.basictypes;
+  static import gid.pangocairo1.font;
+  static import gid.pangocairo1.font_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.cairo1.scaled_font;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.pangocairo1.c.functions;
+  static import gid.pangocairo1.c.types;
+  static import gid.pangocairo1.types;
 
   /**
       Gets the [gid.cairo1.scaled_font.ScaledFont] used by font.
@@ -40,4 +51,14 @@ template FontT()
 /// Fluent builder implementation template for [gid.pangocairo1.font.Font]
 template FontGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.pangocairo1.font;
+  static import gid.pangocairo1.font_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.cairo1.scaled_font;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.pangocairo1.c.functions;
+  static import gid.pangocairo1.c.types;
+  static import gid.pangocairo1.types;
 }

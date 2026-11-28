@@ -61,6 +61,19 @@ public import gid.gtk4.types;
 */
 template FileChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.file_chooser;
+  static import gid.gtk4.file_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.file;
+  static import gid.gio2.list_model;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.file_filter;
+  static import gid.gtk4.types;
 
   /**
       Get `action` property.
@@ -695,6 +708,19 @@ template FileChooserT()
 /// Fluent builder implementation template for [gid.gtk4.file_chooser.FileChooser]
 template FileChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.file_chooser;
+  static import gid.gtk4.file_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.file;
+  static import gid.gio2.list_model;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.file_filter;
+  static import gid.gtk4.types;
 
   /**
       Set `action` property.

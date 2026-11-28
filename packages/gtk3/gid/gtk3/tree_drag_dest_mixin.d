@@ -18,6 +18,19 @@ public import gid.gtk3.types;
 /** */
 template TreeDragDestT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tree_drag_dest;
+  static import gid.gtk3.tree_drag_dest_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.selection_data;
+  static import gid.gtk3.tree_path;
+  static import gid.gtk3.types;
 
   /**
       Asks the #GtkTreeDragDest to insert a row before the path dest,
@@ -227,4 +240,17 @@ template TreeDragDestT()
 /// Fluent builder implementation template for [gid.gtk3.tree_drag_dest.TreeDragDest]
 template TreeDragDestGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tree_drag_dest;
+  static import gid.gtk3.tree_drag_dest_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.selection_data;
+  static import gid.gtk3.tree_path;
+  static import gid.gtk3.types;
 }

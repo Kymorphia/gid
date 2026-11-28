@@ -23,6 +23,19 @@ public import gid.gtk4.types;
 */
 template TreeDragSourceT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.tree_drag_source;
+  static import gid.gtk4.tree_drag_source_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.content_provider;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.tree_path;
+  static import gid.gtk4.types;
 
   /**
       Asks the [gid.gtk4.tree_drag_source.TreeDragSource] to delete the row at path, because
@@ -311,4 +324,17 @@ template TreeDragSourceT()
 /// Fluent builder implementation template for [gid.gtk4.tree_drag_source.TreeDragSource]
 template TreeDragSourceGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.tree_drag_source;
+  static import gid.gtk4.tree_drag_source_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.content_provider;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.tree_path;
+  static import gid.gtk4.types;
 }

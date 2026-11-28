@@ -51,6 +51,26 @@ public import gid.gobject2.object;
 */
 template MountT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.mount;
+  static import gid.gio2.mount_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.drive;
+  static import gid.gio2.file;
+  static import gid.gio2.icon;
+  static import gid.gio2.mount_operation;
+  static import gid.gio2.types;
+  static import gid.gio2.volume;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Checks if mount can be ejected.
@@ -2368,4 +2388,24 @@ template MountT()
 /// Fluent builder implementation template for [gid.gio2.mount.Mount]
 template MountGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.mount;
+  static import gid.gio2.mount_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.drive;
+  static import gid.gio2.file;
+  static import gid.gio2.icon;
+  static import gid.gio2.mount_operation;
+  static import gid.gio2.types;
+  static import gid.gio2.volume;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

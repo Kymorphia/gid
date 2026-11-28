@@ -252,6 +252,18 @@ public import gid.gtk3.types;
 */
 template ActivatableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.activatable;
+  static import gid.gtk3.activatable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.action;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Get `relatedAction` property.
@@ -551,6 +563,18 @@ template ActivatableT()
 /// Fluent builder implementation template for [gid.gtk3.activatable.Activatable]
 template ActivatableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.activatable;
+  static import gid.gtk3.activatable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.action;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Set `relatedAction` property.

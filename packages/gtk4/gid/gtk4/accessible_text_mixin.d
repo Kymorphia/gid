@@ -28,6 +28,20 @@ public import gid.gtk4.types;
 */
 template AccessibleTextT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.accessible_text;
+  static import gid.gtk4.accessible_text_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.bytes;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.graphene1.point;
+  static import gid.graphene1.rect;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Retrieves the text attributes inside the accessible object.
@@ -768,4 +782,18 @@ template AccessibleTextT()
 /// Fluent builder implementation template for [gid.gtk4.accessible_text.AccessibleText]
 template AccessibleTextGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.accessible_text;
+  static import gid.gtk4.accessible_text_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.bytes;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.graphene1.point;
+  static import gid.graphene1.rect;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

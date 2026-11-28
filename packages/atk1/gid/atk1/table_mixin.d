@@ -49,6 +49,19 @@ public import gid.gobject2.object;
 */
 template TableT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.table;
+  static import gid.atk1.table_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.object;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Adds the specified column to the selection.
@@ -2663,4 +2676,17 @@ template TableT()
 /// Fluent builder implementation template for [gid.atk1.table.Table]
 template TableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.table;
+  static import gid.atk1.table_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.object;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

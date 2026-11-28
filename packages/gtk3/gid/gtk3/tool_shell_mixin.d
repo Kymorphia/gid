@@ -21,6 +21,19 @@ public import gid.pango1.types;
 */
 template ToolShellT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tool_shell;
+  static import gid.gtk3.tool_shell_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.size_group;
+  static import gid.gtk3.types;
+  static import gid.pango1.types;
 
   /**
       Retrieves the current ellipsize mode for the tool shell. Tool items must not
@@ -684,4 +697,17 @@ template ToolShellT()
 /// Fluent builder implementation template for [gid.gtk3.tool_shell.ToolShell]
 template ToolShellGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.tool_shell;
+  static import gid.gtk3.tool_shell_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.size_group;
+  static import gid.gtk3.types;
+  static import gid.pango1.types;
 }

@@ -9,6 +9,7 @@ public import gid.gdk3.c.functions;
 public import gid.gdk3.c.types;
 public import gid.gdk3.types;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 
 /**
     #GdkDevicePad is an interface implemented by devices of type
@@ -31,6 +32,15 @@ public import gid.gobject2.gid_builder;
 */
 template DevicePadT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk3.device_pad;
+  static import gid.gdk3.device_pad_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk3.c.functions;
+  static import gid.gdk3.c.types;
+  static import gid.gdk3.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Returns the group the given feature and idx belong to,
@@ -94,4 +104,13 @@ template DevicePadT()
 /// Fluent builder implementation template for [gid.gdk3.device_pad.DevicePad]
 template DevicePadGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gdk3.device_pad;
+  static import gid.gdk3.device_pad_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk3.c.functions;
+  static import gid.gdk3.c.types;
+  static import gid.gdk3.types;
+  static import gid.gobject2.gid_builder;
 }

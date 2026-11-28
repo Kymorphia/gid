@@ -28,6 +28,20 @@ public import gid.gtk4.types;
 */
 template TreeSortableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.tree_sortable;
+  static import gid.gtk4.tree_sortable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.tree_iter;
+  static import gid.gtk4.tree_model;
+  static import gid.gtk4.types;
 
   /**
       Fills in sort_column_id and order with the current sort column and the
@@ -586,4 +600,18 @@ template TreeSortableT()
 /// Fluent builder implementation template for [gid.gtk4.tree_sortable.TreeSortable]
 template TreeSortableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.tree_sortable;
+  static import gid.gtk4.tree_sortable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.tree_iter;
+  static import gid.gtk4.tree_model;
+  static import gid.gtk4.types;
 }

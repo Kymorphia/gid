@@ -25,6 +25,19 @@ public import gid.gtk3.types;
 */
 template ColorChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.color_chooser;
+  static import gid.gtk3.color_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk3.rgba;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Get `rgba` property.
@@ -462,6 +475,19 @@ template ColorChooserT()
 /// Fluent builder implementation template for [gid.gtk3.color_chooser.ColorChooser]
 template ColorChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.color_chooser;
+  static import gid.gtk3.color_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk3.rgba;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Set `rgba` property.

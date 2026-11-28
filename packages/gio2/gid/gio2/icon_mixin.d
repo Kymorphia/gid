@@ -49,6 +49,19 @@ public import gid.gobject2.object;
 */
 template IconT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.icon;
+  static import gid.gio2.icon_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.variant;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
 
 
@@ -355,4 +368,17 @@ template IconT()
 /// Fluent builder implementation template for [gid.gio2.icon.Icon]
 template IconGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.icon;
+  static import gid.gio2.icon_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.variant;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

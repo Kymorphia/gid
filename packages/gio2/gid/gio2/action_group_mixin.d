@@ -64,6 +64,20 @@ public import gid.gobject2.object;
 */
 template ActionGroupT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.action_group;
+  static import gid.gio2.action_group_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.variant;
+  static import gid.glib2.variant_type;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Emits the [gid.gio2.action_group.ActionGroup.actionAdded] signal on action_group.
@@ -1683,4 +1697,18 @@ template ActionGroupT()
 /// Fluent builder implementation template for [gid.gio2.action_group.ActionGroup]
 template ActionGroupGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.action_group;
+  static import gid.gio2.action_group_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.types;
+  static import gid.glib2.variant;
+  static import gid.glib2.variant_type;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

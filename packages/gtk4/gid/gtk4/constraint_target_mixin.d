@@ -6,6 +6,7 @@ public import gid.gtk4.constraint_target;
 public import gid.gtk4.constraint_target_iface_proxy;
 public import gid.core.utils;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid.gtk4.c.functions;
 public import gid.gtk4.c.types;
 public import gid.gtk4.types;
@@ -18,9 +19,27 @@ public import gid.gtk4.types;
 */
 template ConstraintTargetT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.constraint_target;
+  static import gid.gtk4.constraint_target_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }
 
 /// Fluent builder implementation template for [gid.gtk4.constraint_target.ConstraintTarget]
 template ConstraintTargetGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.constraint_target;
+  static import gid.gtk4.constraint_target_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

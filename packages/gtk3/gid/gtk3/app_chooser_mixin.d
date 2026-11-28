@@ -33,6 +33,16 @@ public import gid.gtk3.types;
 */
 template AppChooserT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.app_chooser;
+  static import gid.gtk3.app_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.app_info;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Get `contentType` property.
@@ -83,6 +93,16 @@ template AppChooserT()
 /// Fluent builder implementation template for [gid.gtk3.app_chooser.AppChooser]
 template AppChooserGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.app_chooser;
+  static import gid.gtk3.app_chooser_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.app_info;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /**
       Set `contentType` property.

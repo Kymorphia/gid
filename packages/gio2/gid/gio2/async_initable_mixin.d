@@ -123,6 +123,22 @@ public import gid.gobject2.types;
 */
 template AsyncInitableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.async_initable;
+  static import gid.gio2.async_initable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.parameter;
+  static import gid.gobject2.types;
 
 
   /**
@@ -402,4 +418,20 @@ template AsyncInitableT()
 /// Fluent builder implementation template for [gid.gio2.async_initable.AsyncInitable]
 template AsyncInitableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.async_initable;
+  static import gid.gio2.async_initable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.async_result;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.parameter;
+  static import gid.gobject2.types;
 }

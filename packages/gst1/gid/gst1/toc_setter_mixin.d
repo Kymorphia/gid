@@ -6,6 +6,7 @@ public import gid.gst1.toc_setter;
 public import gid.gst1.toc_setter_iface_proxy;
 public import gid.core.utils;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid.gst1.c.functions;
 public import gid.gst1.c.types;
 public import gid.gst1.toc;
@@ -29,6 +30,16 @@ public import gid.gst1.types;
 */
 template TocSetterT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.toc_setter;
+  static import gid.gst1.toc_setter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.toc;
+  static import gid.gst1.types;
 
   /**
       Return current TOC the setter uses. The TOC should not be
@@ -69,4 +80,14 @@ template TocSetterT()
 /// Fluent builder implementation template for [gid.gst1.toc_setter.TocSetter]
 template TocSetterGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.toc_setter;
+  static import gid.gst1.toc_setter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.toc;
+  static import gid.gst1.types;
 }

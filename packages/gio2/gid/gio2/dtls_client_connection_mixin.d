@@ -20,6 +20,18 @@ public import gid.gobject2.object;
 */
 template DtlsClientConnectionT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dtls_client_connection;
+  static import gid.gio2.dtls_client_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.socket_connectable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
 
   /**
       Get `serverIdentity` property.
@@ -217,6 +229,18 @@ template DtlsClientConnectionT()
 /// Fluent builder implementation template for [gid.gio2.dtls_client_connection.DtlsClientConnection]
 template DtlsClientConnectionGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dtls_client_connection;
+  static import gid.gio2.dtls_client_connection_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.datagram_based;
+  static import gid.gio2.socket_connectable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.gid_builder;
 
   /**
       Set `serverIdentity` property.

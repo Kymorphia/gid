@@ -6,6 +6,7 @@ public import gid.gst1.tag_setter;
 public import gid.gst1.tag_setter_iface_proxy;
 public import gid.core.utils;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid.gobject2.value;
 public import gid.gst1.c.functions;
 public import gid.gst1.c.types;
@@ -56,6 +57,17 @@ public import gid.gst1.types;
 */
 template TagSetterT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.tag_setter;
+  static import gid.gst1.tag_setter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.tag_list;
+  static import gid.gst1.types;
 
   /**
       Adds the given tag / GValue pair on the setter using the given merge mode.
@@ -138,4 +150,15 @@ template TagSetterT()
 /// Fluent builder implementation template for [gid.gst1.tag_setter.TagSetter]
 template TagSetterGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.tag_setter;
+  static import gid.gst1.tag_setter_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.tag_list;
+  static import gid.gst1.types;
 }

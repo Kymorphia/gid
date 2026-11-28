@@ -24,6 +24,19 @@ public import gid.gstvideo1.types;
 */
 template ColorBalanceT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.color_balance;
+  static import gid.gstvideo1.color_balance_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.color_balance_channel;
+  static import gid.gstvideo1.types;
 
   /**
       Get the #GstColorBalanceType of this implementation.
@@ -444,4 +457,17 @@ template ColorBalanceT()
 /// Fluent builder implementation template for [gid.gstvideo1.color_balance.ColorBalance]
 template ColorBalanceGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gstvideo1.color_balance;
+  static import gid.gstvideo1.color_balance_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gstvideo1.c.functions;
+  static import gid.gstvideo1.c.types;
+  static import gid.gstvideo1.color_balance_channel;
+  static import gid.gstvideo1.types;
 }

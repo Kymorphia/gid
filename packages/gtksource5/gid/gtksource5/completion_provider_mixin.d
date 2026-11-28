@@ -34,6 +34,27 @@ public import gid.gtksource5.types;
 */
 template CompletionProviderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.completion_provider;
+  static import gid.gtksource5.completion_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.types;
+  static import gid.gio2.async_result;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.list_model;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.text_iter;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.completion_cell;
+  static import gid.gtksource5.completion_context;
+  static import gid.gtksource5.completion_proposal;
+  static import gid.gtksource5.types;
 
   /**
       This function requests proposal to be activated by the
@@ -878,4 +899,25 @@ template CompletionProviderT()
 /// Fluent builder implementation template for [gid.gtksource5.completion_provider.CompletionProvider]
 template CompletionProviderGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtksource5.completion_provider;
+  static import gid.gtksource5.completion_provider_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gdk4.types;
+  static import gid.gio2.async_result;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.list_model;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.text_iter;
+  static import gid.gtksource5.c.functions;
+  static import gid.gtksource5.c.types;
+  static import gid.gtksource5.completion_cell;
+  static import gid.gtksource5.completion_context;
+  static import gid.gtksource5.completion_proposal;
+  static import gid.gtksource5.types;
 }

@@ -53,6 +53,18 @@ public import gid.gtk3.types;
 */
 template EditableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.editable;
+  static import gid.gtk3.editable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 
   /** */
   @(gid.gobject2.object._gidIfaceVfunc)
@@ -1044,4 +1056,16 @@ template EditableT()
 /// Fluent builder implementation template for [gid.gtk3.editable.Editable]
 template EditableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk3.editable;
+  static import gid.gtk3.editable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk3.c.functions;
+  static import gid.gtk3.c.types;
+  static import gid.gtk3.types;
 }

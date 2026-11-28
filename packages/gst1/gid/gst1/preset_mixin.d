@@ -40,6 +40,17 @@ public import gid.gst1.types;
 */
 template PresetT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.preset;
+  static import gid.gst1.preset_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.types;
 
 
 
@@ -774,4 +785,15 @@ template PresetT()
 /// Fluent builder implementation template for [gid.gst1.preset.Preset]
 template PresetGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gst1.preset;
+  static import gid.gst1.preset_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gst1.c.functions;
+  static import gid.gst1.c.types;
+  static import gid.gst1.types;
 }

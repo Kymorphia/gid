@@ -31,6 +31,19 @@ public import gid.gtk4.types;
 */
 template BuildableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.buildable;
+  static import gid.gtk4.buildable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gtk4.builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Adds a child to buildable. type is an optional string
@@ -572,4 +585,17 @@ template BuildableT()
 /// Fluent builder implementation template for [gid.gtk4.buildable.Buildable]
 template BuildableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.buildable;
+  static import gid.gtk4.buildable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gobject2.value;
+  static import gid.gtk4.builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

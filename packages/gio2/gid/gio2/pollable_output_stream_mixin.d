@@ -29,6 +29,20 @@ public import gid.gobject2.object;
 */
 template PollableOutputStreamT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.pollable_output_stream;
+  static import gid.gio2.pollable_output_stream_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.source;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 
   /**
       Checks if stream is actually pollable. Some classes may implement
@@ -600,4 +614,18 @@ template PollableOutputStreamT()
 /// Fluent builder implementation template for [gid.gio2.pollable_output_stream.PollableOutputStream]
 template PollableOutputStreamGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.pollable_output_stream;
+  static import gid.gio2.pollable_output_stream_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.cancellable;
+  static import gid.gio2.types;
+  static import gid.glib2.error;
+  static import gid.glib2.source;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
 }

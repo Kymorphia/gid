@@ -30,6 +30,18 @@ public import gid.gtk4.types;
 */
 template ActionableT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.actionable;
+  static import gid.gtk4.actionable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.variant;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Get `actionName` property.
@@ -403,6 +415,18 @@ template ActionableT()
 /// Fluent builder implementation template for [gid.gtk4.actionable.Actionable]
 template ActionableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.actionable;
+  static import gid.gtk4.actionable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.glib2.variant;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Set `actionName` property.

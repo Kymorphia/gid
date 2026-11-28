@@ -23,6 +23,19 @@ public import gid.gobject2.object;
 */
 template DBusObjectT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dbus_object;
+  static import gid.gio2.dbus_object_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.dbus_interface;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /**
       Gets the D-Bus interface with name interface_name associated with
@@ -445,4 +458,17 @@ template DBusObjectT()
 /// Fluent builder implementation template for [gid.gio2.dbus_object.DBusObject]
 template DBusObjectGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gio2.dbus_object;
+  static import gid.gio2.dbus_object_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gio2.c.functions;
+  static import gid.gio2.c.types;
+  static import gid.gio2.dbus_interface;
+  static import gid.gio2.types;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }

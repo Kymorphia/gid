@@ -23,6 +23,18 @@ public import gid.gtk4.types;
 */
 template AccessibleHypertextT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.accessible_hypertext;
+  static import gid.gtk4.accessible_hypertext_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.accessible_hyperlink;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 
   /**
       Retrieve the n-th link in the accessible object.
@@ -213,4 +225,16 @@ template AccessibleHypertextT()
 /// Fluent builder implementation template for [gid.gtk4.accessible_hypertext.AccessibleHypertext]
 template AccessibleHypertextGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.gtk4.accessible_hypertext;
+  static import gid.gtk4.accessible_hypertext_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.gid_builder;
+  static import gid.gtk4.accessible_hyperlink;
+  static import gid.gtk4.c.functions;
+  static import gid.gtk4.c.types;
+  static import gid.gtk4.types;
 }

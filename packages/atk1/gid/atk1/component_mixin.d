@@ -33,6 +33,19 @@ public import gid.gobject2.object;
 */
 template ComponentT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.component;
+  static import gid.atk1.component_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.object;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 
   /** */
   @(gid.gobject2.object._gidIfaceVfunc)
@@ -1334,4 +1347,17 @@ template ComponentT()
 /// Fluent builder implementation template for [gid.atk1.component.Component]
 template ComponentGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid.atk1.component;
+  static import gid.atk1.component_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.atk1.c.functions;
+  static import gid.atk1.c.types;
+  static import gid.atk1.object;
+  static import gid.atk1.types;
+  static import gid.core.utils;
+  static import gid.gobject2.c.functions;
+  static import gid.gobject2.c.types;
+  static import gid.gobject2.dclosure;
+  static import gid.gobject2.gid_builder;
 }
