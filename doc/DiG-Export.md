@@ -220,9 +220,24 @@ the other namespace (`<include name="Widgets" version="1.0"/>`) and its header i
 `g-ir-compiler --includedir=DIR` where `DIR` has the other GIR.
 
 **Shared D runtime.** Every D library and D program loaded into one process must link the shared D runtime, as in
-the `dub.json` above (`-link-defaultlib-shared` for LDC, `-defaultlib=libphobos2.so` for DMD). Otherwise loading
-a second D binary (Python importing two D libraries, or a D program using a D library) aborts with "Only one D
-shared object allowed for static runtime". A single D library used from C or Python works with either runtime.
+the `dub.json` above (`-link-defaultlib-shared` for LDC, `-defaultlib=libphobos2.so` for DMD), if they share D
+objects, exceptions, or the GC. Otherwise loading a second D binary (Python importing two D libraries, or a D
+program using a D library) aborts with "Only one D shared object allowed for static runtime". A single D library
+used from C or Python works with either runtime.
+
+**Private D runtime (optional).** If libraries only talk through the C/GObject API (C or Python, or a D program
+that calls the exported C functions and does not import the library as D), each library can instead link a private
+static runtime and hide its symbols, so several of them can be loaded in one process without the shared runtime.
+With LDC:
+
+```json
+"dflags-ldc": ["-link-defaultlib-shared=false", "-fvisibility=hidden"],
+"lflags": ["-Wl,--exclude-libs,ALL", "-Wl,--version-script=$PACKAGE_DIR/hidden.map"]
+```
+
+The version script should export only the C API (`mylib_*;`) and hide everything else (`local: *;`). Do not use
+this when one D library imports another as D: each library has its own GC, and D objects or exceptions must not
+cross the boundary.
 
 ## 8. Limits
 
