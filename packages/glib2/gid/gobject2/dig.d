@@ -111,6 +111,16 @@ mixin template DigSubclass(string typeName = null)
     static if (imported!"gid.gobject2.dig"._isDVirtualMember!(typeof(this), _gidSignalMem))
       mixin imported!"gid.gobject2.dig"._GObjectVfuncMembers!(typeof(this), _gidSignalMem);
   }
+
+  static foreach (_gidIfaceSig; imported!"gid.gobject2.dig_iface"._dDIfacesOf!(typeof(this)))
+  {
+    static foreach (_gidIfaceSigMem; __traits(derivedMembers, _gidIfaceSig))
+    {
+      static if (imported!"gid.gobject2.dig_signal"._isDSignalMember!(_gidIfaceSig, _gidIfaceSigMem)
+        && !imported!"gid.gobject2.dig_signal"._dHasDerivedMember!(typeof(this), _gidIfaceSigMem))
+      mixin imported!"gid.gobject2.dig_signal"._GObjectIfaceSignalImpl!(_gidIfaceSig, _gidIfaceSigMem);
+    }
+  }
 }
 
 /**

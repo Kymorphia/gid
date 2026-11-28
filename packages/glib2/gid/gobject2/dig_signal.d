@@ -26,10 +26,12 @@ enum DigAccumulator
 }
 
 /**
-* Declares a GObject signal on a public method of a class that uses DigSubclass or DigObjectExport.
+* Declares a GObject signal on a public method of a class that uses DigSubclass or DigObjectExport, or of a
+* DigInterface interface. On a class, the method body is the default handler (a class handler); leave it empty if
+* there is nothing to do. On an interface the method is abstract and there is no default handler; `emitFoo` and
+* `connectFoo` are mixed into the interface.
 *
-* The method gives the signature of the signal and its body is the default handler (a class handler). Leave the body
-* empty if there is nothing to do. The mixin adds `emitFoo(...)` to emit the signal of a method `foo` and
+* The mixin adds `emitFoo(...)` to emit the signal of a method `foo` and
 * `connectFoo(callback)` to connect to it, in the same way as the signals of the gid bindings. A callback takes the
 * signal arguments and, optionally, the instance as the last parameter. C and other languages connect with
 * `g_signal_connect()` and emit with `g_signal_emit_by_name()`.
@@ -268,6 +270,7 @@ static _dSignalReturn!(T, mem) _dSignalEmit(T, string mem)(T self, string detail
   if (!signalId)
     signalId = g_signal_lookup(_dSignalName!(T, mem).toStringz, T._getGType);
 
+  auto obj = _dSignalObject(self);
   GValue[P.length + 1] vals;
 
   scope(exit)
@@ -278,7 +281,7 @@ static _dSignalReturn!(T, mem) _dSignalEmit(T, string mem)(T self, string detail
   }
 
   g_value_init(&vals[0], T._getGType);
-  g_value_set_object(&vals[0], cast(GObject*)self._cPtr);
+  g_value_set_object(&vals[0], cast(GObject*)obj._cPtr);
 
   static foreach (i, PT; P)
   {
@@ -346,8 +349,9 @@ static gulong _dSignalConnect(T, string mem, C)(T self, string detail, C callbac
       static assert(is(PC == P[i]) || (is(PC : imported!"gid.gobject2.object".ObjectWrap) && is(P[i] : imported!"gid.gobject2.object".ObjectWrap)),
     "Callback parameter " ~ i.stringof ~ " of signal " ~ where ~ " must be " ~ P[i].stringof ~ ": " ~ expected);
     else
-      static assert(is(PC : imported!"gid.gobject2.object".ObjectWrap), "The instance parameter of the callback of signal " ~ where
-    ~ " must be an object type: " ~ expected);
+      static assert(is(PC : imported!"gid.gobject2.object".ObjectWrap) || is(T : PC),
+    "The instance parameter of the callback of signal " ~ where ~ " must be an object or interface type: "
+    ~ expected);
   }
 
   extern(C) void _cmarshal(GClosure* _closure, GValue* _returnValue, uint _nParams, const(GValue)* _paramVals,
@@ -388,7 +392,16 @@ static gulong _dSignalConnect(T, string mem, C)(T self, string detail, C callbac
   }
 
   auto closure = new DClosure(callback, &_cmarshal);
-  return self.connectSignalClosure(_dSignalName!(T, mem) ~ (detail.length > 0 ? "::" ~ detail : ""), closure, after);
+  return _dSignalObject(self).connectSignalClosure(_dSignalName!(T, mem) ~ (detail.length > 0 ? "::" ~ detail : ""),
+  closure, after);
+}
+
+private static imported!"gid.gobject2.object".ObjectWrap _dSignalObject(T)(T self)
+{
+  static if (is(T : imported!"gid.gobject2.object".ObjectWrap))
+    return self;
+  else
+    return cast(imported!"gid.gobject2.object".ObjectWrap)self;
 }
 
 // Class closure of a @digSignal signal: calls the (virtual) D method of the instance
@@ -480,8 +493,13 @@ private static void _installDSignal(T, string mem)(GType itype) nothrow
   static foreach (i, PT; P)
   paramTypes[i] = _dSignalValueGType!(PT, _dSignalTypeName!(T, mem, i), where);
 
-  auto classClosure = g_closure_new_simple(GClosure.sizeof, null);
-  g_closure_set_marshal(classClosure, cast(GClosureMarshal)&_dSignalClassMarshal!(T, mem));
+  GClosure* closure;
+
+  static if (!is(T == interface))
+  {
+    closure = g_closure_new_simple(GClosure.sizeof, null);
+    g_closure_set_marshal(closure, cast(GClosureMarshal)&_dSignalClassMarshal!(T, mem));
+  }
 
   GSignalAccumulator accumulator;
 
@@ -496,7 +514,7 @@ private static void _installDSignal(T, string mem)(GType itype) nothrow
   static if (uda.accumulate == DigAccumulator.TrueHandled)
     static assert(is(R == bool), "Signal " ~ where ~ ": TrueHandled needs a bool return type");
 
-  g_signal_newv(_dSignalName!(T, mem).toStringz, itype, flags, classClosure, accumulator, null, null,
+  g_signal_newv(_dSignalName!(T, mem).toStringz, itype, flags, closure, accumulator, null, null,
   _dSignalValueGType!(R, _dSignalTypeName!(T, mem, P.length), where), cast(uint)P.length, paramTypes.ptr);
 }
 
@@ -505,6 +523,9 @@ private static void _installDSignal(T, string mem)(GType itype) nothrow
 */
 package static void _installDSignals(T)(void* klass) nothrow
 {
+  enum clash = _dIfaceSignalClash!T;
+  static assert(clash is null, clash);
+
   auto itype = (cast(GTypeClass*)klass).gType;
 
   static foreach (mem; __traits(derivedMembers, T))
@@ -512,4 +533,92 @@ package static void _installDSignals(T)(void* klass) nothrow
     static if (_isDSignalMember!(T, mem))
       _installDSignal!(T, mem)(itype);
   }
+}
+
+/**
+* Install the @digSignal methods of the D interface I (see DigInterface). Call from the interface's default_init.
+*/
+package static void _installDIfaceSignals(I)(void* iface) nothrow
+{
+  auto itype = (cast(GTypeInterface*)iface).gType;
+
+  static foreach (mem; __traits(derivedMembers, I))
+  {
+    static if (_isDSignalMember!(I, mem))
+      _installDSignal!(I, mem)(itype);
+  }
+}
+
+private template _dIfaceSignalClash(T)
+{
+  enum _dIfaceSignalClash = _dIfaceSignalClashWalk!(T, __traits(derivedMembers, T));
+}
+
+private template _dIfaceSignalClashWalk(T, mems...)
+{
+  static if (mems.length == 0)
+    enum string _dIfaceSignalClashWalk = null;
+  else static if (_isDSignalMember!(T, mems[0]) && _dMatchesIfaceSignal!(T, mems[0]))
+  enum string _dIfaceSignalClashWalk = T.stringof ~ "." ~ mems[0] ~ ": @digSignal has the same name as a signal of"
+  ~ " an interface " ~ T.stringof ~ " implements";
+  else
+    enum string _dIfaceSignalClashWalk = _dIfaceSignalClashWalk!(T, mems[1 .. $]);
+}
+
+private template _dMatchesIfaceSignal(T, string mem)
+{
+  enum _dMatchesIfaceSignal = _dMatchesIfaceSignalName!(_dSignalName!(T, mem),
+  imported!"gid.gobject2.dig_iface"._dDIfacesOf!T);
+}
+
+private template _dMatchesIfaceSignalName(string gname, Ifaces...)
+{
+  static if (Ifaces.length == 0)
+    enum _dMatchesIfaceSignalName = false;
+  else static if (_dIfaceHasSignalName!(Ifaces[0], gname))
+  enum _dMatchesIfaceSignalName = true;
+  else
+    enum _dMatchesIfaceSignalName = _dMatchesIfaceSignalName!(gname, Ifaces[1 .. $]);
+}
+
+private template _dIfaceHasSignalName(I, string gname)
+{
+  enum _dIfaceHasSignalName = _dIfaceHasSignalNameWalk!(I, gname, __traits(derivedMembers, I));
+}
+
+private template _dIfaceHasSignalNameWalk(I, string gname, mems...)
+{
+  static if (mems.length == 0)
+    enum _dIfaceHasSignalNameWalk = false;
+  else static if (_isDSignalMember!(I, mems[0]) && _dSignalName!(I, mems[0]) == gname)
+  enum _dIfaceHasSignalNameWalk = true;
+  else
+    enum _dIfaceHasSignalNameWalk = _dIfaceHasSignalNameWalk!(I, gname, mems[1 .. $]);
+}
+
+// True if T or a base class already declares mem (so a subclass should not mixin a second stub)
+template _dHasDerivedMember(T, string mem)
+{
+  static if (is(T == class) && imported!"std.traits".BaseClassesTuple!T.length > 0)
+    enum _dHasDerivedMember = _dHasDerivedMemberWalk!(mem, __traits(derivedMembers, T))
+  || _dHasDerivedMember!(imported!"std.traits".BaseClassesTuple!T[0], mem);
+  else
+    enum _dHasDerivedMember = _dHasDerivedMemberWalk!(mem, __traits(derivedMembers, T));
+}
+
+private template _dHasDerivedMemberWalk(string mem, mems...)
+{
+  static if (mems.length == 0)
+    enum _dHasDerivedMemberWalk = false;
+  else static if (mems[0] == mem)
+  enum _dHasDerivedMemberWalk = true;
+  else
+    enum _dHasDerivedMemberWalk = _dHasDerivedMemberWalk!(mem, mems[1 .. $]);
+}
+
+mixin template _GObjectIfaceSignalImpl(I, string mem)
+{
+  mixin("@(imported!\"gid.gobject2.dig_method\"._gidGenerated) override imported!\"gid.gobject2.dig_signal\"._dSignalReturn!(I, mem) "
+  ~ mem ~ "(imported!\"gid.gobject2.dig_signal\"._dSignalParams!(I, mem) _gidSignalArgs) {"
+  ~ " static if (is(typeof(return) == void)) {} else return typeof(return).init; }");
 }

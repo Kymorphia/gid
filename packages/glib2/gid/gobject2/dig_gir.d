@@ -626,19 +626,21 @@ private string _girDefaultValue(GParamSpec* pspec)
   }
 }
 
-// <property> elements of the properties T declares
-private string _girProperties(T)(ref _GirWriter w, GObjectClass* klass, GType gtype)
+// <property> elements of the properties T declares (class or D interface)
+private string _girProperties(T)(ref _GirWriter w, GObjectClass* klass, GTypeInterface* iface, GType gtype)
 {
   string s;
 
-  static foreach (mem; __traits(allMembers, T))
+  static foreach (mem; __traits(derivedMembers, T))
   {
-    static if (_isDPropertyMember!(T, mem))
+    static if (_isDPropertyMember!(T, mem) || (is(T == interface)
+      && imported!"gid.gobject2.dig_property"._isDExplicitPropertyMember!(T, mem)))
     {{
       alias PT = _dPropertyType!(T, mem);
       enum where = T.stringof ~ "." ~ mem;
       enum name = imported!"gid.gobject2.dig"._dPropertyName(mem, _dPropertyUDA!(T, mem).name);
-      auto pspec = g_object_class_find_property(klass, name.ptr);
+      auto pspec = iface ? g_object_interface_find_property(iface, name.ptr)
+      : g_object_class_find_property(klass, name.ptr);
 
       if (!pspec || pspec.ownerType != gtype)
         w.errors ~= where ~ ": property " ~ name ~ " is not registered";
@@ -804,7 +806,7 @@ private void _girClass(T)(ref _GirWriter w)
   static if (m.kind != _DExportKind.Constructor)
     s ~= _girExportMethod!(T, m)(w, "      ");
 
-  s ~= _girProperties!T(w, klass, gtype);
+  s ~= _girProperties!T(w, klass, null, gtype);
   s ~= `      <field name="parent_instance" readable="0" private="1"><type name="` ~ parentName ~ `" c:type="`
   ~ parentCType ~ "\"/></field>\n";
   s ~= _girSignals!T(w, gtype);
@@ -849,8 +851,14 @@ private void _girInterface(I)(ref _GirWriter w)
   static if (_isDInterface!J)
     s ~= `      <prerequisite name="` ~ _girRefName!J(w, where) ~ "\"/>\n";
 
+  auto idef = g_type_default_interface_ref(I._getGType());
+  scope(exit) g_type_default_interface_unref(idef);
+
   _girVfuncs!I(w, vmethods, invokers, fields);
-  s ~= vmethods ~ invokers ~ "    </interface>\n";
+  s ~= vmethods ~ invokers;
+  s ~= _girProperties!I(w, null, idef, I._getGType());
+  s ~= _girSignals!I(w, I._getGType());
+  s ~= "    </interface>\n";
 
   s ~= `    <record name="` ~ I._gidExportName ~ `Interface" c:type="` ~ typeName
   ~ `Interface" glib:is-gtype-struct-for="` ~ I._gidExportName ~ "\">\n"
