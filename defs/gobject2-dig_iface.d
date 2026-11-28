@@ -255,7 +255,7 @@ package static void _addDInterface(T, I)(GType gtype, GType parent) nothrow
  * D object for a GObject which implements a D interface without a D class (implemented in another language). Its
  * methods call the implementation through the interface struct.
  */
-final class _DIfaceProxy(I) : imported!"gid.gobject2.object".IfaceProxy, I
+class _DIfaceProxy(I) : imported!"gid.gobject2.object".IfaceProxy, I
 {
   this(void* ptr, Flag!"Take" take) nothrow
   {
