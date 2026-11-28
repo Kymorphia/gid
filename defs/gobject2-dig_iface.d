@@ -6,7 +6,7 @@
  * `DigInterface` and the helpers that register a D interface as a GObject interface type.
  */
 import core.atomic;
-import std.meta : AliasSeq;
+import std.meta : AliasSeq, Filter;
 import std.traits : InterfacesTuple;
 import std.typecons : Flag;
 
@@ -31,6 +31,9 @@ import gid.gobject2.c.types;
  *   mixin DigInterface!"MyShape";
  *
  *   @digVirtual double vfuncArea();
+ *   @digProperty @property string title();          // GObject property "title"
+ *   @digProperty @property void title(string v);
+ *   @digSignal void renamed(string oldName, string newName); // emitRenamed / connectRenamed
  * }
  *
  * class Square : ObjectWrap, Shape
@@ -49,6 +52,11 @@ import gid.gobject2.c.types;
  * Params:
  *   typeName = GType name of the interface (defaults to "D" followed by the fully qualified D name with '.' replaced
  *     by '_')
+ *
+ * `@digProperty` on `@property` accessors declares a GObject property (D interfaces have no instance fields; the
+ * default value is the type's `.init`). `@digSignal` on a method declares a signal, with `emitRenamed` and
+ * `connectRenamed` helpers mixed into the interface. A class that implements the interface overrides the accessors;
+ * DigSubclass installs the properties (`g_object_class_override_property`) and routes get/set to those accessors.
  *
  * The interface struct is a `GTypeInterface` followed by one function pointer per method, in the order of
  * declaration, with the same types as for `@digVirtual` methods of classes. Objects implementing the interface are
@@ -70,13 +78,22 @@ mixin template DigInterface(string typeName = null)
     return imported!"gid.gobject2.dig_iface"._registerDInterface!(typeof(this))(name);
   }
 
-  static foreach (_gidVfuncMem; __traits(derivedMembers, typeof(this)))
+  static foreach (_gidIfaceMem; __traits(derivedMembers, typeof(this)))
   {
-    static assert(!imported!"gid.gobject2.dig_signal"._isDSignalMember!(typeof(this), _gidVfuncMem),
-      "@digSignal is not supported in interfaces");
+    static if (imported!"gid.gobject2.dig_signal"._isDSignalMember!(typeof(this), _gidIfaceMem))
+      mixin imported!"gid.gobject2.dig"._GObjectSignalMembers!(typeof(this), _gidIfaceMem);
 
-    static if (imported!"gid.gobject2.dig_vfunc"._isDVirtualMember!(typeof(this), _gidVfuncMem))
-      mixin imported!"gid.gobject2.dig_iface"._GObjectIfaceVfuncMembers!(typeof(this), _gidVfuncMem);
+    static if (imported!"gid.gobject2.dig_vfunc"._isDVirtualMember!(typeof(this), _gidIfaceMem))
+      mixin imported!"gid.gobject2.dig_iface"._GObjectIfaceVfuncMembers!(typeof(this), _gidIfaceMem);
+
+    static if (imported!"gid.gobject2.dig_property"._isDExplicitPropertyMember!(typeof(this), _gidIfaceMem))
+    {
+      static assert(!imported!"gid.gobject2.dig_property"._dPropertyIsField!(typeof(this), _gidIfaceMem),
+        typeof(this).stringof ~ "." ~ _gidIfaceMem ~ ": @digProperty on a D interface must be a @property accessor,"
+        ~ " not a field");
+      static assert(imported!"gid.gobject2.dig_property"._dPropertyIsPropertyFn!(typeof(this), _gidIfaceMem),
+        typeof(this).stringof ~ "." ~ _gidIfaceMem ~ ": @digProperty on a D interface must be a @property accessor");
+    }
   }
 }
 
@@ -103,6 +120,8 @@ mixin template DigInterface(string typeName = null)
  *   mixin DigInterfaceExport; // Type MylibShape, C functions mylib_shape_get_type() and mylib_shape_area()
  *
  *   @digVirtual double vfuncArea();
+ *   @digProperty @property string title();
+ *   @digSignal void renamed(string name);
  * }
  * ---
  */
@@ -172,9 +191,16 @@ static GType _registerDInterface(I)(string name) nothrow
       return 0;
     }
 
+    static extern(C) void defaultInit(void* iface, void* data) nothrow
+    {
+      imported!"gid.core.utils".gidAttachThread();
+      imported!"gid.gobject2.dig_property"._installDIfaceProperties!I(iface);
+      imported!"gid.gobject2.dig_signal"._installDIfaceSignals!I(iface);
+    }
+
     auto size = imported!"gid.gobject2.dig_vfunc"._dVfuncClassSize!I(cast(uint)GTypeInterface.sizeof);
-    auto t = g_type_register_static_simple(imported!"gid.gobject2.types".GTypeEnum.Interface, name.toStringz, size, null, 0,
-      null, cast(GTypeFlags)0);
+    auto t = g_type_register_static_simple(imported!"gid.gobject2.types".GTypeEnum.Interface, name.toStringz, size,
+      cast(GClassInitFunc)&defaultInit, 0, null, cast(GTypeFlags)0);
 
     if (t)
     {
@@ -182,6 +208,10 @@ static GType _registerDInterface(I)(string name) nothrow
 
       static foreach (J; InterfacesTuple!I)
         g_type_interface_add_prerequisite(t, J._getGType());
+
+      // Run default_init now so properties and signals exist as soon as _getGType returns
+      auto def = g_type_default_interface_ref(t);
+      g_type_default_interface_unref(def);
 
       atomicStore(*cast(shared GType*)&_dIfaceGType!I, t);
     }
@@ -245,5 +275,25 @@ final class _DIfaceProxy(I) : imported!"gid.gobject2.object".IfaceProxy, I
         ~ "(imported!\"gid.gobject2.dig_vfunc\"._dVfuncParams!(J, mem) args) { return"
         ~ " imported!\"gid.gobject2.dig_vfunc\"._dVfuncInvoke!(J, mem)(this, args); }");
     }
+
+    static foreach (mem; __traits(derivedMembers, J))
+    {
+      static if (imported!"gid.gobject2.dig_signal"._isDSignalMember!(J, mem))
+        mixin imported!"gid.gobject2.dig_signal"._GObjectIfaceSignalImpl!(J, mem);
+
+      static if (imported!"gid.gobject2.dig_property"._isDExplicitPropertyMember!(J, mem))
+        mixin imported!"gid.gobject2.dig_property"._GObjectIfacePropImpl!(J, mem);
+    }
   }
+}
+
+/**
+ * D interfaces of T (a class or interface), including prerequisites, each once.
+ */
+template _dDIfacesOf(T)
+{
+  static if (is(T == class) || is(T == interface))
+    alias _dDIfacesOf = Filter!(_isDInterface, InterfacesTuple!T);
+  else
+    alias _dDIfacesOf = AliasSeq!();
 }

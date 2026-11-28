@@ -13,7 +13,10 @@ import gid.gobject2.c.functions;
 import gid.gobject2.c.types;
 
 /**
- * Declares a GObject property on a field or a getter/setter of a class that uses DigSubclass or DigObjectExport.
+ * Declares a GObject property on a field or a getter/setter of a class that uses DigSubclass or DigObjectExport, or on
+ * a `@property` accessor of a DigInterface interface (D interfaces have no instance fields; the default is the type's
+ * `.init`). A class that implements the interface overrides the accessors; DigSubclass installs the property on the
+ * class and get/set call those accessors.
  *
  * Use `@digProperty` on a field (the field initializer is the default value) or on a getter and/or setter of the same
  * name. The GObject name is the D name written in kebab-case (`myValue` becomes `my-value`), unless you pass a name.
@@ -121,11 +124,12 @@ package template _isDPropertyMember(T, string mem)
   else static if (_isDExplicitPropertyMember!(T, mem))
     enum _isDPropertyMember = true;
   else
-    enum _isDPropertyMember = imported!"gid.gobject2.dig_method"._dIsAutoPropertyMember!(T, mem);
+    enum _isDPropertyMember = imported!"gid.gobject2.dig_method"._dIsAutoPropertyMember!(T, mem)
+      && !_dMatchesIfaceProperty!(T, mem);
 }
 
 // True if T declares a @digProperty field or function named mem
-private template _isDExplicitPropertyMember(T, string mem)
+template _isDExplicitPropertyMember(T, string mem)
 {
   static if (mem == "this" || mem.length == 0)
     enum _isDExplicitPropertyMember = false;
@@ -160,7 +164,7 @@ package static digProperty _dPropertyUDA(T, string mem)() pure nothrow
 }
 
 // Field, readable property, or writable property
-private template _dPropertyIsField(T, string mem)
+template _dPropertyIsField(T, string mem)
 {
   static if (__traits(compiles, __traits(getOverloads, T, mem, true))
       && __traits(getOverloads, T, mem, true).length > 0)
@@ -214,7 +218,28 @@ private template _dIsPropertySetter(T, alias fn)
     && __traits(compiles, Parameters!fn) && Parameters!fn.length == 1;
 }
 
-private template _dPropertyCanGet(T, string mem)
+// True if T.mem is a @property function (getter and/or setter)
+template _dPropertyIsPropertyFn(T, string mem)
+{
+  static if (__traits(compiles, __traits(getOverloads, T, mem, true))
+      && __traits(getOverloads, T, mem, true).length > 0)
+  {
+    private enum _dPropertyIsPropertyFn = () {
+      import std.traits : functionAttributes, FunctionAttribute;
+
+      bool any;
+      static foreach (fn; __traits(getOverloads, T, mem, true))
+        if (__traits(isSame, __traits(parent, fn), T)
+            && (functionAttributes!fn & FunctionAttribute.property))
+          any = true;
+      return any;
+    }();
+  }
+  else
+    enum _dPropertyIsPropertyFn = false;
+}
+
+package template _dPropertyCanGet(T, string mem)
 {
   static if (_dPropertyIsField!(T, mem))
     enum _dPropertyCanGet = true;
@@ -222,7 +247,7 @@ private template _dPropertyCanGet(T, string mem)
     enum _dPropertyCanGet = _dOverloadHasGetter!(T, __traits(getOverloads, T, mem, true));
 }
 
-private template _dPropertyCanSet(T, string mem)
+package template _dPropertyCanSet(T, string mem)
 {
   static if (_dPropertyIsField!(T, mem))
     enum _dPropertyCanSet = true;
@@ -542,6 +567,36 @@ private static extern(C) void _dPropertyGet(T)(GObject* obj, uint propertyId, GV
     }
   }
 
+  static foreach (P; _dNewIfaceProps!T)
+  {
+    if (propertyId == id)
+    {
+      if (self)
+      {
+        static if (_dPropertyCanGet!(P.I, P.mem))
+        {
+          try
+          {
+            alias PT = _dPropertyType!(P.I, P.mem);
+            auto cur = _dPropertyRead!(T, P.mem, PT)(self);
+            static if (is(PT == short))
+              setVal(value, cast(int)cur);
+            else static if (is(PT == ushort))
+              setVal(value, cast(uint)cur);
+            else
+              setVal(value, cur);
+          }
+          catch (Exception e)
+            imported!"gid.core.utils".gidInvokeCallbackExceptionHandler(e,
+              "get_property " ~ T.stringof ~ "." ~ P.mem);
+        }
+      }
+      return;
+    }
+
+    id++;
+  }
+
   alias ParentGet = extern(C) void function(GObject*, uint, GValue*, GParamSpec*) nothrow;
   if (auto parent = cast(ParentGet)_dPropertyParentGet!T)
     parent(obj, propertyId, value, pspec);
@@ -615,6 +670,58 @@ private static extern(C) void _dPropertySet(T)(GObject* obj, uint propertyId, co
     }
   }
 
+  static foreach (P; _dNewIfaceProps!T)
+  {
+    if (propertyId == id)
+    {
+      static if (_dPropertyCanSet!(P.I, P.mem))
+      {
+        if (self)
+        {
+          try
+          {
+            alias PT = _dPropertyType!(P.I, P.mem);
+            PT neu;
+            static if (is(PT == short))
+              neu = cast(short)getVal!int(value);
+            else static if (is(PT == ushort))
+              neu = cast(ushort)getVal!uint(value);
+            else
+              neu = getVal!PT(value);
+
+            static if (_dPropertyCanGet!(P.I, P.mem))
+              auto old = _dPropertyRead!(T, P.mem, PT)(self);
+
+            _dPropertyWrite!(T, P.mem, PT)(self, neu);
+
+            static if (_dPropertyUserExplicitNotify!(P.I, P.mem))
+            {
+            }
+            else static if (_dPropertyNotifyAlways!(P.I, P.mem))
+            {
+            }
+            else
+            {
+              static if (_dPropertyCanGet!(P.I, P.mem))
+              {
+                if (!_dPropertyValuesEqual!PT(old, neu))
+                  g_object_notify_by_pspec(obj, pspec);
+              }
+              else
+                g_object_notify_by_pspec(obj, pspec);
+            }
+          }
+          catch (Exception e)
+            imported!"gid.core.utils".gidInvokeCallbackExceptionHandler(e,
+              "set_property " ~ T.stringof ~ "." ~ P.mem);
+        }
+      }
+      return;
+    }
+
+    id++;
+  }
+
   alias ParentSet = extern(C) void function(GObject*, uint, const(GValue)*, GParamSpec*) nothrow;
   if (auto parent = cast(ParentSet)_dPropertyParentSet!T)
     parent(obj, propertyId, value, pspec);
@@ -642,14 +749,19 @@ private template _dClassHasProperties(T, members...)
 }
 
 /**
- * Install @digProperty members of T on its GObject class (see DigSubclass). No-op if T has none.
+ * Install @digProperty members of T on its GObject class, and override the properties of the D interfaces T newly
+ * implements (see DigSubclass). No-op if T has none of either.
  */
 package static void _installDProperties(T)(void* klass) nothrow
 {
-  import gid.gobject2.c.functions : g_object_class_install_property;
+  import gid.gobject2.c.functions : g_object_class_install_property, g_object_class_override_property;
   import gid.gobject2.c.types : GObjectClass;
+  import std.string : toStringz;
 
-  enum hasProps = _dClassHasProperties!(T, __traits(allMembers, T));
+  enum clash = _dIfacePropClash!T;
+  static assert(clash is null, clash);
+
+  enum hasProps = _dClassHasProperties!(T, __traits(allMembers, T)) || _dNewIfaceProps!T.length > 0;
 
   static if (!hasProps)
     return;
@@ -674,5 +786,156 @@ package static void _installDProperties(T)(void* klass) nothrow
         id++;
       }
     }
+
+    static foreach (P; _dNewIfaceProps!T)
+    {
+      g_object_class_override_property(gclass, id,
+        imported!"gid.gobject2.dig"._dPropertyName(P.mem, _dPropertyUDA!(P.I, P.mem).name).toStringz);
+      id++;
+    }
+  }
+}
+
+// A @digProperty of interface I, used when a class implements it
+package template _DIfaceProp(II, string m)
+{
+  alias I = II;
+  enum mem = m;
+}
+
+// Properties of D interfaces that T implements and its parent D class does not (prerequisites first)
+package template _dNewIfaceProps(T)
+{
+  static if (is(T == class) && imported!"std.traits".BaseClassesTuple!T.length > 0)
+    alias _dNewIfaceProps = _dNewIfacePropsOf!(T, imported!"std.traits".BaseClassesTuple!T[0]);
+  else
+    alias _dNewIfaceProps = AliasSeq!();
+}
+
+private template _dNewIfacePropsOf(T, Parent)
+{
+  alias _dNewIfacePropsOf = _dIfacePropsWalk!(T, Parent, imported!"gid.gobject2.dig_iface"._dDIfacesOf!T);
+}
+
+private template _dIfacePropsWalk(T, Parent, Ifaces...)
+{
+  import gid.gobject2.dig_iface : _isDInterface;
+  import std.meta : AliasSeq;
+
+  static if (Ifaces.length == 0)
+    alias _dIfacePropsWalk = AliasSeq!();
+  else static if (!_isDInterface!(Ifaces[0]) || is(Parent : Ifaces[0]))
+    alias _dIfacePropsWalk = _dIfacePropsWalk!(T, Parent, Ifaces[1 .. $]);
+  else
+    alias _dIfacePropsWalk = AliasSeq!(_dIfacePropMems!(Ifaces[0]), _dIfacePropsWalk!(T, Parent, Ifaces[1 .. $]));
+}
+
+private template _dIfacePropMems(I)
+{
+  alias _dIfacePropMems = _dIfacePropMemsWalk!(I, __traits(derivedMembers, I));
+}
+
+private template _dIfacePropMemsWalk(I, mems...)
+{
+  import std.meta : AliasSeq;
+
+  static if (mems.length == 0)
+    alias _dIfacePropMemsWalk = AliasSeq!();
+  else static if (_isDExplicitPropertyMember!(I, mems[0]))
+    alias _dIfacePropMemsWalk = AliasSeq!(_DIfaceProp!(I, mems[0]), _dIfacePropMemsWalk!(I, mems[1 .. $]));
+  else
+    alias _dIfacePropMemsWalk = _dIfacePropMemsWalk!(I, mems[1 .. $]);
+}
+
+// True if auto-exported T.mem has the GObject name of a D interface property T implements
+private template _dMatchesIfaceProperty(T, string mem)
+{
+  enum _dMatchesIfaceProperty = _dMatchesIfacePropertyName!(T,
+    imported!"gid.gobject2.dig"._dPropertyName(mem, null), imported!"gid.gobject2.dig_iface"._dDIfacesOf!T);
+}
+
+private template _dMatchesIfacePropertyName(T, string gname, Ifaces...)
+{
+  static if (Ifaces.length == 0)
+    enum _dMatchesIfacePropertyName = false;
+  else static if (_dIfaceHasPropertyName!(Ifaces[0], gname))
+    enum _dMatchesIfacePropertyName = true;
+  else
+    enum _dMatchesIfacePropertyName = _dMatchesIfacePropertyName!(T, gname, Ifaces[1 .. $]);
+}
+
+private template _dIfaceHasPropertyName(I, string gname)
+{
+  enum _dIfaceHasPropertyName = _dIfaceHasPropertyNameWalk!(I, gname, __traits(derivedMembers, I));
+}
+
+private template _dIfaceHasPropertyNameWalk(I, string gname, mems...)
+{
+  static if (mems.length == 0)
+    enum _dIfaceHasPropertyNameWalk = false;
+  else static if (_isDExplicitPropertyMember!(I, mems[0])
+      && imported!"gid.gobject2.dig"._dPropertyName(mems[0], _dPropertyUDA!(I, mems[0]).name) == gname)
+    enum _dIfaceHasPropertyNameWalk = true;
+  else
+    enum _dIfaceHasPropertyNameWalk = _dIfaceHasPropertyNameWalk!(I, gname, mems[1 .. $]);
+}
+
+// Compile-time error if T has an explicit @digProperty with the same GObject name as an interface property
+private template _dIfacePropClash(T)
+{
+  enum _dIfacePropClash = _dIfacePropClashWalk!(T, __traits(allMembers, T));
+}
+
+private template _dIfacePropClashWalk(T, mems...)
+{
+  static if (mems.length == 0)
+    enum string _dIfacePropClashWalk = null;
+  else static if (_isDExplicitPropertyMember!(T, mems[0])
+      && _dMatchesIfacePropertyName!(T, imported!"gid.gobject2.dig"._dPropertyName(mems[0],
+        _dPropertyUDA!(T, mems[0]).name), imported!"gid.gobject2.dig_iface"._dDIfacesOf!T))
+    enum string _dIfacePropClashWalk = T.stringof ~ "." ~ mems[0] ~ ": @digProperty has the same name as a property of"
+      ~ " an interface " ~ T.stringof ~ " implements";
+  else
+    enum string _dIfacePropClashWalk = _dIfacePropClashWalk!(T, mems[1 .. $]);
+}
+
+/**
+ * Install @digProperty accessors of the D interface I on its default interface vtable (see DigInterface).
+ */
+package static void _installDIfaceProperties(I)(void* iface) nothrow
+{
+  import gid.gobject2.c.functions : g_object_interface_install_property;
+  import gid.gobject2.c.types : GTypeInterface;
+
+  static foreach (mem; __traits(derivedMembers, I))
+  {
+    static if (_isDExplicitPropertyMember!(I, mem))
+    {
+      {
+        auto pspec = _dPropertyCreateSpec!(I, mem);
+        if (pspec)
+          g_object_interface_install_property(cast(GTypeInterface*)iface, pspec);
+      }
+    }
+  }
+}
+
+// Property accessors of a D interface for _DIfaceProxy (get/set go through GObject)
+mixin template _GObjectIfacePropImpl(I, string mem)
+{
+  static if (imported!"gid.gobject2.dig_property"._dPropertyCanGet!(I, mem))
+  {
+    mixin("@property imported!\"gid.gobject2.dig_property\"._dPropertyType!(I, mem) " ~ mem
+      ~ "() { return getProperty!(imported!\"gid.gobject2.dig_property\"._dPropertyType!(I, mem))(\""
+      ~ imported!"gid.gobject2.dig"._dPropertyName(mem, imported!"gid.gobject2.dig_property"._dPropertyUDA!(I, mem).name)
+      ~ "\"); }");
+  }
+
+  static if (imported!"gid.gobject2.dig_property"._dPropertyCanSet!(I, mem))
+  {
+    mixin("@property void " ~ mem
+      ~ "(imported!\"gid.gobject2.dig_property\"._dPropertyType!(I, mem) _gidPropVal) { setProperty(\""
+      ~ imported!"gid.gobject2.dig"._dPropertyName(mem, imported!"gid.gobject2.dig_property"._dPropertyUDA!(I, mem).name)
+      ~ "\", _gidPropVal); }");
   }
 }

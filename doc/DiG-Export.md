@@ -56,7 +56,32 @@ class Counter : ObjectWrap
 A class with a public default constructor also gets `mylib_counter_new()`. Other useful attributes:
 `@digNullable` (the value can be NULL/None), `@digTransfer(GidOwnership.None)` (return an object without a new
 reference) and `@digNoExport` (leave a member out). D interfaces are exported with `mixin DigInterfaceExport;` and
-their `@digVirtual` methods.
+their `@digVirtual` methods, `@digProperty` accessors and `@digSignal` methods:
+
+```d
+interface Named
+{
+  mixin DigInterfaceExport;
+
+  @digProperty @property string title();
+  @digProperty @property void title(string v);
+  @digSignal void renamed(string oldName, string newName);
+}
+
+class Label : ObjectWrap, Named
+{
+  mixin DigObjectExport;
+  private string _title;
+  @property string title() { return _title; }
+  @property void title(string v) { _title = v; }
+}
+```
+
+A class that implements the interface overrides the accessors; get/set and notify work through GObject as for a
+class property. `emitRenamed` and `connectRenamed` are mixed into the interface. The default value of an interface
+property is the type's `.init` (0, `null`, `false`). There is no default signal handler. C uses `g_object_get` /
+`g_object_set` and `g_signal_connect`. A C type that implements the interface must call
+`g_object_class_override_property` itself.
 
 ### Exporting without attributes
 
@@ -194,6 +219,6 @@ shared object allowed for static runtime". A single D library used from C or Pyt
 ## 8. Limits
 
 Exported APIs can use basic types, strings, string arrays, `GLib.Variant`, binding classes, interfaces, enums and
-flags, and the exported types of the same or other D libraries. Not yet: interface properties and signals,
-D-defined enums, flags and boxed types in the GIR (D enums appear as integers), other array types, and doc
-comments in the GIR and the header. See [DiG-design-notes.md](DiG-design-notes.md) for how it works.
+flags, and the exported types of the same or other D libraries. Not yet: D-defined enums, flags and boxed types in
+the GIR (D enums appear as integers), other array types, and doc comments in the GIR and the header. See
+[DiG-design-notes.md](DiG-design-notes.md) for how it works.
