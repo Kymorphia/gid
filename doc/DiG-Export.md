@@ -153,7 +153,9 @@ Options of the gir program: `--gir FILE` and `--header FILE` write other files (
 `--no-header` skips the header, `--shared-library NAME` changes the library name stored in the GIR.
 
 The header is named after the namespace in snake case (`mylib.h`, `my_lib.h` for `MyLib`). To choose another
-name, give it as the first entry of `DigGirInfo.cIncludes`; the GIR refers to the header with `<c:include>` either way.
+name, pass it to `DigNamespace`: `mixin DigNamespace!("Mylib", "1.0", "foo/mylib.h")`. The GIR lists it as
+`<c:include>`, and other D libraries include that file too. `--header FILE` only changes where the gir program
+writes the file. Extra headers can still be listed in `DigGirInfo.cIncludes`.
 
 ## 5. Use it from C
 
@@ -214,7 +216,8 @@ GI_TYPELIB_PATH=. LD_LIBRARY_PATH=. python3 app.py
 
 A library can use the exported types of another D library: import its D module as usual. Its GIR then includes
 the other namespace (`<include name="Widgets" version="1.0"/>`) and its header includes the other header
-(`widgets.h`). Compile the GIR with `g-ir-compiler --includedir=DIR` where `DIR` has the other GIR.
+(the name given to that namespace's `DigNamespace`, or `widgets.h` by default). Compile the GIR with
+`g-ir-compiler --includedir=DIR` where `DIR` has the other GIR.
 
 **Shared D runtime.** Every D library and D program loaded into one process must link the shared D runtime, as in
 the `dub.json` above (`-link-defaultlib-shared` for LDC, `-defaultlib=libphobos2.so` for DMD). Otherwise loading

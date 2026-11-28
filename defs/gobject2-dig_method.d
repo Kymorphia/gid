@@ -174,8 +174,8 @@ struct _DExportOptions
 }
 
 /**
- * Parse the options of DigObjectExport (maxStrings 3: ns, name, cSymbol) or DigNamespace (1: symbolPrefix): strings
- * in order, DigExportFlags values (combined) and one DigSkip, in any order.
+ * Parse the options of DigObjectExport (maxStrings 3: ns, name, cSymbol) or DigNamespace (3: version, prefix,
+ * header): strings in order, DigExportFlags values (combined) and one DigSkip, in any order.
  */
 template _dParseExportOptions(string mixinName, size_t maxStrings, Args...)
 {
