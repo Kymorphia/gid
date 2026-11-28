@@ -54,6 +54,11 @@ interface DebugController : gid.gio2.initable.Initable
   */
   @property void debugEnabled(bool propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("debug-enabled", "debugEnabled", bool, true, true, false)
+  );
+
   /**
       Get the value of #GDebugController:debug-enabled.
       Returns: true if debug output should be exposed, false otherwise

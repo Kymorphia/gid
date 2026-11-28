@@ -68,7 +68,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property gid.gtk4.types.FileChooserAction action() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.types.FileChooserAction action() nothrow
   {
     return getAction();
   }
@@ -80,7 +80,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property void action(gid.gtk4.types.FileChooserAction propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void action(gid.gtk4.types.FileChooserAction propval) nothrow
   {
     setAction(propval);
   }
@@ -92,7 +92,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property bool createFolders() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool createFolders() nothrow
   {
     return getCreateFolders();
   }
@@ -105,7 +105,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property void createFolders(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void createFolders(bool propval) nothrow
   {
     setCreateFolders(propval);
   }
@@ -116,7 +116,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property gid.gtk4.file_filter.FileFilter filter() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.file_filter.FileFilter filter() nothrow
   {
     return getFilter();
   }
@@ -128,7 +128,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property void filter(gid.gtk4.file_filter.FileFilter propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void filter(gid.gtk4.file_filter.FileFilter propval) nothrow
   {
     setFilter(propval);
   }
@@ -143,7 +143,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property gid.gio2.list_model.ListModel filters() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.list_model.ListModel filters() nothrow
   {
     return getFilters();
   }
@@ -154,7 +154,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property bool selectMultiple() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool selectMultiple() nothrow
   {
     return getSelectMultiple();
   }
@@ -166,7 +166,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property void selectMultiple(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void selectMultiple(bool propval) nothrow
   {
     setSelectMultiple(propval);
   }
@@ -181,7 +181,7 @@ template FileChooserT()
   
       Deprecated: Use [gid.gtk4.file_dialog.FileDialog] instead
   */
-  @property gid.gio2.list_model.ListModel shortcutFolders() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.list_model.ListModel shortcutFolders() nothrow
   {
     return getShortcutFolders();
   }

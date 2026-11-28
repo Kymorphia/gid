@@ -112,6 +112,14 @@ interface Scrollable : GidWrap
   */
   @property void vscrollPolicy(gid.gtk3.types.ScrollablePolicy propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("hadjustment", "hadjustment", gid.gtk3.adjustment.Adjustment, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("hscroll-policy", "hscrollPolicy", gid.gtk3.types.ScrollablePolicy, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("vadjustment", "vadjustment", gid.gtk3.adjustment.Adjustment, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("vscroll-policy", "vscrollPolicy", gid.gtk3.types.ScrollablePolicy, true, true, false)
+  );
+
 
   /**
       Returns the size of a non-scrolling border around the

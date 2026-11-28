@@ -310,6 +310,12 @@ interface Activatable : GidWrap
   */
   @property void useActionAppearance(bool propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("related-action", "relatedAction", gid.gtk3.action.Action, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("use-action-appearance", "useActionAppearance", bool, true, true, false)
+  );
+
 
 
   /**

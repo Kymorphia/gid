@@ -79,6 +79,13 @@ interface Retrievable : GidWrap
   */
   @property void modified(ulong propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("created", "created", ulong, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("label", "label", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("modified", "modified", ulong, true, true, false)
+  );
+
 
 
   /**

@@ -40,6 +40,11 @@ interface FrameHeader : GidWrap
   */
   @property void frame(gid.panel1.frame.Frame propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("frame", "frame", gid.panel1.frame.Frame, true, true, false)
+  );
+
 
 
 

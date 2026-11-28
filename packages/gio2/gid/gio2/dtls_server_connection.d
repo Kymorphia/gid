@@ -46,6 +46,11 @@ interface DtlsServerConnection : gid.gio2.datagram_based.DatagramBased, gid.gio2
   */
   @property void authenticationMode(gid.gio2.types.TlsAuthenticationMode propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("authentication-mode", "authenticationMode", gid.gio2.types.TlsAuthenticationMode, true, true, false)
+  );
+
   /**
       Creates a new #GDtlsServerConnection wrapping base_socket.
   

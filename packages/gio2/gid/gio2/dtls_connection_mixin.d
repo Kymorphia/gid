@@ -53,7 +53,7 @@ template DtlsConnectionT()
         advertises that it is willing to speak. See
         [gid.gio2.dtls_connection.DtlsConnection.setAdvertisedProtocols].
   */
-  @property string[] advertisedProtocols() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string[] advertisedProtocols() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(string[])("advertised-protocols");
   }
@@ -65,7 +65,7 @@ template DtlsConnectionT()
           advertises that it is willing to speak. See
           [gid.gio2.dtls_connection.DtlsConnection.setAdvertisedProtocols].
   */
-  @property void advertisedProtocols(string[] propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void advertisedProtocols(string[] propval) nothrow
   {
     setAdvertisedProtocols(propval);
   }
@@ -75,7 +75,7 @@ template DtlsConnectionT()
       Returns: The #GDatagramBased that the connection wraps. Note that this may be any
         implementation of #GDatagramBased, not just a #GSocket.
   */
-  @property gid.gio2.datagram_based.DatagramBased baseSocket() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.datagram_based.DatagramBased baseSocket() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.gio2.datagram_based.DatagramBased)("base-socket");
   }
@@ -85,7 +85,7 @@ template DtlsConnectionT()
       Returns: The connection's certificate; see
         [gid.gio2.dtls_connection.DtlsConnection.setCertificate].
   */
-  @property gid.gio2.tls_certificate.TlsCertificate certificate() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.tls_certificate.TlsCertificate certificate() nothrow
   {
     return getCertificate();
   }
@@ -96,7 +96,7 @@ template DtlsConnectionT()
         propval = The connection's certificate; see
           [gid.gio2.dtls_connection.DtlsConnection.setCertificate].
   */
-  @property void certificate(gid.gio2.tls_certificate.TlsCertificate propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void certificate(gid.gio2.tls_certificate.TlsCertificate propval) nothrow
   {
     setCertificate(propval);
   }
@@ -105,7 +105,7 @@ template DtlsConnectionT()
       Get `ciphersuiteName` property.
       Returns: The name of the DTLS ciphersuite in use. See [gid.gio2.dtls_connection.DtlsConnection.getCiphersuiteName].
   */
-  @property string ciphersuiteName() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string ciphersuiteName() nothrow
   {
     return getCiphersuiteName();
   }
@@ -129,7 +129,7 @@ template DtlsConnectionT()
         non-default database is discouraged except for specialty applications with
         unusual security requirements.
   */
-  @property gid.gio2.tls_database.TlsDatabase database() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.tls_database.TlsDatabase database() nothrow
   {
     return getDatabase();
   }
@@ -154,7 +154,7 @@ template DtlsConnectionT()
           non-default database is discouraged except for specialty applications with
           unusual security requirements.
   */
-  @property void database(gid.gio2.tls_database.TlsDatabase propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void database(gid.gio2.tls_database.TlsDatabase propval) nothrow
   {
     setDatabase(propval);
   }
@@ -165,7 +165,7 @@ template DtlsConnectionT()
         database need to interact with the user. This will be used to prompt the
         user for passwords where necessary.
   */
-  @property gid.gio2.tls_interaction.TlsInteraction interaction() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.tls_interaction.TlsInteraction interaction() nothrow
   {
     return getInteraction();
   }
@@ -177,7 +177,7 @@ template DtlsConnectionT()
           database need to interact with the user. This will be used to prompt the
           user for passwords where necessary.
   */
-  @property void interaction(gid.gio2.tls_interaction.TlsInteraction propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void interaction(gid.gio2.tls_interaction.TlsInteraction propval) nothrow
   {
     setInteraction(propval);
   }
@@ -187,7 +187,7 @@ template DtlsConnectionT()
       Returns: The application-layer protocol negotiated during the TLS
         handshake. See [gid.gio2.dtls_connection.DtlsConnection.getNegotiatedProtocol].
   */
-  @property string negotiatedProtocol() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string negotiatedProtocol() nothrow
   {
     return getNegotiatedProtocol();
   }
@@ -201,7 +201,7 @@ template DtlsConnectionT()
         (You can watch for a #GObject::notify signal on this property to
         detect when a handshake has occurred.)
   */
-  @property gid.gio2.tls_certificate.TlsCertificate peerCertificate() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.tls_certificate.TlsCertificate peerCertificate() nothrow
   {
     return getPeerCertificate();
   }
@@ -223,7 +223,7 @@ template DtlsConnectionT()
         expired certificates, because this could potentially be the only
         error flag set even if other problems exist with the certificate.
   */
-  @property gid.gio2.types.TlsCertificateFlags peerCertificateErrors() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.types.TlsCertificateFlags peerCertificateErrors() nothrow
   {
     return getPeerCertificateErrors();
   }
@@ -232,7 +232,7 @@ template DtlsConnectionT()
       Get `protocolVersion` property.
       Returns: The DTLS protocol version in use. See [gid.gio2.dtls_connection.DtlsConnection.getProtocolVersion].
   */
-  @property gid.gio2.types.TlsProtocolVersion protocolVersion() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.types.TlsProtocolVersion protocolVersion() nothrow
   {
     return getProtocolVersion();
   }
@@ -244,7 +244,7 @@ template DtlsConnectionT()
   
       Deprecated: The rehandshake mode is ignored.
   */
-  @property gid.gio2.types.TlsRehandshakeMode rehandshakeMode() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.types.TlsRehandshakeMode rehandshakeMode() nothrow
   {
     return getRehandshakeMode();
   }
@@ -257,7 +257,7 @@ template DtlsConnectionT()
   
       Deprecated: The rehandshake mode is ignored.
   */
-  @property void rehandshakeMode(gid.gio2.types.TlsRehandshakeMode propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void rehandshakeMode(gid.gio2.types.TlsRehandshakeMode propval) nothrow
   {
     setRehandshakeMode(propval);
   }
@@ -267,7 +267,7 @@ template DtlsConnectionT()
       Returns: Whether or not proper TLS close notification is required.
         See [gid.gio2.dtls_connection.DtlsConnection.setRequireCloseNotify].
   */
-  @property bool requireCloseNotify() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool requireCloseNotify() nothrow
   {
     return getRequireCloseNotify();
   }
@@ -278,7 +278,7 @@ template DtlsConnectionT()
         propval = Whether or not proper TLS close notification is required.
           See [gid.gio2.dtls_connection.DtlsConnection.setRequireCloseNotify].
   */
-  @property void requireCloseNotify(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void requireCloseNotify(bool propval) nothrow
   {
     setRequireCloseNotify(propval);
   }

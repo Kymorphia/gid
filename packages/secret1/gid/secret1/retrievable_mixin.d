@@ -36,7 +36,7 @@ template RetrievableT()
       Returns: The date and time (in seconds since the UNIX epoch) that this
         item was created.
   */
-  @property ulong created() nothrow
+  @(gid.gobject2.object._gidGenerated) @property ulong created() nothrow
   {
     return getCreated();
   }
@@ -47,7 +47,7 @@ template RetrievableT()
         propval = The date and time (in seconds since the UNIX epoch) that this
           item was created.
   */
-  @property void created(ulong propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void created(ulong propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(ulong)("created", propval);
   }
@@ -56,7 +56,7 @@ template RetrievableT()
       Get `label` property.
       Returns: The human readable label for the item.
   */
-  @property string label() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string label() nothrow
   {
     return getLabel();
   }
@@ -66,7 +66,7 @@ template RetrievableT()
       Params:
         propval = The human readable label for the item.
   */
-  @property void label(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void label(string propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(string)("label", propval);
   }
@@ -76,7 +76,7 @@ template RetrievableT()
       Returns: The date and time (in seconds since the UNIX epoch) that this
         item was last modified.
   */
-  @property ulong modified() nothrow
+  @(gid.gobject2.object._gidGenerated) @property ulong modified() nothrow
   {
     return getModified();
   }
@@ -87,7 +87,7 @@ template RetrievableT()
         propval = The date and time (in seconds since the UNIX epoch) that this
           item was last modified.
   */
-  @property void modified(ulong propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void modified(ulong propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(ulong)("modified", propval);
   }

@@ -41,7 +41,7 @@ template ColorChooserT()
       Deprecated: Use [gid.gtk4.color_dialog.ColorDialog] and [gid.gtk4.color_dialog_button.ColorDialogButton]
           instead of widgets implementing [gid.gtk4.color_chooser.ColorChooser]
   */
-  @property gid.gdk4.rgba.RGBA rgba() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk4.rgba.RGBA rgba() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.gdk4.rgba.RGBA)("rgba");
   }
@@ -57,7 +57,7 @@ template ColorChooserT()
       Deprecated: Use [gid.gtk4.color_dialog.ColorDialog] and [gid.gtk4.color_dialog_button.ColorDialogButton]
           instead of widgets implementing [gid.gtk4.color_chooser.ColorChooser]
   */
-  @property void rgba(gid.gdk4.rgba.RGBA propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void rgba(gid.gdk4.rgba.RGBA propval) nothrow
   {
     setRgba(propval);
   }
@@ -76,7 +76,7 @@ template ColorChooserT()
       Deprecated: Use [gid.gtk4.color_dialog.ColorDialog] and [gid.gtk4.color_dialog_button.ColorDialogButton]
           instead of widgets implementing [gid.gtk4.color_chooser.ColorChooser]
   */
-  @property bool useAlpha() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool useAlpha() nothrow
   {
     return getUseAlpha();
   }
@@ -96,7 +96,7 @@ template ColorChooserT()
       Deprecated: Use [gid.gtk4.color_dialog.ColorDialog] and [gid.gtk4.color_dialog_button.ColorDialogButton]
           instead of widgets implementing [gid.gtk4.color_chooser.ColorChooser]
   */
-  @property void useAlpha(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void useAlpha(bool propval) nothrow
   {
     setUseAlpha(propval);
   }

@@ -158,6 +158,20 @@ interface RecentChooser : GidWrap
   */
   @property void sortType(gid.gtk3.types.RecentSortType propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("filter", "filter", gid.gtk3.recent_filter.RecentFilter, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("limit", "limit", int, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("local-only", "localOnly", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("recent-manager", "recentManager", gid.gtk3.recent_manager.RecentManager, false, true, true),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("select-multiple", "selectMultiple", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("show-icons", "showIcons", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("show-not-found", "showNotFound", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("show-private", "showPrivate", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("show-tips", "showTips", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("sort-type", "sortType", gid.gtk3.types.RecentSortType, true, true, false)
+  );
+
 
 
 

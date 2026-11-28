@@ -32,7 +32,7 @@ template ColorChooserT()
         as a #GdkRGBA struct. The property can be set to change
         the current selection programmatically.
   */
-  @property gid.gdk3.rgba.RGBA rgba() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk3.rgba.RGBA rgba() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.gdk3.rgba.RGBA)("rgba");
   }
@@ -44,7 +44,7 @@ template ColorChooserT()
           as a #GdkRGBA struct. The property can be set to change
           the current selection programmatically.
   */
-  @property void rgba(gid.gdk3.rgba.RGBA propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void rgba(gid.gdk3.rgba.RGBA propval) nothrow
   {
     setRgba(propval);
   }
@@ -59,7 +59,7 @@ template ColorChooserT()
         Implementations are expected to show alpha by rendering the color
         over a non-uniform background (like a checkerboard pattern).
   */
-  @property bool useAlpha() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool useAlpha() nothrow
   {
     return getUseAlpha();
   }
@@ -75,7 +75,7 @@ template ColorChooserT()
           Implementations are expected to show alpha by rendering the color
           over a non-uniform background (like a checkerboard pattern).
   */
-  @property void useAlpha(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void useAlpha(bool propval) nothrow
   {
     setUseAlpha(propval);
   }

@@ -34,7 +34,7 @@ template RecentChooserT()
       Returns: The #GtkRecentFilter object to be used when displaying
         the recently used resources.
   */
-  @property gid.gtk3.recent_filter.RecentFilter filter() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.recent_filter.RecentFilter filter() nothrow
   {
     return getFilter();
   }
@@ -45,7 +45,7 @@ template RecentChooserT()
         propval = The #GtkRecentFilter object to be used when displaying
           the recently used resources.
   */
-  @property void filter(gid.gtk3.recent_filter.RecentFilter propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void filter(gid.gtk3.recent_filter.RecentFilter propval) nothrow
   {
     setFilter(propval);
   }
@@ -55,7 +55,7 @@ template RecentChooserT()
       Returns: The maximum number of recently used resources to be displayed,
         or -1 to display all items.
   */
-  @property int limit() nothrow
+  @(gid.gobject2.object._gidGenerated) @property int limit() nothrow
   {
     return getLimit();
   }
@@ -66,7 +66,7 @@ template RecentChooserT()
         propval = The maximum number of recently used resources to be displayed,
           or -1 to display all items.
   */
-  @property void limit(int propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void limit(int propval) nothrow
   {
     setLimit(propval);
   }
@@ -76,7 +76,7 @@ template RecentChooserT()
       Returns: Whether this #GtkRecentChooser should display only local (file:)
         resources.
   */
-  @property bool localOnly() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool localOnly() nothrow
   {
     return getLocalOnly();
   }
@@ -87,7 +87,7 @@ template RecentChooserT()
         propval = Whether this #GtkRecentChooser should display only local (file:)
           resources.
   */
-  @property void localOnly(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void localOnly(bool propval) nothrow
   {
     setLocalOnly(propval);
   }
@@ -96,7 +96,7 @@ template RecentChooserT()
       Get `selectMultiple` property.
       Returns: Allow the user to select multiple resources.
   */
-  @property bool selectMultiple() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool selectMultiple() nothrow
   {
     return getSelectMultiple();
   }
@@ -106,7 +106,7 @@ template RecentChooserT()
       Params:
         propval = Allow the user to select multiple resources.
   */
-  @property void selectMultiple(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void selectMultiple(bool propval) nothrow
   {
     setSelectMultiple(propval);
   }
@@ -115,7 +115,7 @@ template RecentChooserT()
       Get `showIcons` property.
       Returns: Whether this #GtkRecentChooser should display an icon near the item.
   */
-  @property bool showIcons() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool showIcons() nothrow
   {
     return getShowIcons();
   }
@@ -125,7 +125,7 @@ template RecentChooserT()
       Params:
         propval = Whether this #GtkRecentChooser should display an icon near the item.
   */
-  @property void showIcons(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void showIcons(bool propval) nothrow
   {
     setShowIcons(propval);
   }
@@ -137,7 +137,7 @@ template RecentChooserT()
         potentially expensive check on every local resource (every remote
         resource will always be displayed).
   */
-  @property bool showNotFound() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool showNotFound() nothrow
   {
     return getShowNotFound();
   }
@@ -150,19 +150,19 @@ template RecentChooserT()
           potentially expensive check on every local resource (every remote
           resource will always be displayed).
   */
-  @property void showNotFound(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void showNotFound(bool propval) nothrow
   {
     setShowNotFound(propval);
   }
 
   /** */
-  @property bool showPrivate() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool showPrivate() nothrow
   {
     return getShowPrivate();
   }
 
   /** */
-  @property void showPrivate(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void showPrivate(bool propval) nothrow
   {
     setShowPrivate(propval);
   }
@@ -172,7 +172,7 @@ template RecentChooserT()
       Returns: Whether this #GtkRecentChooser should display a tooltip containing the
         full path of the recently used resources.
   */
-  @property bool showTips() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool showTips() nothrow
   {
     return getShowTips();
   }
@@ -183,7 +183,7 @@ template RecentChooserT()
         propval = Whether this #GtkRecentChooser should display a tooltip containing the
           full path of the recently used resources.
   */
-  @property void showTips(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void showTips(bool propval) nothrow
   {
     setShowTips(propval);
   }
@@ -192,7 +192,7 @@ template RecentChooserT()
       Get `sortType` property.
       Returns: Sorting order to be used when displaying the recently used resources.
   */
-  @property gid.gtk3.types.RecentSortType sortType() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.types.RecentSortType sortType() nothrow
   {
     return getSortType();
   }
@@ -202,7 +202,7 @@ template RecentChooserT()
       Params:
         propval = Sorting order to be used when displaying the recently used resources.
   */
-  @property void sortType(gid.gtk3.types.RecentSortType propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void sortType(gid.gtk3.types.RecentSortType propval) nothrow
   {
     setSortType(propval);
   }

@@ -29,7 +29,7 @@ template PopupT()
       Get `autohide` property.
       Returns: Whether to hide on outside clicks.
   */
-  @property bool autohide() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool autohide() nothrow
   {
     return getAutohide();
   }
@@ -38,7 +38,7 @@ template PopupT()
       Get `parent` property.
       Returns: The parent surface.
   */
-  @property gid.gdk4.surface.Surface parent() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk4.surface.Surface parent() nothrow
   {
     return getParent();
   }

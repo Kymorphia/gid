@@ -46,6 +46,11 @@ interface TlsFileDatabase : GidWrap
   */
   @property void anchors(string propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("anchors", "anchors", string, true, true, false)
+  );
+
   /**
       Creates a new #GTlsFileDatabase which uses anchor certificate authorities
       in anchors to verify certificate chains.

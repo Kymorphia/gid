@@ -29,6 +29,11 @@ interface VideoDirection : GidWrap
 
   /** */
   @property void videoDirection(gid.gstvideo1.types.VideoOrientationMethod propval) nothrow;
+
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("video-direction", "videoDirection", gid.gstvideo1.types.VideoOrientationMethod, true, true, false)
+  );
 }
 
 /// Fluent builder implementation template for [gid.gstvideo1.video_direction.VideoDirection]

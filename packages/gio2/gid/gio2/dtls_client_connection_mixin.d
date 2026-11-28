@@ -38,7 +38,7 @@ template DtlsClientConnectionT()
         certificate we expect, which is useful for servers that serve
         virtual hosts.
   */
-  @property gid.gio2.socket_connectable.SocketConnectable serverIdentity() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.socket_connectable.SocketConnectable serverIdentity() nothrow
   {
     return getServerIdentity();
   }
@@ -61,7 +61,7 @@ template DtlsClientConnectionT()
           certificate we expect, which is useful for servers that serve
           virtual hosts.
   */
-  @property void serverIdentity(gid.gio2.socket_connectable.SocketConnectable propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void serverIdentity(gid.gio2.socket_connectable.SocketConnectable propval) nothrow
   {
     setServerIdentity(propval);
   }
@@ -87,7 +87,7 @@ template DtlsClientConnectionT()
   
       Deprecated: Do not attempt to ignore validation errors.
   */
-  @property gid.gio2.types.TlsCertificateFlags validationFlags() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.types.TlsCertificateFlags validationFlags() nothrow
   {
     return getValidationFlags();
   }
@@ -114,7 +114,7 @@ template DtlsClientConnectionT()
   
       Deprecated: Do not attempt to ignore validation errors.
   */
-  @property void validationFlags(gid.gio2.types.TlsCertificateFlags propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void validationFlags(gid.gio2.types.TlsCertificateFlags propval) nothrow
   {
     setValidationFlags(propval);
   }

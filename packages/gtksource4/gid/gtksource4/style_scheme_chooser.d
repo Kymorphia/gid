@@ -40,6 +40,11 @@ interface StyleSchemeChooser : GidWrap
   */
   @property void styleScheme(gid.gtksource4.style_scheme.StyleScheme propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("style-scheme", "styleScheme", gid.gtksource4.style_scheme.StyleScheme, true, true, false)
+  );
+
 
 
   /**

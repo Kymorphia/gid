@@ -36,7 +36,7 @@ template DebugControllerT()
       Returns: true if debug output should be exposed (for example by forwarding it to
         the journal), false otherwise.
   */
-  @property bool debugEnabled() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool debugEnabled() nothrow
   {
     return getDebugEnabled();
   }
@@ -47,7 +47,7 @@ template DebugControllerT()
         propval = true if debug output should be exposed (for example by forwarding it to
           the journal), false otherwise.
   */
-  @property void debugEnabled(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void debugEnabled(bool propval) nothrow
   {
     setDebugEnabled(propval);
   }

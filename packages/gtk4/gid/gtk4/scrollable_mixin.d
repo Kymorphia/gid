@@ -54,7 +54,7 @@ template ScrollableT()
         
         This adjustment is shared between the scrollable widget and its parent.
   */
-  @property gid.gtk4.adjustment.Adjustment hadjustment() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.adjustment.Adjustment hadjustment() nothrow
   {
     return getHadjustment();
   }
@@ -66,7 +66,7 @@ template ScrollableT()
           
           This adjustment is shared between the scrollable widget and its parent.
   */
-  @property void hadjustment(gid.gtk4.adjustment.Adjustment propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void hadjustment(gid.gtk4.adjustment.Adjustment propval) nothrow
   {
     setHadjustment(propval);
   }
@@ -75,7 +75,7 @@ template ScrollableT()
       Get `hscrollPolicy` property.
       Returns: Determines when horizontal scrolling should start.
   */
-  @property gid.gtk4.types.ScrollablePolicy hscrollPolicy() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.types.ScrollablePolicy hscrollPolicy() nothrow
   {
     return getHscrollPolicy();
   }
@@ -85,7 +85,7 @@ template ScrollableT()
       Params:
         propval = Determines when horizontal scrolling should start.
   */
-  @property void hscrollPolicy(gid.gtk4.types.ScrollablePolicy propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void hscrollPolicy(gid.gtk4.types.ScrollablePolicy propval) nothrow
   {
     setHscrollPolicy(propval);
   }
@@ -96,7 +96,7 @@ template ScrollableT()
         
         This adjustment is shared between the scrollable widget and its parent.
   */
-  @property gid.gtk4.adjustment.Adjustment vadjustment() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.adjustment.Adjustment vadjustment() nothrow
   {
     return getVadjustment();
   }
@@ -108,7 +108,7 @@ template ScrollableT()
           
           This adjustment is shared between the scrollable widget and its parent.
   */
-  @property void vadjustment(gid.gtk4.adjustment.Adjustment propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void vadjustment(gid.gtk4.adjustment.Adjustment propval) nothrow
   {
     setVadjustment(propval);
   }
@@ -117,7 +117,7 @@ template ScrollableT()
       Get `vscrollPolicy` property.
       Returns: Determines when vertical scrolling should start.
   */
-  @property gid.gtk4.types.ScrollablePolicy vscrollPolicy() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.types.ScrollablePolicy vscrollPolicy() nothrow
   {
     return getVscrollPolicy();
   }
@@ -127,7 +127,7 @@ template ScrollableT()
       Params:
         propval = Determines when vertical scrolling should start.
   */
-  @property void vscrollPolicy(gid.gtk4.types.ScrollablePolicy propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void vscrollPolicy(gid.gtk4.types.ScrollablePolicy propval) nothrow
   {
     setVscrollPolicy(propval);
   }

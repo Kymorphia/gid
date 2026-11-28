@@ -32,7 +32,7 @@ template FontChooserT()
       Get `font` property.
       Returns: The font description as a string, e.g. "Sans Italic 12".
   */
-  @property string font() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string font() nothrow
   {
     return getFont();
   }
@@ -42,7 +42,7 @@ template FontChooserT()
       Params:
         propval = The font description as a string, e.g. "Sans Italic 12".
   */
-  @property void font(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void font(string propval) nothrow
   {
     setFont(propval);
   }
@@ -51,7 +51,7 @@ template FontChooserT()
       Get `fontDesc` property.
       Returns: The font description as a #PangoFontDescription.
   */
-  @property gid.pango1.font_description.FontDescription fontDesc() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.pango1.font_description.FontDescription fontDesc() nothrow
   {
     return getFontDesc();
   }
@@ -61,7 +61,7 @@ template FontChooserT()
       Params:
         propval = The font description as a #PangoFontDescription.
   */
-  @property void fontDesc(gid.pango1.font_description.FontDescription propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void fontDesc(gid.pango1.font_description.FontDescription propval) nothrow
   {
     setFontDesc(propval);
   }
@@ -71,7 +71,7 @@ template FontChooserT()
       Returns: The selected font features, in a format that is compatible with
         CSS and with Pango attributes.
   */
-  @property string fontFeatures() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string fontFeatures() nothrow
   {
     return getFontFeatures();
   }
@@ -82,7 +82,7 @@ template FontChooserT()
         selected, in a format that is compatible with CSS and with Pango
         attributes.
   */
-  @property string language() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string language() nothrow
   {
     return getLanguage();
   }
@@ -94,7 +94,7 @@ template FontChooserT()
           selected, in a format that is compatible with CSS and with Pango
           attributes.
   */
-  @property void language(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void language(string propval) nothrow
   {
     setLanguage(propval);
   }
@@ -103,7 +103,7 @@ template FontChooserT()
       Get `level` property.
       Returns: The level of granularity to offer for selecting fonts.
   */
-  @property gid.gtk3.types.FontChooserLevel level() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.types.FontChooserLevel level() nothrow
   {
     return getLevel();
   }
@@ -113,7 +113,7 @@ template FontChooserT()
       Params:
         propval = The level of granularity to offer for selecting fonts.
   */
-  @property void level(gid.gtk3.types.FontChooserLevel propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void level(gid.gtk3.types.FontChooserLevel propval) nothrow
   {
     setLevel(propval);
   }
@@ -122,7 +122,7 @@ template FontChooserT()
       Get `previewText` property.
       Returns: The string with which to preview the font.
   */
-  @property string previewText() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string previewText() nothrow
   {
     return getPreviewText();
   }
@@ -132,7 +132,7 @@ template FontChooserT()
       Params:
         propval = The string with which to preview the font.
   */
-  @property void previewText(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void previewText(string propval) nothrow
   {
     setPreviewText(propval);
   }
@@ -141,7 +141,7 @@ template FontChooserT()
       Get `showPreviewEntry` property.
       Returns: Whether to show an entry to change the preview text.
   */
-  @property bool showPreviewEntry() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool showPreviewEntry() nothrow
   {
     return getShowPreviewEntry();
   }
@@ -151,7 +151,7 @@ template FontChooserT()
       Params:
         propval = Whether to show an entry to change the preview text.
   */
-  @property void showPreviewEntry(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void showPreviewEntry(bool propval) nothrow
   {
     setShowPreviewEntry(propval);
   }

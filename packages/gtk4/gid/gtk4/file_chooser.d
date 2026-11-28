@@ -163,6 +163,16 @@ interface FileChooser : GidWrap
   */
   @property gid.gio2.list_model.ListModel shortcutFolders() nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("action", "action", gid.gtk4.types.FileChooserAction, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("create-folders", "createFolders", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("filter", "filter", gid.gtk4.file_filter.FileFilter, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("filters", "filters", gid.gio2.list_model.ListModel, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("select-multiple", "selectMultiple", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("shortcut-folders", "shortcutFolders", gid.gio2.list_model.ListModel, true, false, false)
+  );
+
   /**
       Adds a 'choice' to the file chooser.
       

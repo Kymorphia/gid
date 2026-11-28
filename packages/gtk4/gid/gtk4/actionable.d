@@ -61,6 +61,12 @@ interface Actionable : GidWrap
   */
   @property void actionTarget(gid.glib2.variant.Variant propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("action-name", "actionName", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("action-target", "actionTarget", gid.glib2.variant.Variant, true, true, false)
+  );
+
 
 
 

@@ -30,7 +30,7 @@ template BackendT()
       Returns: A set of flags describing which parts of the secret backend have
         been initialized.
   */
-  @property gid.secret1.types.ServiceFlags flags() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.secret1.types.ServiceFlags flags() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.secret1.types.ServiceFlags)("flags");
   }

@@ -56,7 +56,7 @@ template AccessibleT()
         
         The accessible role cannot be changed once set.
   */
-  @property gid.gtk4.types.AccessibleRole accessibleRole() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.types.AccessibleRole accessibleRole() nothrow
   {
     return getAccessibleRole();
   }
@@ -68,7 +68,7 @@ template AccessibleT()
           
           The accessible role cannot be changed once set.
   */
-  @property void accessibleRole(gid.gtk4.types.AccessibleRole propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void accessibleRole(gid.gtk4.types.AccessibleRole propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(gid.gtk4.types.AccessibleRole)("accessible-role", propval);
   }

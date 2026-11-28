@@ -26,7 +26,7 @@ template FrameHeaderT()
       Get `frame` property.
       Returns: The frame the header is attached to, or null.
   */
-  @property gid.panel1.frame.Frame frame() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.panel1.frame.Frame frame() nothrow
   {
     return getFrame();
   }
@@ -36,7 +36,7 @@ template FrameHeaderT()
       Params:
         propval = The frame the header is attached to, or null.
   */
-  @property void frame(gid.panel1.frame.Frame propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void frame(gid.panel1.frame.Frame propval) nothrow
   {
     setFrame(propval);
   }

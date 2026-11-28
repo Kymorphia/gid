@@ -27,7 +27,7 @@ template TlsServerConnectionT()
         before calling [gid.gio2.tls_connection.TlsConnection.handshake] if you want to
         rehandshake with a different mode from the initial handshake.
   */
-  @property gid.gio2.types.TlsAuthenticationMode authenticationMode() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.types.TlsAuthenticationMode authenticationMode() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.gio2.types.TlsAuthenticationMode)("authentication-mode");
   }
@@ -39,7 +39,7 @@ template TlsServerConnectionT()
           before calling [gid.gio2.tls_connection.TlsConnection.handshake] if you want to
           rehandshake with a different mode from the initial handshake.
   */
-  @property void authenticationMode(gid.gio2.types.TlsAuthenticationMode propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void authenticationMode(gid.gio2.types.TlsAuthenticationMode propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(gid.gio2.types.TlsAuthenticationMode)("authentication-mode", propval);
   }

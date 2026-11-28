@@ -150,6 +150,17 @@ interface FontChooser : GidWrap
   */
   @property void showPreviewEntry(bool propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("font", "font", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("font-desc", "fontDesc", gid.pango1.font_description.FontDescription, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("font-features", "fontFeatures", string, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("language", "language", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("level", "level", gid.gtk4.types.FontChooserLevel, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("preview-text", "previewText", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("show-preview-entry", "showPreviewEntry", bool, true, true, false)
+  );
+
 
 
 

@@ -35,7 +35,7 @@ template ActionableT()
       Get `actionName` property.
       Returns: The name of the action with which this widget should be associated.
   */
-  @property string actionName() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string actionName() nothrow
   {
     return getActionName();
   }
@@ -45,7 +45,7 @@ template ActionableT()
       Params:
         propval = The name of the action with which this widget should be associated.
   */
-  @property void actionName(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void actionName(string propval) nothrow
   {
     setActionName(propval);
   }
@@ -54,7 +54,7 @@ template ActionableT()
       Get `actionTarget` property.
       Returns: The target value of the actionable widget's action.
   */
-  @property gid.glib2.variant.Variant actionTarget() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.glib2.variant.Variant actionTarget() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.glib2.variant.Variant)("action-target");
   }
@@ -64,7 +64,7 @@ template ActionableT()
       Params:
         propval = The target value of the actionable widget's action.
   */
-  @property void actionTarget(gid.glib2.variant.Variant propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void actionTarget(gid.glib2.variant.Variant propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(gid.glib2.variant.Variant)("action-target", propval);
   }

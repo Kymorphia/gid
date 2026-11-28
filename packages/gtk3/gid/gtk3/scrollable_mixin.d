@@ -52,7 +52,7 @@ template ScrollableT()
       Returns: Horizontal #GtkAdjustment of the scrollable widget. This adjustment is
         shared between the scrollable widget and its parent.
   */
-  @property gid.gtk3.adjustment.Adjustment hadjustment() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.adjustment.Adjustment hadjustment() nothrow
   {
     return getHadjustment();
   }
@@ -63,7 +63,7 @@ template ScrollableT()
         propval = Horizontal #GtkAdjustment of the scrollable widget. This adjustment is
           shared between the scrollable widget and its parent.
   */
-  @property void hadjustment(gid.gtk3.adjustment.Adjustment propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void hadjustment(gid.gtk3.adjustment.Adjustment propval) nothrow
   {
     setHadjustment(propval);
   }
@@ -73,7 +73,7 @@ template ScrollableT()
       Returns: Determines whether horizontal scrolling should start once the scrollable
         widget is allocated less than its minimum width or less than its natural width.
   */
-  @property gid.gtk3.types.ScrollablePolicy hscrollPolicy() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.types.ScrollablePolicy hscrollPolicy() nothrow
   {
     return getHscrollPolicy();
   }
@@ -84,7 +84,7 @@ template ScrollableT()
         propval = Determines whether horizontal scrolling should start once the scrollable
           widget is allocated less than its minimum width or less than its natural width.
   */
-  @property void hscrollPolicy(gid.gtk3.types.ScrollablePolicy propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void hscrollPolicy(gid.gtk3.types.ScrollablePolicy propval) nothrow
   {
     setHscrollPolicy(propval);
   }
@@ -94,7 +94,7 @@ template ScrollableT()
       Returns: Verical #GtkAdjustment of the scrollable widget. This adjustment is shared
         between the scrollable widget and its parent.
   */
-  @property gid.gtk3.adjustment.Adjustment vadjustment() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.adjustment.Adjustment vadjustment() nothrow
   {
     return getVadjustment();
   }
@@ -105,7 +105,7 @@ template ScrollableT()
         propval = Verical #GtkAdjustment of the scrollable widget. This adjustment is shared
           between the scrollable widget and its parent.
   */
-  @property void vadjustment(gid.gtk3.adjustment.Adjustment propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void vadjustment(gid.gtk3.adjustment.Adjustment propval) nothrow
   {
     setVadjustment(propval);
   }
@@ -115,7 +115,7 @@ template ScrollableT()
       Returns: Determines whether vertical scrolling should start once the scrollable
         widget is allocated less than its minimum height or less than its natural height.
   */
-  @property gid.gtk3.types.ScrollablePolicy vscrollPolicy() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.types.ScrollablePolicy vscrollPolicy() nothrow
   {
     return getVscrollPolicy();
   }
@@ -126,7 +126,7 @@ template ScrollableT()
         propval = Determines whether vertical scrolling should start once the scrollable
           widget is allocated less than its minimum height or less than its natural height.
   */
-  @property void vscrollPolicy(gid.gtk3.types.ScrollablePolicy propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void vscrollPolicy(gid.gtk3.types.ScrollablePolicy propval) nothrow
   {
     setVscrollPolicy(propval);
   }

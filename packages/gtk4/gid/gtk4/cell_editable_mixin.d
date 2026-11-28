@@ -32,7 +32,7 @@ template CellEditableT()
       Get `editingCanceled` property.
       Returns: Indicates whether editing on the cell has been canceled.
   */
-  @property bool editingCanceled() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool editingCanceled() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(bool)("editing-canceled");
   }
@@ -42,7 +42,7 @@ template CellEditableT()
       Params:
         propval = Indicates whether editing on the cell has been canceled.
   */
-  @property void editingCanceled(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void editingCanceled(bool propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(bool)("editing-canceled", propval);
   }

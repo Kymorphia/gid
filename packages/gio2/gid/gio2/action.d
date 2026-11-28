@@ -91,6 +91,15 @@ interface Action : GidWrap
   */
   @property gid.glib2.variant_type.VariantType stateType() nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("enabled", "enabled", bool, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("name", "name", string, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("parameter-type", "parameterType", gid.glib2.variant_type.VariantType, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("state", "state", gid.glib2.variant.Variant, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("state-type", "stateType", gid.glib2.variant_type.VariantType, true, false, false)
+  );
+
   /**
       Checks if action_name is valid.
       

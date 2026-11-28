@@ -46,6 +46,11 @@ interface CellEditable : GidWrap
   */
   @property void editingCanceled(bool propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("editing-canceled", "editingCanceled", bool, true, true, false)
+  );
+
 
 
 

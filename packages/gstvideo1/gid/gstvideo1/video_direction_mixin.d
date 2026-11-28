@@ -19,13 +19,13 @@ template VideoDirectionT()
 {
 
   /** */
-  @property gid.gstvideo1.types.VideoOrientationMethod videoDirection() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gstvideo1.types.VideoOrientationMethod videoDirection() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.gstvideo1.types.VideoOrientationMethod)("video-direction");
   }
 
   /** */
-  @property void videoDirection(gid.gstvideo1.types.VideoOrientationMethod propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void videoDirection(gid.gstvideo1.types.VideoOrientationMethod propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(gid.gstvideo1.types.VideoOrientationMethod)("video-direction", propval);
   }

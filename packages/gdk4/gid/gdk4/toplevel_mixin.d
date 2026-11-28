@@ -32,7 +32,7 @@ template ToplevelT()
       Get `capabilities` property.
       Returns: The capabilities that are available for this toplevel.
   */
-  @property gid.gdk4.types.ToplevelCapabilities capabilities() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk4.types.ToplevelCapabilities capabilities() nothrow
   {
     return getCapabilities();
   }
@@ -41,7 +41,7 @@ template ToplevelT()
       Get `decorated` property.
       Returns: Whether the window manager should add decorations.
   */
-  @property bool decorated() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool decorated() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(bool)("decorated");
   }
@@ -51,7 +51,7 @@ template ToplevelT()
       Params:
         propval = Whether the window manager should add decorations.
   */
-  @property void decorated(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void decorated(bool propval) nothrow
   {
     setDecorated(propval);
   }
@@ -60,7 +60,7 @@ template ToplevelT()
       Get `deletable` property.
       Returns: Whether the window manager should allow to close the surface.
   */
-  @property bool deletable() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool deletable() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(bool)("deletable");
   }
@@ -70,7 +70,7 @@ template ToplevelT()
       Params:
         propval = Whether the window manager should allow to close the surface.
   */
-  @property void deletable(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void deletable(bool propval) nothrow
   {
     setDeletable(propval);
   }
@@ -79,7 +79,7 @@ template ToplevelT()
       Get `fullscreenMode` property.
       Returns: The fullscreen mode of the surface.
   */
-  @property gid.gdk4.types.FullscreenMode fullscreenMode() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk4.types.FullscreenMode fullscreenMode() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.gdk4.types.FullscreenMode)("fullscreen-mode");
   }
@@ -89,7 +89,7 @@ template ToplevelT()
       Params:
         propval = The fullscreen mode of the surface.
   */
-  @property void fullscreenMode(gid.gdk4.types.FullscreenMode propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void fullscreenMode(gid.gdk4.types.FullscreenMode propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(gid.gdk4.types.FullscreenMode)("fullscreen-mode", propval);
   }
@@ -107,7 +107,7 @@ template ToplevelT()
         toplevel sizes with the windowing system. It does not affect interactive
         resizes started with [gid.gdk4.toplevel.Toplevel.beginResize].
   */
-  @property gid.gdk4.types.Gravity gravity() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk4.types.Gravity gravity() nothrow
   {
     return getGravity();
   }
@@ -126,7 +126,7 @@ template ToplevelT()
           toplevel sizes with the windowing system. It does not affect interactive
           resizes started with [gid.gdk4.toplevel.Toplevel.beginResize].
   */
-  @property void gravity(gid.gdk4.types.Gravity propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void gravity(gid.gdk4.types.Gravity propval) nothrow
   {
     setGravity(propval);
   }
@@ -135,7 +135,7 @@ template ToplevelT()
       Get `iconList` property.
       Returns: A list of textures to use as icon.
   */
-  @property void* iconList() nothrow
+  @(gid.gobject2.object._gidGenerated) @property void* iconList() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(void*)("icon-list");
   }
@@ -145,7 +145,7 @@ template ToplevelT()
       Params:
         propval = A list of textures to use as icon.
   */
-  @property void iconList(void* propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void iconList(void* propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(void*)("icon-list", propval);
   }
@@ -154,7 +154,7 @@ template ToplevelT()
       Get `modal` property.
       Returns: Whether the surface is modal.
   */
-  @property bool modal() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool modal() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(bool)("modal");
   }
@@ -164,7 +164,7 @@ template ToplevelT()
       Params:
         propval = Whether the surface is modal.
   */
-  @property void modal(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void modal(bool propval) nothrow
   {
     setModal(propval);
   }
@@ -173,7 +173,7 @@ template ToplevelT()
       Get `shortcutsInhibited` property.
       Returns: Whether the surface should inhibit keyboard shortcuts.
   */
-  @property bool shortcutsInhibited() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool shortcutsInhibited() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(bool)("shortcuts-inhibited");
   }
@@ -185,7 +185,7 @@ template ToplevelT()
         See [gid.gdk4.app_launch_context.AppLaunchContext] for more information about
         startup feedback.
   */
-  @property string startupId() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string startupId() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(string)("startup-id");
   }
@@ -198,7 +198,7 @@ template ToplevelT()
           See [gid.gdk4.app_launch_context.AppLaunchContext] for more information about
           startup feedback.
   */
-  @property void startupId(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void startupId(string propval) nothrow
   {
     setStartupId(propval);
   }
@@ -207,7 +207,7 @@ template ToplevelT()
       Get `state` property.
       Returns: The state of the toplevel.
   */
-  @property gid.gdk4.types.ToplevelState state() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk4.types.ToplevelState state() nothrow
   {
     return getState();
   }
@@ -216,7 +216,7 @@ template ToplevelT()
       Get `title` property.
       Returns: The title of the surface.
   */
-  @property string title() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string title() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(string)("title");
   }
@@ -226,7 +226,7 @@ template ToplevelT()
       Params:
         propval = The title of the surface.
   */
-  @property void title(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void title(string propval) nothrow
   {
     setTitle(propval);
   }
@@ -235,7 +235,7 @@ template ToplevelT()
       Get `transientFor` property.
       Returns: The transient parent of the surface.
   */
-  @property gid.gdk4.surface.Surface transientFor() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gdk4.surface.Surface transientFor() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.gdk4.surface.Surface)("transient-for");
   }
@@ -245,7 +245,7 @@ template ToplevelT()
       Params:
         propval = The transient parent of the surface.
   */
-  @property void transientFor(gid.gdk4.surface.Surface propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void transientFor(gid.gdk4.surface.Surface propval) nothrow
   {
     setTransientFor(propval);
   }

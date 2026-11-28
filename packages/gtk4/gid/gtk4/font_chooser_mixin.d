@@ -38,7 +38,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property string font() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string font() nothrow
   {
     return getFont();
   }
@@ -50,7 +50,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property void font(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void font(string propval) nothrow
   {
     setFont(propval);
   }
@@ -61,7 +61,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property gid.pango1.font_description.FontDescription fontDesc() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.pango1.font_description.FontDescription fontDesc() nothrow
   {
     return getFontDesc();
   }
@@ -73,7 +73,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property void fontDesc(gid.pango1.font_description.FontDescription propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void fontDesc(gid.pango1.font_description.FontDescription propval) nothrow
   {
     setFontDesc(propval);
   }
@@ -87,7 +87,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property string fontFeatures() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string fontFeatures() nothrow
   {
     return getFontFeatures();
   }
@@ -98,7 +98,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property string language() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string language() nothrow
   {
     return getLanguage();
   }
@@ -110,7 +110,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property void language(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void language(string propval) nothrow
   {
     setLanguage(propval);
   }
@@ -121,7 +121,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property gid.gtk4.types.FontChooserLevel level() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk4.types.FontChooserLevel level() nothrow
   {
     return getLevel();
   }
@@ -133,7 +133,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property void level(gid.gtk4.types.FontChooserLevel propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void level(gid.gtk4.types.FontChooserLevel propval) nothrow
   {
     setLevel(propval);
   }
@@ -144,7 +144,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property string previewText() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string previewText() nothrow
   {
     return getPreviewText();
   }
@@ -156,7 +156,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property void previewText(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void previewText(string propval) nothrow
   {
     setPreviewText(propval);
   }
@@ -167,7 +167,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property bool showPreviewEntry() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool showPreviewEntry() nothrow
   {
     return getShowPreviewEntry();
   }
@@ -179,7 +179,7 @@ template FontChooserT()
   
       Deprecated: Use [gid.gtk4.font_dialog.FontDialog] and [gid.gtk4.font_dialog_button.FontDialogButton] instead
   */
-  @property void showPreviewEntry(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void showPreviewEntry(bool propval) nothrow
   {
     setShowPreviewEntry(propval);
   }

@@ -44,7 +44,7 @@ template PowerProfileMonitorT()
       Get `powerSaverEnabled` property.
       Returns: Whether “Power Saver” mode is enabled on the system.
   */
-  @property bool powerSaverEnabled() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool powerSaverEnabled() nothrow
   {
     return getPowerSaverEnabled();
   }

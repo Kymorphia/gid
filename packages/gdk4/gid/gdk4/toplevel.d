@@ -194,6 +194,22 @@ interface Toplevel : GidWrap
   */
   @property void transientFor(gid.gdk4.surface.Surface propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("capabilities", "capabilities", gid.gdk4.types.ToplevelCapabilities, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("decorated", "decorated", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("deletable", "deletable", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("fullscreen-mode", "fullscreenMode", gid.gdk4.types.FullscreenMode, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("gravity", "gravity", gid.gdk4.types.Gravity, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("icon-list", "iconList", void*, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("modal", "modal", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("shortcuts-inhibited", "shortcutsInhibited", bool, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("startup-id", "startupId", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("state", "state", gid.gdk4.types.ToplevelState, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("title", "title", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("transient-for", "transientFor", gid.gdk4.surface.Surface, true, true, false)
+  );
+
   /**
       Begins an interactive move operation.
       

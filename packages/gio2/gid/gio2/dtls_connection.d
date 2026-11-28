@@ -234,6 +234,22 @@ interface DtlsConnection : gid.gio2.datagram_based.DatagramBased
   */
   @property void requireCloseNotify(bool propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("advertised-protocols", "advertisedProtocols", string[], true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("base-socket", "baseSocket", gid.gio2.datagram_based.DatagramBased, true, true, true),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("certificate", "certificate", gid.gio2.tls_certificate.TlsCertificate, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("ciphersuite-name", "ciphersuiteName", string, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("database", "database", gid.gio2.tls_database.TlsDatabase, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("interaction", "interaction", gid.gio2.tls_interaction.TlsInteraction, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("negotiated-protocol", "negotiatedProtocol", string, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("peer-certificate", "peerCertificate", gid.gio2.tls_certificate.TlsCertificate, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("peer-certificate-errors", "peerCertificateErrors", gid.gio2.types.TlsCertificateFlags, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("protocol-version", "protocolVersion", gid.gio2.types.TlsProtocolVersion, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("rehandshake-mode", "rehandshakeMode", gid.gio2.types.TlsRehandshakeMode, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("require-close-notify", "requireCloseNotify", bool, true, true, false)
+  );
+
 
 
 

@@ -94,6 +94,12 @@ interface ColorChooser : GidWrap
   */
   @property void useAlpha(bool propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("rgba", "rgba", gid.gdk4.rgba.RGBA, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("use-alpha", "useAlpha", bool, true, true, false)
+  );
+
 
 
 

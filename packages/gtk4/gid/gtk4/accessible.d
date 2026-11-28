@@ -72,6 +72,11 @@ interface Accessible : GidWrap
   */
   @property void accessibleRole(gid.gtk4.types.AccessibleRole propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("accessible-role", "accessibleRole", gid.gtk4.types.AccessibleRole, true, true, false)
+  );
+
 
 
 

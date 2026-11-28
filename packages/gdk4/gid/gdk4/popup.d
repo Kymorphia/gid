@@ -44,6 +44,12 @@ interface Popup : GidWrap
   */
   @property gid.gdk4.surface.Surface parent() nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("autohide", "autohide", bool, true, true, true),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("parent", "parent", gid.gdk4.surface.Surface, true, true, true)
+  );
+
   /**
       Returns whether this popup is set to hide on outside clicks.
       Returns: true if popup will autohide

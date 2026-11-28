@@ -54,6 +54,11 @@ interface PowerProfileMonitor : gid.gio2.initable.Initable
   */
   @property bool powerSaverEnabled() nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("power-saver-enabled", "powerSaverEnabled", bool, true, false, false)
+  );
+
   /**
       Gets a reference to the default #GPowerProfileMonitor for the system.
       Returns: a new reference to the default #GPowerProfileMonitor

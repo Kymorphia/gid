@@ -32,25 +32,25 @@ template ActionableT()
 {
 
   /** */
-  @property string actionName() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string actionName() nothrow
   {
     return getActionName();
   }
 
   /** */
-  @property void actionName(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void actionName(string propval) nothrow
   {
     setActionName(propval);
   }
 
   /** */
-  @property gid.glib2.variant.Variant actionTarget() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.glib2.variant.Variant actionTarget() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(gid.glib2.variant.Variant)("action-target");
   }
 
   /** */
-  @property void actionTarget(gid.glib2.variant.Variant propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void actionTarget(gid.glib2.variant.Variant propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(gid.glib2.variant.Variant)("action-target", propval);
   }

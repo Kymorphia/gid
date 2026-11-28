@@ -238,6 +238,21 @@ interface FileChooser : GidWrap
   /** */
   @property void usePreviewLabel(bool propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("action", "action", gid.gtk3.types.FileChooserAction, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("create-folders", "createFolders", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("do-overwrite-confirmation", "doOverwriteConfirmation", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("extra-widget", "extraWidget", gid.gtk3.widget.Widget, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("filter", "filter", gid.gtk3.file_filter.FileFilter, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("local-only", "localOnly", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("preview-widget", "previewWidget", gid.gtk3.widget.Widget, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("preview-widget-active", "previewWidgetActive", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("select-multiple", "selectMultiple", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("show-hidden", "showHidden", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("use-preview-label", "usePreviewLabel", bool, true, true, false)
+  );
+
   /**
       Adds a 'choice' to the file chooser. This is typically implemented
       as a combobox or, for boolean choices, as a checkbutton. You can select

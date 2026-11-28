@@ -40,7 +40,7 @@ template TlsClientConnectionT()
         certificate we expect, which is useful for servers that serve
         virtual hosts.
   */
-  @property gid.gio2.socket_connectable.SocketConnectable serverIdentity() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.socket_connectable.SocketConnectable serverIdentity() nothrow
   {
     return getServerIdentity();
   }
@@ -63,7 +63,7 @@ template TlsClientConnectionT()
           certificate we expect, which is useful for servers that serve
           virtual hosts.
   */
-  @property void serverIdentity(gid.gio2.socket_connectable.SocketConnectable propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void serverIdentity(gid.gio2.socket_connectable.SocketConnectable propval) nothrow
   {
     setServerIdentity(propval);
   }
@@ -75,7 +75,7 @@ template TlsClientConnectionT()
   
       Deprecated: SSL 3.0 is insecure.
   */
-  @property bool useSsl3() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool useSsl3() nothrow
   {
     return getUseSsl3();
   }
@@ -88,7 +88,7 @@ template TlsClientConnectionT()
   
       Deprecated: SSL 3.0 is insecure.
   */
-  @property void useSsl3(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void useSsl3(bool propval) nothrow
   {
     setUseSsl3(propval);
   }
@@ -114,7 +114,7 @@ template TlsClientConnectionT()
   
       Deprecated: Do not attempt to ignore validation errors.
   */
-  @property gid.gio2.types.TlsCertificateFlags validationFlags() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.types.TlsCertificateFlags validationFlags() nothrow
   {
     return getValidationFlags();
   }
@@ -141,7 +141,7 @@ template TlsClientConnectionT()
   
       Deprecated: Do not attempt to ignore validation errors.
   */
-  @property void validationFlags(gid.gio2.types.TlsCertificateFlags propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void validationFlags(gid.gio2.types.TlsCertificateFlags propval) nothrow
   {
     setValidationFlags(propval);
   }

@@ -153,7 +153,7 @@ template EditableT()
       Get `cursorPosition` property.
       Returns: The current position of the insertion cursor in chars.
   */
-  @property int cursorPosition() nothrow
+  @(gid.gobject2.object._gidGenerated) @property int cursorPosition() nothrow
   {
     return getPosition();
   }
@@ -162,7 +162,7 @@ template EditableT()
       Get `editable` property.
       Returns: Whether the entry contents can be edited.
   */
-  @property bool editable() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool editable() nothrow
   {
     return getEditable();
   }
@@ -172,7 +172,7 @@ template EditableT()
       Params:
         propval = Whether the entry contents can be edited.
   */
-  @property void editable(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void editable(bool propval) nothrow
   {
     setEditable(propval);
   }
@@ -181,7 +181,7 @@ template EditableT()
       Get `enableUndo` property.
       Returns: If undo/redo should be enabled for the editable.
   */
-  @property bool enableUndo() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool enableUndo() nothrow
   {
     return getEnableUndo();
   }
@@ -191,7 +191,7 @@ template EditableT()
       Params:
         propval = If undo/redo should be enabled for the editable.
   */
-  @property void enableUndo(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void enableUndo(bool propval) nothrow
   {
     setEnableUndo(propval);
   }
@@ -200,7 +200,7 @@ template EditableT()
       Get `maxWidthChars` property.
       Returns: The desired maximum width of the entry, in characters.
   */
-  @property int maxWidthChars() nothrow
+  @(gid.gobject2.object._gidGenerated) @property int maxWidthChars() nothrow
   {
     return getMaxWidthChars();
   }
@@ -210,7 +210,7 @@ template EditableT()
       Params:
         propval = The desired maximum width of the entry, in characters.
   */
-  @property void maxWidthChars(int propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void maxWidthChars(int propval) nothrow
   {
     setMaxWidthChars(propval);
   }
@@ -219,7 +219,7 @@ template EditableT()
       Get `selectionBound` property.
       Returns: The position of the opposite end of the selection from the cursor in chars.
   */
-  @property int selectionBound() nothrow
+  @(gid.gobject2.object._gidGenerated) @property int selectionBound() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(int)("selection-bound");
   }
@@ -228,7 +228,7 @@ template EditableT()
       Get `text` property.
       Returns: The contents of the entry.
   */
-  @property string text() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string text() nothrow
   {
     return getText();
   }
@@ -238,7 +238,7 @@ template EditableT()
       Params:
         propval = The contents of the entry.
   */
-  @property void text(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void text(string propval) nothrow
   {
     setText(propval);
   }
@@ -247,7 +247,7 @@ template EditableT()
       Get `widthChars` property.
       Returns: Number of characters to leave space for in the entry.
   */
-  @property int widthChars() nothrow
+  @(gid.gobject2.object._gidGenerated) @property int widthChars() nothrow
   {
     return getWidthChars();
   }
@@ -257,7 +257,7 @@ template EditableT()
       Params:
         propval = Number of characters to leave space for in the entry.
   */
-  @property void widthChars(int propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void widthChars(int propval) nothrow
   {
     setWidthChars(propval);
   }
@@ -268,7 +268,7 @@ template EditableT()
         
         Reversed for RTL layouts.
   */
-  @property float xalign() nothrow
+  @(gid.gobject2.object._gidGenerated) @property float xalign() nothrow
   {
     return getAlignment();
   }
@@ -280,7 +280,7 @@ template EditableT()
           
           Reversed for RTL layouts.
   */
-  @property void xalign(float propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void xalign(float propval) nothrow
   {
     setAlignment(propval);
   }

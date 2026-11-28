@@ -248,6 +248,18 @@ interface Editable : GidWrap
   */
   @property void xalign(float propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("cursor-position", "cursorPosition", int, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("editable", "editable", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("enable-undo", "enableUndo", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("max-width-chars", "maxWidthChars", int, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("selection-bound", "selectionBound", int, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("text", "text", string, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("width-chars", "widthChars", int, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("xalign", "xalign", float, true, true, false)
+  );
+
   /**
       Gets a property of the [gid.gtk4.editable.Editable] delegate for object.
       

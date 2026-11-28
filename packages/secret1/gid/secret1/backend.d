@@ -37,6 +37,11 @@ interface Backend : gid.gio2.async_initable.AsyncInitable
   */
   @property gid.secret1.types.ServiceFlags flags() nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("flags", "flags", gid.secret1.types.ServiceFlags, true, true, true)
+  );
+
   /**
       Get a #SecretBackend instance.
       

@@ -41,7 +41,7 @@ template AppChooserT()
         See [GContentType][gio-GContentType]
         for more information about content types.
   */
-  @property string contentType() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string contentType() nothrow
   {
     return getContentType();
   }

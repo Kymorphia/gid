@@ -27,7 +27,7 @@ template OrientableT()
       Get `orientation` property.
       Returns: The orientation of the orientable.
   */
-  @property gid.gtk3.types.Orientation orientation() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.types.Orientation orientation() nothrow
   {
     return getOrientation();
   }
@@ -37,7 +37,7 @@ template OrientableT()
       Params:
         propval = The orientation of the orientable.
   */
-  @property void orientation(gid.gtk3.types.Orientation propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void orientation(gid.gtk3.types.Orientation propval) nothrow
   {
     setOrientation(propval);
   }

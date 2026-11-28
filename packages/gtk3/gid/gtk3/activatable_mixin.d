@@ -261,7 +261,7 @@ template ActivatableT()
         > #GtkActivatable implementors need to handle the this property and
         > call [gid.gtk3.activatable.Activatable.doSetRelatedAction] when it changes.
   */
-  @property gid.gtk3.action.Action relatedAction() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.action.Action relatedAction() nothrow
   {
     return getRelatedAction();
   }
@@ -275,7 +275,7 @@ template ActivatableT()
           > #GtkActivatable implementors need to handle the this property and
           > call [gid.gtk3.activatable.Activatable.doSetRelatedAction] when it changes.
   */
-  @property void relatedAction(gid.gtk3.action.Action propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void relatedAction(gid.gtk3.action.Action propval) nothrow
   {
     setRelatedAction(propval);
   }
@@ -293,7 +293,7 @@ template ActivatableT()
         > and call [gid.gtk3.activatable.Activatable.syncActionProperties] on the activatable
         > widget when it changes.
   */
-  @property bool useActionAppearance() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool useActionAppearance() nothrow
   {
     return getUseActionAppearance();
   }
@@ -312,7 +312,7 @@ template ActivatableT()
           > and call [gid.gtk3.activatable.Activatable.syncActionProperties] on the activatable
           > widget when it changes.
   */
-  @property void useActionAppearance(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void useActionAppearance(bool propval) nothrow
   {
     setUseActionAppearance(propval);
   }

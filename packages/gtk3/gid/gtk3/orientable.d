@@ -43,6 +43,11 @@ interface Orientable : GidWrap
   */
   @property void orientation(gid.gtk3.types.Orientation propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("orientation", "orientation", gid.gtk3.types.Orientation, true, true, false)
+  );
+
   /**
       Retrieves the orientation of the orientable.
       Returns: the orientation of the orientable.

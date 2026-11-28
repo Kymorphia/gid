@@ -50,6 +50,11 @@ interface AppChooser : GidWrap
   */
   @property string contentType() nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("content-type", "contentType", string, true, true, true)
+  );
+
   /**
       Returns the currently selected application.
       Returns: a #GAppInfo for the currently selected

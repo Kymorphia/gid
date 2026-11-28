@@ -33,25 +33,25 @@ template StreamVolumeT()
 {
 
   /** */
-  @property bool mute() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool mute() nothrow
   {
     return getMute();
   }
 
   /** */
-  @property void mute(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void mute(bool propval) nothrow
   {
     setMute(propval);
   }
 
   /** */
-  @property double volume() nothrow
+  @(gid.gobject2.object._gidGenerated) @property double volume() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(double)("volume");
   }
 
   /** */
-  @property void volume(double propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void volume(double propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(double)("volume", propval);
   }

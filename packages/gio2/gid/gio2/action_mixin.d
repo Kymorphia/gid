@@ -57,7 +57,7 @@ template ActionT()
         If the action is disabled then calls to [gid.gio2.action.Action.activate] and
         [gid.gio2.action.Action.changeState] have no effect.
   */
-  @property bool enabled() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool enabled() nothrow
   {
     return getEnabled();
   }
@@ -67,7 +67,7 @@ template ActionT()
       Returns: The name of the action.  This is mostly meaningful for identifying
         the action once it has been added to a [gid.gio2.action_group.ActionGroup]. It is immutable.
   */
-  @property string name() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string name() nothrow
   {
     return getName();
   }
@@ -78,7 +78,7 @@ template ActionT()
         action. This is immutable, and may be `NULL` if no parameter is needed when
         activating the action.
   */
-  @property gid.glib2.variant_type.VariantType parameterType() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.glib2.variant_type.VariantType parameterType() nothrow
   {
     return getParameterType();
   }
@@ -87,7 +87,7 @@ template ActionT()
       Get `state` property.
       Returns: The state of the action, or `NULL` if the action is stateless.
   */
-  @property gid.glib2.variant.Variant state() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.glib2.variant.Variant state() nothrow
   {
     return getState();
   }
@@ -97,7 +97,7 @@ template ActionT()
       Returns: The [gid.glib2.variant_type.VariantType] of the state that the action has, or `NULL` if the
         action is stateless. This is immutable.
   */
-  @property gid.glib2.variant_type.VariantType stateType() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.glib2.variant_type.VariantType stateType() nothrow
   {
     return getStateType();
   }

@@ -50,6 +50,12 @@ interface StreamVolume : GidWrap
   /** */
   @property void volume(double propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("mute", "mute", bool, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("volume", "volume", double, true, true, false)
+  );
+
   /** */
   static double convertVolume(gid.gstaudio1.types.StreamVolumeFormat from, gid.gstaudio1.types.StreamVolumeFormat to, double val) nothrow
   {

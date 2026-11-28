@@ -115,6 +115,12 @@ interface DtlsClientConnection : gid.gio2.datagram_based.DatagramBased, gid.gio2
   */
   @property void validationFlags(gid.gio2.types.TlsCertificateFlags propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("server-identity", "serverIdentity", gid.gio2.socket_connectable.SocketConnectable, true, true, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("validation-flags", "validationFlags", gid.gio2.types.TlsCertificateFlags, true, true, false)
+  );
+
   /**
   Gets the list of distinguished names of the Certificate Authorities that the server will accept certificates
   from. This will be set during the DTLS handshake if the server requests a certificate. Otherwise, it will be

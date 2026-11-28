@@ -35,7 +35,7 @@ template NetworkMonitorT()
         See [gid.gio2.network_monitor.NetworkMonitor.getConnectivity] and
         #GNetworkConnectivity for more details.
   */
-  @property gid.gio2.types.NetworkConnectivity connectivity() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gio2.types.NetworkConnectivity connectivity() nothrow
   {
     return getConnectivity();
   }
@@ -60,7 +60,7 @@ template NetworkMonitorT()
         
         See also #GNetworkMonitor::network-changed.
   */
-  @property bool networkAvailable() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool networkAvailable() nothrow
   {
     return getNetworkAvailable();
   }
@@ -89,7 +89,7 @@ template NetworkMonitorT()
         
         See also #GNetworkMonitor:network-available.
   */
-  @property bool networkMetered() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool networkMetered() nothrow
   {
     return getNetworkMetered();
   }

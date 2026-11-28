@@ -32,7 +32,7 @@ template StyleSchemeChooserT()
         
         The property can be set to change the current selection programmatically.
   */
-  @property gid.gtksource5.style_scheme.StyleScheme styleScheme() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtksource5.style_scheme.StyleScheme styleScheme() nothrow
   {
     return getStyleScheme();
   }
@@ -44,7 +44,7 @@ template StyleSchemeChooserT()
           
           The property can be set to change the current selection programmatically.
   */
-  @property void styleScheme(gid.gtksource5.style_scheme.StyleScheme propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void styleScheme(gid.gtksource5.style_scheme.StyleScheme propval) nothrow
   {
     setStyleScheme(propval);
   }

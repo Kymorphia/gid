@@ -146,13 +146,13 @@ template FileChooserT()
 {
 
   /** */
-  @property gid.gtk3.types.FileChooserAction action() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.types.FileChooserAction action() nothrow
   {
     return getAction();
   }
 
   /** */
-  @property void action(gid.gtk3.types.FileChooserAction propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void action(gid.gtk3.types.FileChooserAction propval) nothrow
   {
     setAction(propval);
   }
@@ -162,7 +162,7 @@ template FileChooserT()
       Returns: Whether a file chooser not in [gid.gtk4.types.FileChooserAction.Open] mode
         will offer the user to create new folders.
   */
-  @property bool createFolders() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool createFolders() nothrow
   {
     return getCreateFolders();
   }
@@ -173,7 +173,7 @@ template FileChooserT()
         propval = Whether a file chooser not in [gid.gtk4.types.FileChooserAction.Open] mode
           will offer the user to create new folders.
   */
-  @property void createFolders(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void createFolders(bool propval) nothrow
   {
     setCreateFolders(propval);
   }
@@ -184,7 +184,7 @@ template FileChooserT()
         will present an overwrite confirmation dialog if the user
         selects a file name that already exists.
   */
-  @property bool doOverwriteConfirmation() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool doOverwriteConfirmation() nothrow
   {
     return getDoOverwriteConfirmation();
   }
@@ -196,103 +196,103 @@ template FileChooserT()
           will present an overwrite confirmation dialog if the user
           selects a file name that already exists.
   */
-  @property void doOverwriteConfirmation(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void doOverwriteConfirmation(bool propval) nothrow
   {
     setDoOverwriteConfirmation(propval);
   }
 
   /** */
-  @property gid.gtk3.widget.Widget extraWidget() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.widget.Widget extraWidget() nothrow
   {
     return getExtraWidget();
   }
 
   /** */
-  @property void extraWidget(gid.gtk3.widget.Widget propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void extraWidget(gid.gtk3.widget.Widget propval) nothrow
   {
     setExtraWidget(propval);
   }
 
   /** */
-  @property gid.gtk3.file_filter.FileFilter filter() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.file_filter.FileFilter filter() nothrow
   {
     return getFilter();
   }
 
   /** */
-  @property void filter(gid.gtk3.file_filter.FileFilter propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void filter(gid.gtk3.file_filter.FileFilter propval) nothrow
   {
     setFilter(propval);
   }
 
   /** */
-  @property bool localOnly() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool localOnly() nothrow
   {
     return getLocalOnly();
   }
 
   /** */
-  @property void localOnly(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void localOnly(bool propval) nothrow
   {
     setLocalOnly(propval);
   }
 
   /** */
-  @property gid.gtk3.widget.Widget previewWidget() nothrow
+  @(gid.gobject2.object._gidGenerated) @property gid.gtk3.widget.Widget previewWidget() nothrow
   {
     return getPreviewWidget();
   }
 
   /** */
-  @property void previewWidget(gid.gtk3.widget.Widget propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void previewWidget(gid.gtk3.widget.Widget propval) nothrow
   {
     setPreviewWidget(propval);
   }
 
   /** */
-  @property bool previewWidgetActive() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool previewWidgetActive() nothrow
   {
     return getPreviewWidgetActive();
   }
 
   /** */
-  @property void previewWidgetActive(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void previewWidgetActive(bool propval) nothrow
   {
     setPreviewWidgetActive(propval);
   }
 
   /** */
-  @property bool selectMultiple() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool selectMultiple() nothrow
   {
     return getSelectMultiple();
   }
 
   /** */
-  @property void selectMultiple(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void selectMultiple(bool propval) nothrow
   {
     setSelectMultiple(propval);
   }
 
   /** */
-  @property bool showHidden() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool showHidden() nothrow
   {
     return getShowHidden();
   }
 
   /** */
-  @property void showHidden(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void showHidden(bool propval) nothrow
   {
     setShowHidden(propval);
   }
 
   /** */
-  @property bool usePreviewLabel() nothrow
+  @(gid.gobject2.object._gidGenerated) @property bool usePreviewLabel() nothrow
   {
     return getUsePreviewLabel();
   }
 
   /** */
-  @property void usePreviewLabel(bool propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void usePreviewLabel(bool propval) nothrow
   {
     setUsePreviewLabel(propval);
   }

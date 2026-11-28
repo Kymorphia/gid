@@ -91,6 +91,13 @@ interface NetworkMonitor : gid.gio2.initable.Initable
   */
   @property bool networkMetered() nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("connectivity", "connectivity", gid.gio2.types.NetworkConnectivity, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("network-available", "networkAvailable", bool, true, false, false),
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("network-metered", "networkMetered", bool, true, false, false)
+  );
+
   /**
       Gets the default #GNetworkMonitor for the system.
       Returns: a #GNetworkMonitor, which will be

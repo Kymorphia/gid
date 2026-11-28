@@ -45,6 +45,11 @@ interface TlsServerConnection : GidWrap
   */
   @property void authenticationMode(gid.gio2.types.TlsAuthenticationMode propval) nothrow;
 
+  /// GObject properties of this interface (used by DigSubclass)
+  alias _gidIfaceProperties = imported!"std.meta".AliasSeq!(
+  imported!"gid.gobject2.dig_property"._GidIfaceProp!("authentication-mode", "authenticationMode", gid.gio2.types.TlsAuthenticationMode, true, true, false)
+  );
+
   /**
       Creates a new #GTlsServerConnection wrapping base_io_stream (which
       must have pollable input and output streams).

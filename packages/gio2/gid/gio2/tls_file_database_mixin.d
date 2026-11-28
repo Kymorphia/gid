@@ -27,7 +27,7 @@ template TlsFileDatabaseT()
         root authorities for the purpose of verifying other certificates
         via the [gid.gio2.tls_database.TlsDatabase.verifyChain] operation.
   */
-  @property string anchors() nothrow
+  @(gid.gobject2.object._gidGenerated) @property string anchors() nothrow
   {
     return gid.gobject2.object.ObjectWrap.getProperty!(string)("anchors");
   }
@@ -40,7 +40,7 @@ template TlsFileDatabaseT()
           root authorities for the purpose of verifying other certificates
           via the [gid.gio2.tls_database.TlsDatabase.verifyChain] operation.
   */
-  @property void anchors(string propval) nothrow
+  @(gid.gobject2.object._gidGenerated) @property void anchors(string propval) nothrow
   {
     gid.gobject2.object.ObjectWrap.setProperty!(string)("anchors", propval);
   }
