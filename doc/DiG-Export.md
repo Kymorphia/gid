@@ -112,6 +112,11 @@ class Auto : ObjectWrap
 types DiG can't export are reported at compile time (`DigSkip.Warn`, the default), or ignored (`DigSkip.Silent`),
 or rejected (`DigSkip.Error`).
 
+Only members declared in the class (including string mixins there) are exported automatically. Members of a mixin
+template from another module, such as `std.signals.Signal`, are left out; mark one `@digMethod` to export it. Mix in
+`DigObjectExport` after other mixins of the class, so it sees their members. For a signal of the GObject API use
+`@digSignal` instead of `std.signals`.
+
 ## 3. Add the GIR program
 
 Mix in `DigGirMain` under `version (DigGir)`, listing the modules that declare exported types:

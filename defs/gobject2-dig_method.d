@@ -326,6 +326,23 @@ private enum bool _dHasNoAutoUda(alias fn) = _dHasUda!(fn, digNoExport) || _dHas
   || _dHasUda!(fn, imported!"gid.gobject2.dig".digSignal) || _dHasUda!(fn, imported!"gid.gobject2.dig".digVirtual)
   || _dHasUda!(fn, imported!"gid.gobject2.dig".digProperty) || _dHasUda!(fn, digConstructor);
 
+/**
+ * True if fn is declared in the body of T (or by a string mixin there) and its attributes can be determined.
+ * Members of a template mixin from another module (such as std.signals.Signal) report T as their parent, so they
+ * are told apart by their source file. Only these are exported automatically (@digMethod still exports any).
+ */
+package template _dIsOwnMember(T, alias fn)
+{
+  private enum string _file = __traits(getLocation, fn)[0];
+  private enum string _tFile = __traits(getLocation, T)[0];
+
+  static if (_file != _tFile && !(_file.length > _tFile.length + 7 && _file[0 .. _tFile.length] == _tFile
+      && _file[_tFile.length .. _tFile.length + 7] == "-mixin-"))
+    enum bool _dIsOwnMember = false; // Not analyzed further (its traits might not even compile)
+  else
+    enum bool _dIsOwnMember = __traits(compiles, imported!"std.traits".functionAttributes!fn);
+}
+
 // True if fn is a D @property function
 private template _dIsDProperty(alias fn)
 {
@@ -343,6 +360,7 @@ template _dIsAutoMethod(T, string mem, alias fn)
   static if ((_dExportFlags!T & (DigExportFlags.Methods | DigExportFlags.Functions)) == 0)
     enum bool _dIsAutoMethod = false;
   else static if (_dIsReservedName(mem) || !__traits(isSame, __traits(parent, fn), T) || _dIsExportMethod!fn
+      || !_dIsOwnMember!(T, fn)
       || _dHasNoAutoUda!fn || _dIsDProperty!fn || __traits(isOverrideFunction, fn) || __traits(isDisabled, fn)
       || (__traits(getVisibility, fn) != "public" && __traits(getVisibility, fn) != "export")
       || _dImplementsInterfaceMember!(T, mem))
@@ -479,7 +497,10 @@ private template _dPropertyFns(T, string mem)
 {
   private template _isProp(alias fn)
   {
-    enum bool _isProp = __traits(isSame, __traits(parent, fn), T) && _dIsDProperty!fn;
+    static if (__traits(isSame, __traits(parent, fn), T) && _dIsOwnMember!(T, fn))
+      enum bool _isProp = _dIsDProperty!fn;
+    else
+      enum bool _isProp = false;
   }
 
   alias _dPropertyFns = imported!"std.meta".Filter!(_isProp, __traits(getOverloads, T, mem));

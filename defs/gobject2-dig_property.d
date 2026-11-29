@@ -816,13 +816,17 @@ private template _dPropertyParentSet(T)
 }
 
 private template _dClassHasProperties(T, members...)
-{
-  static if (members.length == 0)
-    enum _dClassHasProperties = false;
-  else static if (is(typeof(members[0]) == string) && _isDPropertyMember!(T, members[0]))
-    enum _dClassHasProperties = true;
-  else
-    enum _dClassHasProperties = _dClassHasProperties!(T, members[1 .. $]);
+{ // A loop, not recursion: a recursive walk of all members of a widget class exceeds the template nesting limit
+  enum bool _dClassHasProperties = () {
+    bool found;
+
+    static foreach (mem; members)
+      static if (is(typeof(mem) == string))
+        static if (_isDPropertyMember!(T, mem))
+          found = true;
+
+    return found;
+  }();
 }
 
 /**
@@ -969,23 +973,22 @@ private template _dIfaceHasPropertyNameWalk(I, string gname, mems...)
 
 // Compile-time error if T has an explicit @digProperty with the same GObject name as an interface property
 private template _dIfacePropClash(T)
-{
-  enum _dIfacePropClash = _dIfacePropClashWalk!(T, __traits(allMembers, T));
-}
+{ // Explicit @digProperty members are declared by T itself; a loop, so large classes don't hit the nesting limit
+  enum string _dIfacePropClash = () {
+    string clash;
 
-private template _dIfacePropClashWalk(T, mems...)
-{
-  static if (mems.length == 0)
-    enum string _dIfacePropClashWalk = null;
-  else static if (_isDExplicitPropertyMember!(T, mems[0])
-      && (_dMatchesIfacePropertyName!(T, imported!"gid.gobject2.dig"._dPropertyName(mems[0],
-        _dPropertyUDA!(T, mems[0]).name), imported!"gid.gobject2.dig_iface"._dDIfacesOf!T)
-        || _dMatchesBindIfacePropertyName!(imported!"gid.gobject2.dig"._dPropertyName(mems[0],
-          _dPropertyUDA!(T, mems[0]).name), _dNewBindIfaceProps!T)))
-    enum string _dIfacePropClashWalk = T.stringof ~ "." ~ mems[0] ~ ": @digProperty has the same name as a property of"
-      ~ " an interface " ~ T.stringof ~ " implements";
-  else
-    enum string _dIfacePropClashWalk = _dIfacePropClashWalk!(T, mems[1 .. $]);
+    static foreach (mem; __traits(derivedMembers, T))
+      static if (_isDExplicitPropertyMember!(T, mem))
+        static if (_dMatchesIfacePropertyName!(T, imported!"gid.gobject2.dig"._dPropertyName(mem,
+            _dPropertyUDA!(T, mem).name), imported!"gid.gobject2.dig_iface"._dDIfacesOf!T)
+            || _dMatchesBindIfacePropertyName!(imported!"gid.gobject2.dig"._dPropertyName(mem,
+              _dPropertyUDA!(T, mem).name), _dNewBindIfaceProps!T))
+          if (!clash)
+            clash = T.stringof ~ "." ~ mem ~ ": @digProperty has the same name as a property of an interface "
+              ~ T.stringof ~ " implements";
+
+    return clash;
+  }();
 }
 
 /**
