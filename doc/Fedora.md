@@ -89,3 +89,17 @@ GMime 3
 For gid:gmime3 you need the following:
 
 `sudo dnf install gmime30-devel`
+
+GTK4 Layer Shell
+----------------
+
+For gid:gtk4layershell1 you need the following:
+
+`sudo dnf install gtk4-layer-shell-devel`
+
+The package above provides the `/usr/share/gir-1.0/Gtk4LayerShell-1.0.gir` GIR file,
+and the `gtk4-layer-shell` runtime library (`libgtk4-layer-shell.so.0`) it depends on.
+The library is loaded by giD at program start; `isLibAvailable("gid.gtk4layershell1")`
+reports whether it was found. Layer surfaces only work on a Wayland compositor that
+supports the `wlr-layer-shell` protocol: `gtk_layer_is_supported()` tells at runtime,
+and on any other display the window is a normal GTK4 toplevel.
