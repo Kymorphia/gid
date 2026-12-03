@@ -103,11 +103,13 @@ class Auto : ObjectWrap
   int add(int x) { return x + 1; }      // mylib_auto_add(self, x)
   @property int level() { ... }         // GObject property "level"
   @property void level(int v) { ... }
+  @property string[] tags() { ... }     // GObject property "tags" (a string array, GLib strv)
+  @property void tags(string[] v) { ... }
   @digNoExport void internalOnly() {}     // left out
 }
 ```
 
-`Methods` exports public methods, `Functions` public static methods, `Properties` D `@property` accessors,
+`Methods` exports public methods, `Functions` public static methods, `Properties` D `@property` accessors (a `string[]` or `const(string)[]` is a GLib strv),
 `Throws` gives members that aren't `nothrow` a `GError **error` parameter, and `All` is all of them. Members with
 types DiG can't export are reported at compile time (`DigSkip.Warn`, the default), or ignored (`DigSkip.Silent`),
 or rejected (`DigSkip.Error`).

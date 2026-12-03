@@ -438,7 +438,8 @@ private template _girBasicName(PT)
 }
 
 // True if values of PT are returned with an ownership (strings, arrays, objects, boxed types and variants)
-private enum bool _girOwned(PT) = is(PT == string) || is(PT == string[]) || is(PT == class) || is(PT == interface);
+private enum bool _girOwned(PT) = is(PT == string) || imported!"gid.gobject2.dig_method"._dIsStrv!PT
+  || is(PT == class) || is(PT == interface);
 
 /**
  * GIR type element of a D type.
@@ -468,7 +469,7 @@ private string _girType(PT)(ref _GirWriter w, bool output, int ptr, string where
     return `<type name="` ~ _girBasicName!PT ~ `" c:type="` ~ _girBasicName!PT ~ stars ~ `"/>`;
   else static if (is(PT == string))
     return `<type name="utf8" c:type="` ~ (output ? "char*" : "const char*") ~ stars ~ `"/>`;
-  else static if (is(PT == string[]))
+  else static if (imported!"gid.gobject2.dig_method"._dIsStrv!PT)
     return `<array c:type="` ~ (output ? "char**" : "const char* const*") ~ stars
       ~ `" zero-terminated="1"><type name="utf8" c:type="char*"/></array>`;
   else static if (is(PT == imported!"gid.glib2.variant".Variant))
@@ -632,6 +633,15 @@ private string _girDefaultValue(GParamSpec* pspec)
   }
 }
 
+// Property types: string arrays use the usual GIR form for a GLib strv (`gchar**`)
+private string _girPropertyType(PT)(ref _GirWriter w, string where)
+{
+  static if (imported!"gid.gobject2.dig_method"._dIsStrv!PT)
+    return `<array zero-terminated="1" c:type="gchar**"><type name="utf8" c:type="gchar*"/></array>`;
+  else
+    return _girType!PT(w, false, 0, where);
+}
+
 // <property> elements of the properties T declares (class or D interface)
 private string _girProperties(T)(ref _GirWriter w, GObjectClass* klass, GTypeInterface* iface, GType gtype)
 {
@@ -658,7 +668,7 @@ private string _girProperties(T)(ref _GirWriter w, GObjectClass* klass, GTypeInt
           ~ ((f & GParamFlags.Writable) ? ` writable="1"` : "") ~ ((f & GParamFlags.Construct) ? ` construct="1"` : "")
           ~ ((f & GParamFlags.ConstructOnly) ? ` construct-only="1"` : "") ~ ` transfer-ownership="none"`
           ~ (def !is null ? ` default-value="` ~ _girEsc(def) ~ `"` : "") ~ ">"
-          ~ _girType!PT(w, false, 0, where) ~ "</property>\n";
+          ~ _girPropertyType!PT(w, where) ~ "</property>\n";
       }
     }}
   }
