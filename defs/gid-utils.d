@@ -23,6 +23,13 @@ import gid.gobject2.c.functions;
 private __gshared bool gidRuntimeInitialized; // Set once the D runtime was initialized by gidInitRuntime()
 private __gshared bool gidRuntimeInitFailed; // Set if Runtime.initialize() failed in gidInitRuntime() (not retried)
 
+// Default GC factories. Declared at module scope so the names are not nested
+// (a declaration inside gidInitRuntime would be mangled and fail to link).
+private extern(C) void _d_register_conservative_gc();
+private extern(C) void _d_register_precise_gc();
+private extern(C) void _d_register_manual_gc();
+
+
 version (Posix)
 {
   private __gshared pthread_mutex_t gidRuntimeMutex = PTHREAD_MUTEX_INITIALIZER;
@@ -82,6 +89,11 @@ private void gidRuntimeUnlock() nothrow @nogc
  * runtime is not considered initialized. It is not retried by later calls: a failed rt_init may have run part of the
  * initialization (sections, GC, some module constructors), so running it again could repeat side effects, and every
  * exported get_type call would log the error again.
+ *
+ * Before initialize(), the default GC factories are registered. This may run from a library constructor
+ * (`_gidExportInit`) that, when Phobos is statically linked (dmd's default), executes before druntime's own
+ * `pragma(crt_constructor)` GC registration; without the explicit register, dmd's gc_init then exits with
+ * "No GC was initialized".
  */
 void gidInitRuntime() nothrow
 {
@@ -100,7 +112,19 @@ void gidInitRuntime() nothrow
   bool ok;
 
   try
+  {
+    // _gidExportInit is a crt_constructor and can run before druntime registers
+    // the default GC factories (dmd with statically linked Phobos: those ctors
+    // are later in .init_array). Runtime.initialize() then runs module
+    // constructors that allocate, and dmd's gc_init exits with "No GC was
+    // initialized". Register the factories first. Duplicate registration is
+    // harmless (createGCInstance uses the first match).
+    _d_register_conservative_gc();
+    _d_register_precise_gc();
+    _d_register_manual_gc();
+
     ok = Runtime.initialize();
+  }
   catch (Throwable)
     ok = false;
 
