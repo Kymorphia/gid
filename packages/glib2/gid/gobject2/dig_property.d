@@ -470,6 +470,11 @@ private static GParamSpec* _dPropertyCreateSpec(T, string mem)()
   return g_param_spec_double(namez.ptr, nickz.ptr, blurbz.ptr, -double.max, double.max, def, flags);
   else static if (is(PT == string))
   return g_param_spec_string(namez.ptr, nickz.ptr, blurbz.ptr, def.toStringz, flags);
+  else static if (imported!"gid.gobject2.dig_method"._dIsStrv!PT)
+  {
+    import gid.glib2.c.functions : g_strv_get_type;
+    return g_param_spec_boxed(namez.ptr, nickz.ptr, blurbz.ptr, g_strv_get_type(), flags);
+  }
   else static if (is(PT == imported!"gid.glib2.variant".Variant))
   {
     import gid.glib2.c.functions : g_variant_type_new;
@@ -525,6 +530,36 @@ private static void _dPropertyWrite(T, string mem, PT)(T self, PT val)
     mixin("self." ~ mem) = val;
 }
 
+
+// GValue get/set uses string[]; other strv flavors are converted
+private static void _dPropertySetVal(PT)(GValue* value, PT cur)
+{
+  import gid.gobject2.value : setVal;
+
+  static if (is(PT == short))
+    setVal(value, cast(int)cur);
+  else static if (is(PT == ushort))
+  setVal(value, cast(uint)cur);
+  else static if (imported!"gid.gobject2.dig_method"._dIsStrv!PT)
+  setVal(value, cur.dup);
+  else
+    setVal(value, cur);
+}
+
+private static PT _dPropertyGetVal(PT)(const(GValue)* value)
+{
+  import gid.gobject2.value : getVal;
+
+  static if (is(PT == short))
+    return cast(short)getVal!int(value);
+  else static if (is(PT == ushort))
+  return cast(ushort)getVal!uint(value);
+  else static if (imported!"gid.gobject2.dig_method"._dIsStrv!PT)
+  return getVal!(string[])(value);
+  else
+    return getVal!PT(value);
+}
+
 private static extern(C) void _dPropertyGet(T)(GObject* obj, uint propertyId, GValue* value, GParamSpec* pspec)
 nothrow
 {
@@ -550,12 +585,7 @@ nothrow
             {
               alias PT = _dPropertyType!(T, mem);
               auto cur = _dPropertyRead!(T, mem, PT)(self);
-              static if (is(PT == short))
-                setVal(value, cast(int)cur);
-              else static if (is(PT == ushort))
-              setVal(value, cast(uint)cur);
-              else
-                setVal(value, cur);
+              _dPropertySetVal!PT(value, cur);
             }
             catch (Exception e)
             imported!"gid.core.utils".gidInvokeCallbackExceptionHandler(e, "get_property " ~ T.stringof ~ "." ~ mem);
@@ -580,12 +610,7 @@ nothrow
           {
             alias PT = _dPropertyType!(P.I, P.mem);
             auto cur = _dPropertyRead!(T, P.mem, PT)(self);
-            static if (is(PT == short))
-              setVal(value, cast(int)cur);
-            else static if (is(PT == ushort))
-            setVal(value, cast(uint)cur);
-            else
-              setVal(value, cur);
+            _dPropertySetVal!PT(value, cur);
           }
           catch (Exception e)
           imported!"gid.core.utils".gidInvokeCallbackExceptionHandler(e,
@@ -610,12 +635,7 @@ nothrow
           {
             alias PT = P.Type;
             auto cur = _dPropertyRead!(T, P.dName, PT)(self);
-            static if (is(PT == short))
-              setVal(value, cast(int)cur);
-            else static if (is(PT == ushort))
-            setVal(value, cast(uint)cur);
-            else
-              setVal(value, cur);
+            _dPropertySetVal!PT(value, cur);
           }
           catch (Exception e)
           imported!"gid.core.utils".gidInvokeCallbackExceptionHandler(e,
@@ -658,13 +678,7 @@ nothrow
             try
             {
               alias PT = _dPropertyType!(T, mem);
-              PT neu;
-              static if (is(PT == short))
-                neu = cast(short)getVal!int(value);
-              else static if (is(PT == ushort))
-              neu = cast(ushort)getVal!uint(value);
-              else
-                neu = getVal!PT(value);
+              PT neu = _dPropertyGetVal!PT(value);
 
               static if (_dPropertyCanGet!(T, mem))
                 auto old = _dPropertyRead!(T, mem, PT)(self);
@@ -712,13 +726,7 @@ nothrow
           try
           {
             alias PT = _dPropertyType!(P.I, P.mem);
-            PT neu;
-            static if (is(PT == short))
-              neu = cast(short)getVal!int(value);
-            else static if (is(PT == ushort))
-            neu = cast(ushort)getVal!uint(value);
-            else
-              neu = getVal!PT(value);
+            PT neu = _dPropertyGetVal!PT(value);
 
             static if (_dPropertyCanGet!(P.I, P.mem))
               auto old = _dPropertyRead!(T, P.mem, PT)(self);
@@ -764,13 +772,7 @@ nothrow
           try
           {
             alias PT = P.Type;
-            PT neu;
-            static if (is(PT == short))
-              neu = cast(short)getVal!int(value);
-            else static if (is(PT == ushort))
-            neu = cast(ushort)getVal!uint(value);
-            else
-              neu = getVal!PT(value);
+            PT neu = _dPropertyGetVal!PT(value);
 
             static if (P.readable)
               auto old = _dPropertyRead!(T, P.dName, PT)(self);

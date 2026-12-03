@@ -575,15 +575,16 @@ template _dAutoPropertyType(T, string mem)
 }
 
 /**
-* True if PT can be the type of a property exported with DigExportFlags.Properties: bool, numbers, string, binding
-* enums and flags, and types with a GType (objects, boxed types, Variant)
+* True if PT can be the type of a property exported with DigExportFlags.Properties: bool, numbers, string, string[]
+* (a GLib strv), binding enums and flags, and types with a GType (objects, boxed types, Variant)
 */
 template _dAutoPropertyTypeOk(PT)
 {
   static if (is(PT == enum))
     enum bool _dAutoPropertyTypeOk = _dIsBindingType!PT;
   else
-    enum bool _dAutoPropertyTypeOk = _dIsScalar!PT || is(PT == string) || __traits(compiles, PT._getGType());
+    enum bool _dAutoPropertyTypeOk = _dIsScalar!PT || is(PT == string) || _dIsStrv!PT
+  || __traits(compiles, PT._getGType());
 }
 
 /**
@@ -690,6 +691,9 @@ package enum bool _dIsExportedType(PT) = __traits(compiles, PT._gidExportedAs) &
 private enum bool _dIsScalar(PT) = is(PT == bool) || (isIntegral!PT && PT.sizeof <= 8) || is(PT == float)
 || is(PT == double);
 
+/// True if PT is a GLib string array (strv): `string[]`, `const(string)[]`, or `immutable(string)[]`
+package enum bool _dIsStrv(PT) = is(PT == string[]) || is(PT == const(string)[]) || is(PT == immutable(string)[]);
+
 private enum _DTypeCat { Unsupported, Scalar, Enum, String, Strv, Object, Wrap }
 
 // Category of a D type of an exported method
@@ -701,7 +705,7 @@ private template _dTypeCat(PT)
   enum _dTypeCat = _DTypeCat.Scalar;
   else static if (is(PT == string))
   enum _dTypeCat = _DTypeCat.String;
-  else static if (is(PT == string[]))
+  else static if (_dIsStrv!PT)
   enum _dTypeCat = _DTypeCat.Strv;
   else static if ((is(PT == class) && is(PT : imported!"gid.gobject2.object".ObjectWrap)) || is(PT == interface))
   enum _dTypeCat = (_dIsBindingType!PT || _dIsExportedType!PT) ? _DTypeCat.Object : _DTypeCat.Unsupported;
