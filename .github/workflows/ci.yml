@@ -25,9 +25,21 @@ jobs:
           git config --global url."https://github.com/".insteadOf "git@github.com:"
           git submodule update --init
 
+      # Official LDC ships static phobos/druntime, which the hidden-runtime test needs
+      # (-link-defaultlib-shared=false). Fedora's ldc and ldc-libs packages only ship the
+      # shared libraries (libphobos2-ldc-shared.so), so "dnf install ldc ldc-libs" is not
+      # enough to link that test. ldc already requires ldc-libs, so adding that package
+      # does not change anything. The official tarball also includes dub.
       - name: Install dependencies
+        env:
+          LDC_VERSION: "1.43.0"
         run: |
-          dnf install -y gcc-gdc ldc ldc-libs dub glib2-devel make pkg-config gobject-introspection-devel python3-gobject
+          dnf install -y gcc gcc-c++ make pkg-config glib2-devel gobject-introspection-devel \
+            python3-gobject zlib-devel libcurl-devel curl xz
+          curl -fsSL "https://github.com/ldc-developers/ldc/releases/download/v${LDC_VERSION}/ldc2-${LDC_VERSION}-linux-x86_64.tar.xz" \
+            -o /tmp/ldc2.tar.xz
+          tar -C /opt -xJf /tmp/ldc2.tar.xz
+          echo "/opt/ldc2-${LDC_VERSION}-linux-x86_64/bin" >> "$GITHUB_PATH"
 
       # - name: Build gidgen
       #   run: |
