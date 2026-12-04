@@ -47,6 +47,9 @@ jobs:
       - name: Make packages
         run: make packages
 
+      - name: Run glib2 unittests
+        run: dub test -q --compiler=ldc2 :glib2
+
       - name: Run gidgen tests
         run: |
           cd gidgen
