@@ -27,7 +27,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          dnf install -y gcc-gdc ldc dub glib2-devel make pkg-config gobject-introspection-devel python3-gobject
+          dnf install -y gcc-gdc ldc ldc-libs dub glib2-devel make pkg-config gobject-introspection-devel python3-gobject
 
       # - name: Build gidgen
       #   run: |
