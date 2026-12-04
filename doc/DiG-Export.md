@@ -234,13 +234,19 @@ used from C or Python works with either runtime.
 
 **Private D runtime (optional).** If libraries only talk through the C/GObject API (C or Python, or a D program
 that calls the exported C functions and does not import the library as D), each library can instead link a private
-static runtime and hide its symbols, so several of them can be loaded in one process without the shared runtime.
-With LDC:
+static runtime and hide its symbols, so several of them can be loaded in one process without the shared runtime:
 
 ```json
 "dflags-ldc": ["-link-defaultlib-shared=false", "-fvisibility=hidden"],
-"lflags": ["-Wl,--exclude-libs,ALL", "-Wl,--version-script=$PACKAGE_DIR/hidden.map"]
+"lflags-ldc": ["-Wl,--exclude-libs,ALL", "-Wl,--version-script=$PACKAGE_DIR/hidden.map"],
+"dflags-dmd": ["-defaultlib=libphobos2.a"],
+"lflags-dmd": ["--exclude-libs=ALL", "--version-script=$PACKAGE_DIR/hidden.map"]
 ```
+
+DMD has no `-fvisibility=hidden`, the version script hides the runtime. dub links DMD shared libraries with the
+shared runtime unless `-defaultlib=libphobos2.a` is given, and DMD passes `lflags` to the linker with `-Xlinker`,
+so they must not have the `-Wl,` prefix. The static runtime must be installed (the official LDC and DMD releases
+have it, some distribution LDC packages only have the shared runtime).
 
 The version script should export only the C API (`mylib_*;`) and hide everything else (`local: *;`). Do not use
 this when one D library imports another as D: each library has its own GC, and D objects or exceptions must not
