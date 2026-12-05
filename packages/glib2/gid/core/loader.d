@@ -11,7 +11,7 @@ import std.file : exists;
 import std.path : buildNormalizedPath, buildPath;
 import std.process : environment;
 import std.stdio : stderr, writeln;
-import std.string : fromStringz, indexOf, lastIndexOf, split, strip, toStringz;
+import std.string : fromStringz, indexOf, split, strip, toStringz;
 
 __gshared string[] gidUnresolvedLibs; /// Array of unresolved libraries
 __gshared string[] gidUnresolvedSymbols; /// Array of unresolved function symbols (for libs which were resolved)
@@ -23,6 +23,15 @@ enum GidRtldMode
 {
   global, /// `RTLD_GLOBAL` — symbols are in the process-wide global scope
   local,  /// `RTLD_LOCAL` — symbols are only found through the package's library handles
+}
+
+/// Operating system used when building shared library filename candidates
+enum GidOs
+{
+  windows, /// Windows DLLs
+  osx, /// macOS dylibs
+  android, /// Android APKs (unversioned `.so` files)
+  posix, /// Other POSIX systems (versioned `.so` files)
 }
 
 /// Libraries of a giD package which were requested by its `c.functions` module at startup
@@ -39,6 +48,31 @@ private __gshared string[] gidRtldLocalOverride; /// Package names from the GID_
 private __gshared string[] gidRtldGlobalOverride; /// Package names from the GID_RTLD_GLOBAL environment variable
 
 debug private immutable bool gidLoaderDebug; // Set by GID_LOADER_DEBUG=1 to enable loader debugging
+
+version (Android)
+{
+  private enum AndroidLogDebug = 3; // ANDROID_LOG_DEBUG
+  private enum AndroidLogError = 6; // ANDROID_LOG_ERROR
+
+  private extern(C) int __android_log_print(int prio, const(char)* tag, const(char)* fmt, ...) nothrow @nogc;
+
+  pragma(lib, "log"); // liblog provides __android_log_print
+}
+
+/**
+* Write a loader message. Goes to stderr, except on Android where APKs have no useful stderr and messages
+* are sent to logcat with the tag "giD".
+* Params:
+*   msg = The message to write
+*   error = true for an error (the unresolved symbol report), false for debug loader messages
+*/
+private void gidLoaderLog(string msg, bool error = false) nothrow
+{
+  version (Android)
+  assumeWontThrow(__android_log_print(error ? AndroidLogError : AndroidLogDebug, "giD", "%s", msg.toStringz));
+  else
+    assumeWontThrow(stderr.writeln(msg));
+}
 
 shared static this()
 {
@@ -76,7 +110,7 @@ void*[] gidResolveLibs(immutable(string[]) libs, string pkg = null, string libra
       gidLibraryPath = buildPath(path, "lib");
 
       debug if (gidLoaderDebug && gidLibraryPath.length > 0)
-      assumeWontThrow(stderr.writeln("Detected giD library path: ", gidLibraryPath));
+      gidLoaderLog("Detected giD library path: " ~ gidLibraryPath);
     }
   }
 
@@ -93,9 +127,9 @@ void*[] gidResolveLibs(immutable(string[]) libs, string pkg = null, string libra
       debug if (gidLoaderDebug)
       {
         if (auto libPath = libraryPath(handle))
-          assumeWontThrow(stderr.writeln("Found ", found, " at ", libPath));
+          gidLoaderLog("Found " ~ found ~ " at " ~ libPath);
         else
-          assumeWontThrow(stderr.writeln("Found ", found));
+          gidLoaderLog("Found " ~ found);
       }
 
       libHandles ~= handle;
@@ -103,8 +137,8 @@ void*[] gidResolveLibs(immutable(string[]) libs, string pkg = null, string libra
     else
     {
       debug if (gidLoaderDebug)
-      assumeWontThrow(stderr.writeln("giD library '" ~ baseName ~ "' not found (tried: "
-      ~ candidates.join(", ") ~ ")"));
+      gidLoaderLog("giD library '" ~ baseName ~ "' not found (tried: "
+      ~ candidates.join(", ") ~ ")");
 
       gidUnresolvedLibs ~= baseName;
     }
@@ -289,7 +323,7 @@ void gidLink(void** funcPtr, string symbol, void*[] libHandles) nothrow
   gidUnresolvedSymbols ~= symbol;
 
   debug if (gidLoaderDebug)
-  assumeWontThrow(stderr.writeln("giD symbol '" ~ symbol ~ "' not found"));
+  gidLoaderLog("giD symbol '" ~ symbol ~ "' not found");
 }
 
 /**
@@ -299,9 +333,16 @@ void gidLink(void** funcPtr, string symbol, void*[] libHandles) nothrow
 *   base = Output base name
 *   ver = The so version (or empty, but not with any libraries currently)
 */
-private void parseLibBaseAndVer(string libName, out string base, out string ver) nothrow
+private void parseLibBaseAndVer(string libName, out string base, out string ver) pure nothrow
 {
-  auto idx = assumeWontThrow(libName.lastIndexOf('_'));
+  ptrdiff_t idx = -1;
+  foreach_reverse (i, c; libName)
+  if (c == '_')
+  {
+    idx = i;
+    break;
+  }
+
   if (idx > 0)
   {
     string suffix = libName[idx + 1 .. $];
@@ -389,15 +430,41 @@ private string libraryPath(void* handle) nothrow
   return null;
 }
 
+/// Shared library filenames to try for a giD library base name on the current operating system.
 private string[] libraryCandidates(string baseName) nothrow
+{
+  version (Windows)
+  return libraryCandidatesFor(baseName, GidOs.windows);
+  else version (OSX)
+  return libraryCandidatesFor(baseName, GidOs.osx);
+  else version (Android)
+  return libraryCandidatesFor(baseName, GidOs.android);
+  else
+    return libraryCandidatesFor(baseName, GidOs.posix);
+}
+
+/**
+* Shared library filenames to try for a giD library base name on a given operating system.
+*
+* On desktop Linux, BSD, and macOS, a versioned library name only tries the versioned filename
+* (`libgtk-4.so.1`, `libgtk-4.1.dylib`), so a development symlink like `libgtk-4.so` is not loaded by mistake.
+* Android APKs include only unversioned `lib*.so` files (`libgtk-4.so`), so those are tried even when the library
+* has a version. Windows always tries versioned and unversioned DLL names.
+* Params:
+*   baseName = Library base name (`gtk-4_1` for libgtk-4.so.1)
+*   os = The operating system to build names for
+* Returns: Filenames to try, in order
+*/
+string[] libraryCandidatesFor(string baseName, GidOs os) pure nothrow
 {
   string base, soVer;
   parseLibBaseAndVer(baseName, base, soVer);
 
   string[] cands;
 
-  version(Windows)
+  final switch (os)
   {
+    case GidOs.windows:
     if (soVer.length > 0)
     {
       cands ~= base ~ "-" ~ soVer ~ ".dll";
@@ -420,23 +487,50 @@ private string[] libraryCandidates(string baseName) nothrow
       cands ~= splitLibVer[0 .. i].join(".") ~ ".dll";
       cands ~= "lib" ~ cands[$ - 1];
     }
-  }
-  else version(OSX)
-  {
+    break;
+
+    case GidOs.osx:
     if (soVer.length > 0)
       cands ~= ["lib" ~ base ~ "." ~ soVer ~ ".dylib", base ~ "." ~ soVer ~ ".dylib"];
     else // Only try unversioned libs if soVer is empty (to prevent ABI breakage)
       cands ~= ["lib" ~ base ~ ".dylib", base ~ ".dylib"];
-  }
-  else // Other posix systems
-  {
+    break;
+
+    case GidOs.android:
+    // Android APKs only include unversioned lib*.so (for example libgtk-4.so), not libgtk-4.so.1.
+    // The desktop concern about accidentally loading a development symlink does not apply.
+    cands ~= ["lib" ~ base ~ ".so", base ~ ".so"];
+    break;
+
+    case GidOs.posix:
     if (soVer.length > 0)
       cands ~= ["lib" ~ base ~ ".so." ~ soVer, base ~ ".so." ~ soVer];
     else // Only try unversioned libs if soVer is empty (to prevent ABI breakage)
       cands ~= ["lib" ~ base ~ ".so", base ~ ".so"];
+    break;
   }
 
   return cands;
+}
+
+unittest
+{
+  // Versioned base name (gtk-4_1 -> libgtk-4.so.1 on Linux)
+  assert(libraryCandidatesFor("gtk-4_1", GidOs.windows) == [
+  "gtk-4-1.dll", "libgtk-4-1.dll", "gtk-4.1.dll", "libgtk-4.1.dll", "gtk-4.dll", "libgtk-4.dll"]);
+  assert(libraryCandidatesFor("gtk-4_1", GidOs.osx) == ["libgtk-4.1.dylib", "gtk-4.1.dylib"]);
+  assert(libraryCandidatesFor("gtk-4_1", GidOs.android) == ["libgtk-4.so", "gtk-4.so"]);
+  assert(libraryCandidatesFor("gtk-4_1", GidOs.posix) == ["libgtk-4.so.1", "gtk-4.so.1"]);
+
+  // Unversioned base name
+  assert(libraryCandidatesFor("somelib", GidOs.windows) == ["somelib.dll", "libsomelib.dll"]);
+  assert(libraryCandidatesFor("somelib", GidOs.osx) == ["libsomelib.dylib", "somelib.dylib"]);
+  assert(libraryCandidatesFor("somelib", GidOs.android) == ["libsomelib.so", "somelib.so"]);
+  assert(libraryCandidatesFor("somelib", GidOs.posix) == ["libsomelib.so", "somelib.so"]);
+
+  // Windows also tries shorter names when the base has numeric dotted components
+  assert(libraryCandidatesFor("glib-2.0", GidOs.windows) == [
+  "glib-2.0.dll", "libglib-2.0.dll", "glib-2.dll", "libglib-2.dll"]);
 }
 
 /**
@@ -509,7 +603,7 @@ string gidLoaderUnresolvedReport() nothrow
 void gidSymbolNotFound() nothrow
 {
   if (gidUnresolvedLibs.length > 0 || gidUnresolvedSymbols.length > 0)
-    assumeWontThrow(stderr.writeln(gidLoaderUnresolvedReport));
+    gidLoaderLog(gidLoaderUnresolvedReport, true);
 
   throw new Error("Attempt to execute an unresolved giD function");
 }

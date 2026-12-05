@@ -1,0 +1,14 @@
+{
+  "name": "gtk4layershell1",
+  "description": "D binding for the gtk4-layer-shell library - Use the wlr-layer-shell Wayland protocol to create panels and other desktop components with GTK4",
+  "copyright": "Copyright © 2024-2026, Kymorphia, PBC",
+  "authors": ["Element Green <element@kymorphia.com>"],
+  "license": "MIT",
+  "homepage": "https://github.com/wmww/gtk4-layer-shell",
+  "targetType": "library",
+  "importPaths": ["."],
+  "sourcePaths": ["gid"],
+  "dependencies": {
+    "gid:gtk4": "*"
+  }
+}
