@@ -252,7 +252,30 @@ The version script should export only the C API (`mylib_*;`) and hide everything
 this when one D library imports another as D: each library has its own GC, and D objects or exceptions must not
 cross the boundary.
 
-## 8. Limits
+## 8. GtkBuilder UI files
+
+GtkBuilder can create a D class from a UI file by its type name (`<object class="MylibCounter">`). It finds a type
+which is already registered, otherwise it looks for its get_type function under a name it guesses from the type
+name (`mylib_counter_get_type`). That is the name DigObjectExport exports for most type names. For a class which
+isn't exported, or a type name with an acronym or a digit (`MylibHTTPServer`), add `DigSubclassFlags.BuilderVisible`:
+
+```d
+class MyLabel : gid.gtk4.label.Label
+{
+  mixin DigSubclass!("MyLabel", DigSubclassFlags.BuilderVisible); // Exports my_label_get_type()
+
+  this()
+  {
+    super();
+  }
+}
+```
+
+A library exports the function by itself (add it to the version script of a private runtime, see above). A
+program must be linked with `--export-dynamic` (with dub: `"lflags": ["--export-dynamic"]`). Without the flag, or
+instead of BuilderVisible, register the type before loading the UI file by calling `MyLabel._getGType()`.
+
+## 9. Limits
 
 Exported APIs can use basic types, strings, string arrays, `GLib.Variant`, binding classes, interfaces, enums and
 flags, and the exported types of the same or other D libraries. Not yet: D-defined enums, flags and boxed types in

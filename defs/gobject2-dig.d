@@ -31,10 +31,17 @@ import gid.gobject2.c.types;
  * named after the C virtual function in TitleCase, for example `vfuncSnapshot`. Mark fields or getters and setters
  * with `@digProperty` to declare GObject properties, and public methods with `@digSignal` to declare GObject signals
  * (each signal gets an `emitFoo` method and a `connectFoo` method). Each class in a hierarchy needs its own mixin. The
- * type name must be unique; pass `typeName` to choose a different one.
+ * type name must be unique; pass a type name to choose a different one.
+ *
+ * GtkBuilder UI files can only use the type by its name (`<object class="MyWidget">`) once it is registered, which
+ * happens the first time the class is used. Either call `MyWidget._getGType()` before loading the UI, or add
+ * `DigSubclassFlags.BuilderVisible` so that GtkBuilder finds the type by itself. In a program (rather than a shared
+ * library), BuilderVisible also needs the linker flag `--export-dynamic` (with dub: `"lflags": ["--export-dynamic"]`).
+ * Without that flag, use `_getGType()`.
  *
  * Params:
- *   typeName = Type name, or null to derive one from the D class name with a "D" prefix
+ *   Options = The type name (leave it out or pass null to derive one from the D class name with a "D" prefix), and
+ *     DigSubclassFlags options
  *
  * Example:
  * ---
@@ -52,16 +59,37 @@ import gid.gobject2.c.types;
  *     super.vfuncSnapshot(snapshot);
  *   }
  * }
+ *
+ * class MyLabel : gid.gtk4.label.Label
+ * {
+ *   mixin DigSubclass!("MyLabel", DigSubclassFlags.BuilderVisible); // Usable as <object class="MyLabel"> in UI files
+ *
+ *   this()
+ *   {
+ *     super();
+ *   }
+ * }
  * ---
  */
-mixin template DigSubclass(string typeName = null)
+mixin template DigSubclass(Options...)
 {
   static assert(is(typeof(this) : imported!"gid.gobject2.object".ObjectWrap),
     "DigSubclass can only be used in classes derived from gid.gobject2.object.ObjectWrap");
 
+  private enum _gidSubclassOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("DigSubclass", 1,
+    Options);
+  static assert(_gidSubclassOptions.error is null, _gidSubclassOptions.error);
+  static assert(!_gidSubclassOptions.hasFlags && !_gidSubclassOptions.hasSkip, "DigSubclass: DigExportFlags and"
+    ~ " DigSkip options need mixin DigObjectExport");
+
   /// GType name of the D class
-  enum string _gidDTypeName = typeName.length > 0 ? typeName
+  enum string _gidDTypeName = _gidSubclassOptions.str(0).length > 0 ? _gidSubclassOptions.str(0)
     : imported!"gid.gobject2.dig"._dSubclassTypeName!(typeof(this));
+
+  // Exported get_type C function named as GtkBuilder guesses it from the type name (DigSubclassFlags.BuilderVisible)
+  static if (_gidSubclassOptions.subclassFlags & imported!"gid.gobject2.dig_method".DigSubclassFlags.BuilderVisible)
+    mixin imported!"gid.gobject2.dig"._GObjectGetTypeEntryPoint!(imported!"gid.gobject2.dig"
+      ._builderGetTypeSymbol(_gidDTypeName)) _gidBuilderGetTypeEntry;
 
   private __gshared imported!"gid.gobject2.types".GType _gidDGType; // Registered GType (0 until registered)
 
@@ -196,6 +224,7 @@ mixin template DigNamespace(string ns, Options...)
   private enum _gidNamespaceOptions = imported!"gid.gobject2.dig_method"._dParseExportOptions!("DigNamespace", 3,
     Options);
   static assert(_gidNamespaceOptions.error is null, _gidNamespaceOptions.error);
+  static assert(!_gidNamespaceOptions.hasSubclassFlags, "DigNamespace: DigSubclassFlags options go on each class");
 
   private enum _gidNamespaceStrings = imported!"gid.gobject2.dig"._dNamespaceStrings(_gidNamespaceOptions.strings);
   static assert(_gidNamespaceStrings.error is null, _gidNamespaceStrings.error);
@@ -246,10 +275,15 @@ mixin template DigNamespace(string ns, Options...)
  * DigObjectExportAll) for public methods, static methods and D `@property` accessors. Without flags, the defaults of
  * DigNamespace are used, or only members with attributes.
  *
+ * GtkBuilder UI files can use an exported type by its name when the program or library exports the get_type function
+ * under the name GtkBuilder guesses from the type name, which is the default name for most type names. Add
+ * `DigSubclassFlags.BuilderVisible` to also export it under the guessed name when it differs (see DigSubclass).
+ *
  * Params:
  *   Options = Up to three strings, in order: the namespace (null to use the one declared with DigNamespace),
  *     the type name without the namespace (null to use the D class name) and the name of the exported C get_type
- *     function (null for the default). In any position: DigExportFlags flags and a DigSkip mode.
+ *     function (null for the default). In any position: DigExportFlags flags, a DigSkip mode and DigSubclassFlags
+ *     options.
  *
  * Example:
  * ---
@@ -308,6 +342,14 @@ mixin template DigObjectExport(Options...)
     "DigObjectExport");
   mixin imported!"gid.gobject2.dig".DigSubclass!(_gidExportNs ~ _gidExportName);
   mixin imported!"gid.gobject2.dig"._GObjectExportEntryPoints!(_gidExportOptions.str(2));
+
+  // get_type under the name GtkBuilder guesses (DigSubclassFlags.BuilderVisible), unless it is the exported name.
+  // NOTE: Only uses names declared before the DigSubclass mixin, which analyzes the members of the class.
+  static if ((_gidExportOptions.subclassFlags & imported!"gid.gobject2.dig_method".DigSubclassFlags.BuilderVisible)
+      && imported!"gid.gobject2.dig"._builderGetTypeSymbol(_gidExportNs ~ _gidExportName)
+      != (_gidExportOptions.str(2).length > 0 ? _gidExportOptions.str(2) : _gidExportSymbolBase ~ "_get_type"))
+    mixin imported!"gid.gobject2.dig"._GObjectGetTypeEntryPoint!(imported!"gid.gobject2.dig"
+      ._builderGetTypeSymbol(_gidExportNs ~ _gidExportName)) _gidBuilderGetTypeEntry;
 
   static if (imported!"gid.gobject2.dig"._dHasPublicDefaultCtor!(typeof(this)))
   {
@@ -415,13 +457,7 @@ mixin template _GObjectExportEntryPoints(string cSymbol)
     enum string _gidExportGetTypeSymbol = _gidExportSymbolBase ~ "_get_type";
 
   /// Exported get_type function of the GType
-  pragma(mangle, _gidExportGetTypeSymbol)
-  export extern(C) static imported!"gid.gobject2.types".GType _gidExportGetType() nothrow
-  {
-    imported!"gid.core.utils".gidInitRuntime();
-    imported!"gid.core.utils".gidAttachThread();
-    return _getGType;
-  }
+  mixin imported!"gid.gobject2.dig"._GObjectGetTypeEntryPoint!(_gidExportGetTypeSymbol) _gidExportGetTypeEntry;
 
   // Library constructor initializing the D runtime for non-D programs
   pragma(crt_constructor)
@@ -433,6 +469,23 @@ mixin template _GObjectExportEntryPoints(string cSymbol)
   static foreach (_gidExportVfuncMem; imported!"gid.gobject2.dig_vfunc"._dVfuncMembers!(typeof(this)))
     mixin imported!"gid.gobject2.dig_vfunc"._GObjectExportVfuncInvoker!(typeof(this), _gidExportVfuncMem,
       _gidExportSymbolBase);
+}
+
+/**
+ * Exported C function `cSymbol` returning the GType of the class or interface (its `_getGType`), callable from C
+ * code or other languages before the D runtime is initialized. Mixed in with a mixin identifier, so that a class can
+ * have more than one (DigObjectExport with DigSubclassFlags.BuilderVisible).
+ */
+mixin template _GObjectGetTypeEntryPoint(string cSymbol)
+{
+  /// Exported get_type function of the GType
+  pragma(mangle, cSymbol)
+  export extern(C) static imported!"gid.gobject2.types".GType _gidExportGetType() nothrow
+  {
+    imported!"gid.core.utils".gidInitRuntime();
+    imported!"gid.core.utils".gidAttachThread();
+    return _getGType;
+  }
 }
 
 /**
@@ -494,6 +547,35 @@ template _dSubclassTypeName(T)
 static string _exportGetTypeSymbol(string ns, string name) pure nothrow
 {
   return _snakeCaseName(ns) ~ "_" ~ _snakeCaseName(name) ~ "_get_type";
+}
+
+/**
+ * Name of the get_type C function which GtkBuilder looks up for a type name it doesn't know (`MyLabel` gives
+ * `my_label_get_type`), usable at compile time. Same as `type_name_mangle (name, FALSE)` in gtk/gtkbuilderscope.c
+ * (GTK 3 and 4): a '_' before each character which is not a lower case ASCII letter (digits and '_' included) when it
+ * follows a lower case letter or when it follows two such characters, then the name in lower case. GtkBuilder
+ * also tries the variant which splits after the first letter (`GThemedIcon` gives `g_themed_icon_get_type`); one
+ * of the two is enough. Differs from _snakeCaseName for some names: `HTTPServer` gives `htt_p_server`, `Widget2D`
+ * gives `widget_2d`, `GtkHBox` gives `gtk_hbox`, and `Dapp_Foo` gives `dapp__foo`.
+ * Params:
+ *   typeName = GType name ("MyLabel")
+ * Returns: The symbol name ("my_label_get_type")
+ */
+static string _builderGetTypeSymbol(string typeName) pure nothrow
+{
+  bool isUpper(char c) { return !(c >= 'a' && c <= 'z'); } // As g_ascii_toupper (c) == c
+  string result;
+
+  foreach (i, char c; typeName)
+  {
+    if (isUpper(c) && ((i > 0 && !isUpper(typeName[i - 1])) || (i > 2 && isUpper(typeName[i - 1])
+        && isUpper(typeName[i - 2]))))
+      result ~= '_';
+
+    result ~= (c >= 'A' && c <= 'Z') ? cast(char)(c + ('a' - 'A')) : c;
+  }
+
+  return result ~ "_get_type";
 }
 
 /**

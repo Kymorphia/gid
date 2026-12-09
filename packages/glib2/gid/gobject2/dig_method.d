@@ -134,6 +134,15 @@ enum DigSkip
 }
 
 /**
+* Options of DigSubclass (and DigObjectExport).
+*/
+enum DigSubclassFlags : uint
+{
+  None = 0, /// No options (the default)
+  BuilderVisible = 1 << 0, /// GtkBuilder UI files can use the type by its name (see DigSubclass)
+}
+
+/**
 * Exports a class like DigObjectExport, with DigExportFlags.All added to its options: public methods, static methods
 * and D `@property` accessors are exported without attributes.
 *
@@ -165,6 +174,8 @@ struct _DExportOptions
   DigExportFlags flags; /// DigExportFlags values, combined
   bool hasSkip; /// DigSkip given
   DigSkip skip; ///
+  bool hasSubclassFlags; /// DigSubclassFlags given
+  DigSubclassFlags subclassFlags; /// DigSubclassFlags values, combined
   string error; /// Problem with the options, or null
 
   /// String option i, or null
@@ -175,8 +186,9 @@ struct _DExportOptions
 }
 
 /**
-* Parse the options of DigObjectExport (maxStrings 3: ns, name, cSymbol) or DigNamespace (3: version, prefix,
-* header): strings in order, DigExportFlags values (combined) and one DigSkip, in any order.
+* Parse the options of DigObjectExport (maxStrings 3: ns, name, cSymbol), DigNamespace (3: version, prefix,
+* header) or DigSubclass (1: type name): strings in order, DigExportFlags values (combined), one DigSkip and
+* DigSubclassFlags values (combined), in any order. The caller rejects the kinds of options it doesn't support.
 */
 template _dParseExportOptions(string mixinName, size_t maxStrings, Args...)
 {
@@ -203,6 +215,11 @@ template _dParseExportOptions(string mixinName, size_t maxStrings, Args...)
 
       o.hasSkip = true;
       o.skip = Args[i];
+    }
+    else static if (is(typeof(Args[i]) == DigSubclassFlags))
+    {
+      o.hasSubclassFlags = true;
+      o.subclassFlags |= Args[i];
     }
     else
       o.error = mixinName ~ ": unsupported option " ~ Args[i].stringof ~ " of type " ~ typeof(Args[i]).stringof;
