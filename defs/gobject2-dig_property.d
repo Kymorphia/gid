@@ -15,8 +15,8 @@ import gid.gobject2.c.types;
 /**
  * Declares a GObject property on a field or a getter/setter of a class that uses DigSubclass or DigObjectExport, or on
  * a `@property` accessor of a DigInterface interface (D interfaces have no instance fields; the default is the type's
- * `.init`). A class that implements the interface overrides the accessors; DigSubclass installs the property on the
- * class and get/set call those accessors.
+ * `.init`, or 0.0 for `float` and `double`, whose `.init` is NaN). A class that implements the interface overrides
+ * the accessors; DigSubclass installs the property on the class and get/set call those accessors.
  *
  * Use `@digProperty` on a field (the field initializer is the default value) or on a getter and/or setter of the same
  * name. The GObject name is the D name written in kebab-case (`myValue` becomes `my-value`), unless you pass a name.
@@ -384,21 +384,31 @@ private static bool _dPropertyValuesEqual(PT)(PT a, PT b)
     return false;
 }
 
-// Default value of a field (the initializer), or T.init for a getter/setter
+// Default value of a field (the initializer), or T.init for a getter/setter.
+// float and double .init is NaN, and so is an uninitialized float/double field. GLib rejects a NaN default
+// (g_param_spec_float/double require minimum <= default <= maximum), so a NaN default becomes 0.0.
 private static _dPropertyType!(T, mem) _dPropertyDefault(T, string mem)()
 {
+  alias PT = _dPropertyType!(T, mem);
+  PT val;
+
   static if (_dPropertyIsField!(T, mem))
   {
     // T.init is null for classes; copy the field from the class initializer blob
-    alias PT = _dPropertyType!(T, mem);
     enum offset = __traits(getMember, T, mem).offsetof;
     auto init = __traits(initSymbol, T);
-    PT val;
     (cast(void*)&val)[0 .. PT.sizeof] = init[offset .. offset + PT.sizeof];
-    return val;
   }
   else
-    return _dPropertyType!(T, mem).init;
+    val = PT.init;
+
+  static if (is(PT == float) || is(PT == double))
+  {
+    if (val != val) // NaN
+      return 0;
+  }
+
+  return val;
 }
 
 // GType of an enum/flags/boxed/object property type
