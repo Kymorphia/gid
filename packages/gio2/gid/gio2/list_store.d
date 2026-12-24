@@ -203,6 +203,96 @@ class ListStore : gid.gobject2.object.ObjectWrap, gid.gio2.list_model.ListModel
     _static_compareFunc = null;
   }
 
+  private static gid.gobject2.object.ObjectWrap[] _toObjectWrapArray(Items)(Items items)
+  {
+    import std.range : ElementType, isInputRange;
+
+    static if (is(Items : const(gid.gobject2.object.ObjectWrap)))
+      return [cast(gid.gobject2.object.ObjectWrap)items];
+    else static if (is(Items : const(gid.gobject2.object.ObjectWrap)[]))
+    return cast(gid.gobject2.object.ObjectWrap[])items;
+    else static if (isInputRange!Items && is(ElementType!Items : const(gid.gobject2.object.ObjectWrap)))
+    {
+      gid.gobject2.object.ObjectWrap[] arr;
+
+      static if (is(typeof(items.length) : size_t))
+        arr.reserve(items.length);
+
+      foreach (item; items)
+        arr ~= item;
+
+      return arr;
+    }
+    else
+      static assert(false, "Expected an ObjectWrap or an array or range of ObjectWrap items, not " ~ Items.stringof);
+  }
+
+  /**
+  * Append an item to the list store.
+  * Params:
+  *   item = the item to append
+  */
+  void opOpAssign(string op : "~")(gid.gobject2.object.ObjectWrap item)
+  {
+    append(item);
+  }
+
+  /**
+  * Append an array or range of items to the list store.
+  * The items are appended with a single change notification.
+  * Params:
+  *   items = the items to append
+  */
+  void opOpAssign(string op : "~", Items)(Items items)
+  if (!is(Items : const(gid.gobject2.object.ObjectWrap)))
+  {
+    splice(getNItems(), 0, _toObjectWrapArray(items));
+  }
+
+  /**
+  * Replace the item at an index.
+  * Params:
+  *   item = the new item
+  *   i = the index of the item to replace
+  */
+  void opIndexAssign(gid.gobject2.object.ObjectWrap item, size_t i)
+  {
+    splice(cast(uint)i, 1, [item]);
+  }
+
+  /**
+  * Replace all items in the list store with an array or range of items.
+  * Params:
+  *   items = the new items, or an item
+  */
+  void opSliceAssign(Items)(Items items)
+  {
+    splice(0, getNItems(), _toObjectWrapArray(items));
+  }
+
+  /**
+  * Replace a slice of items in the list store with an array or range of items.
+  * Assigning an empty array removes the slice.
+  * Params:
+  *   items = the new items, or an item
+  *   i = the start index of the slice
+  *   j = the end index of the slice (exclusive)
+  */
+  void opSliceAssign(Items)(Items items, size_t i, size_t j)
+  {
+    splice(cast(uint)i, cast(uint)(j - i), _toObjectWrapArray(items));
+  }
+
+  /**
+  * Append an item to the list store, which allows a list store to be used as an output range.
+  * Params:
+  *   item = the item to append
+  */
+  void put(gid.gobject2.object.ObjectWrap item)
+  {
+    append(item);
+  }
+
   /**
       Creates a new #GListStore with items of type item_type. item_type
       must be a subclass of #GObject.

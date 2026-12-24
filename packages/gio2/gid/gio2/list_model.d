@@ -12,6 +12,9 @@ import gid.gobject2.gid_builder;
 import gid.gobject2.object;
 import gid.gobject2.types;
 
+
+public import gid.gio2.list_model_range;
+
 /**
     [gid.gio2.list_model.ListModel] is an interface that represents a mutable list of
     [gid.gobject2.object.ObjectWrap]. Its main intention is as a model for various widgets
@@ -109,6 +112,67 @@ interface ListModel : GidWrap
   {
     auto gobj = cast(GObject*)g_list_model_get_object(cast(GListModel*)(cast(gid.gobject2.object.ObjectWrap)this)._cPtr, position);
     return gid.gobject2.object.ObjectWrap._getDObject!T(gobj, Yes.Take);
+  }
+
+
+  /**
+  * Get the number of items in the list model.
+  * Returns: the number of items
+  */
+  size_t length()()
+  {
+    return getNItems();
+  }
+
+  /// Support for `$` in index and slice expressions, returns the number of items in the list model.
+  size_t opDollar(size_t dim)()
+  {
+    return length();
+  }
+
+  /**
+  * Get the item at an index.
+  * Params:
+  *   i = the index of the item
+  * Returns: the item at the index
+  */
+  gid.gobject2.object.ObjectWrap opIndex()(size_t i)
+  {
+    return getItem(cast(uint)i);
+  }
+
+  /**
+  * Get a range over all items in the list model.
+  * Returns: a range over the items
+  */
+  gid.gio2.list_model_range.ListModelRange!() opSlice()()
+  {
+    return gid.gio2.list_model_range.ListModelRange!()(this);
+  }
+
+  /**
+  * Get a range over a slice of the items in the list model.
+  * Params:
+  *   i = the start index of the slice
+  *   j = the end index of the slice (exclusive)
+  * Returns: a range over the items in the slice
+  */
+  gid.gio2.list_model_range.ListModelRange!() opSlice()(size_t i, size_t j)
+  {
+    return gid.gio2.list_model_range.ListModelRange!()(this, i, j);
+  }
+
+  /**
+  * Get a range over the items in the list model, with each item cast to type T.
+  * Items which are not of type T are returned as null.
+  * Params:
+  *   T = the type to cast each item to (can be an interface type)
+  * Returns: a range over the items
+  */
+  gid.gio2.list_model_range.ListModelRange!T items(T = gid.gobject2.object.ObjectWrap)()
+  if (is(T : gid.gobject2.object.ObjectWrap))
+  {
+    return gid.gio2.list_model_range.ListModelRange!T(this);
   }
 
 

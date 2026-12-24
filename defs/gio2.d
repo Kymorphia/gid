@@ -469,6 +469,10 @@ import gid.gobject2.object;
     return _retval;
   }
 
+//!class ListModel pre
+
+public import gid.gio2.list_model_range;
+
 //!class ListModel
 
   /**
@@ -491,6 +495,72 @@ import gid.gobject2.object;
   {
     auto gobj = cast(GObject*)g_list_model_get_object(cast(GListModel*)(cast(gid.gobject2.object.ObjectWrap)this)._cPtr, position);
     return gid.gobject2.object.ObjectWrap._getDObject!T(gobj, Yes.Take);
+  }
+
+  //# NOTE: The non-template methods below are declared as templates with an empty parameter list, e.g. length()(),
+  //# because gidgen also copies interface additions into the ListModelT mixin template. Plain methods with a body
+  //# must be final in an interface, and the copies mixed into implementing classes would then fail to override them.
+  //# Template methods are not virtual, so the copies are fine. opDollar is a template with a dimension parameter for
+  //# the same reason, since $ is passed as opDollar!dim.
+
+  /**
+   * Get the number of items in the list model.
+   * Returns: the number of items
+   */
+  size_t length()()
+  {
+    return getNItems();
+  }
+
+  /// Support for `$` in index and slice expressions, returns the number of items in the list model.
+  size_t opDollar(size_t dim)()
+  {
+    return length();
+  }
+
+  /**
+   * Get the item at an index.
+   * Params:
+   *   i = the index of the item
+   * Returns: the item at the index
+   */
+  gid.gobject2.object.ObjectWrap opIndex()(size_t i)
+  {
+    return getItem(cast(uint)i);
+  }
+
+  /**
+   * Get a range over all items in the list model.
+   * Returns: a range over the items
+   */
+  gid.gio2.list_model_range.ListModelRange!() opSlice()()
+  {
+    return gid.gio2.list_model_range.ListModelRange!()(this);
+  }
+
+  /**
+   * Get a range over a slice of the items in the list model.
+   * Params:
+   *   i = the start index of the slice
+   *   j = the end index of the slice (exclusive)
+   * Returns: a range over the items in the slice
+   */
+  gid.gio2.list_model_range.ListModelRange!() opSlice()(size_t i, size_t j)
+  {
+    return gid.gio2.list_model_range.ListModelRange!()(this, i, j);
+  }
+
+  /**
+   * Get a range over the items in the list model, with each item cast to type T.
+   * Items which are not of type T are returned as null.
+   * Params:
+   *   T = the type to cast each item to (can be an interface type)
+   * Returns: a range over the items
+   */
+  gid.gio2.list_model_range.ListModelRange!T items(T = gid.gobject2.object.ObjectWrap)()
+    if (is(T : gid.gobject2.object.ObjectWrap))
+  {
+    return gid.gio2.list_model_range.ListModelRange!T(this);
   }
 
 //# Ignore: ListStore.findWithEqualFuncFull with unnecessary additional user_data
@@ -624,4 +694,95 @@ import gid.gobject2.object;
     _static_compareFunc = compareFunc;
     g_list_store_sort(cast(GListStore*)_cPtr, &_compareFuncCallback, null);
     _static_compareFunc = null;
+  }
+
+  //# Convert an array or input range of items to an ObjectWrap array for splice()
+  private static gid.gobject2.object.ObjectWrap[] _toObjectWrapArray(Items)(Items items)
+  {
+    import std.range : ElementType, isInputRange;
+
+    static if (is(Items : const(gid.gobject2.object.ObjectWrap)))
+      return [cast(gid.gobject2.object.ObjectWrap)items];
+    else static if (is(Items : const(gid.gobject2.object.ObjectWrap)[]))
+      return cast(gid.gobject2.object.ObjectWrap[])items;
+    else static if (isInputRange!Items && is(ElementType!Items : const(gid.gobject2.object.ObjectWrap)))
+    {
+      gid.gobject2.object.ObjectWrap[] arr;
+
+      static if (is(typeof(items.length) : size_t))
+        arr.reserve(items.length);
+
+      foreach (item; items)
+        arr ~= item;
+
+      return arr;
+    }
+    else
+      static assert(false, "Expected an ObjectWrap or an array or range of ObjectWrap items, not " ~ Items.stringof);
+  }
+
+  /**
+   * Append an item to the list store.
+   * Params:
+   *   item = the item to append
+   */
+  void opOpAssign(string op : "~")(gid.gobject2.object.ObjectWrap item)
+  {
+    append(item);
+  }
+
+  /**
+   * Append an array or range of items to the list store.
+   * The items are appended with a single change notification.
+   * Params:
+   *   items = the items to append
+   */
+  void opOpAssign(string op : "~", Items)(Items items)
+    if (!is(Items : const(gid.gobject2.object.ObjectWrap)))
+  {
+    splice(getNItems(), 0, _toObjectWrapArray(items));
+  }
+
+  /**
+   * Replace the item at an index.
+   * Params:
+   *   item = the new item
+   *   i = the index of the item to replace
+   */
+  void opIndexAssign(gid.gobject2.object.ObjectWrap item, size_t i)
+  {
+    splice(cast(uint)i, 1, [item]);
+  }
+
+  /**
+   * Replace all items in the list store with an array or range of items.
+   * Params:
+   *   items = the new items, or an item
+   */
+  void opSliceAssign(Items)(Items items)
+  {
+    splice(0, getNItems(), _toObjectWrapArray(items));
+  }
+
+  /**
+   * Replace a slice of items in the list store with an array or range of items.
+   * Assigning an empty array removes the slice.
+   * Params:
+   *   items = the new items, or an item
+   *   i = the start index of the slice
+   *   j = the end index of the slice (exclusive)
+   */
+  void opSliceAssign(Items)(Items items, size_t i, size_t j)
+  {
+    splice(cast(uint)i, cast(uint)(j - i), _toObjectWrapArray(items));
+  }
+
+  /**
+   * Append an item to the list store, which allows a list store to be used as an output range.
+   * Params:
+   *   item = the item to append
+   */
+  void put(gid.gobject2.object.ObjectWrap item)
+  {
+    append(item);
   }
