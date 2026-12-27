@@ -291,7 +291,8 @@ extern(C) void thawDelegate(void* dlg) nothrow
 * Convert a D string to a zero terminated C string, with allocation parameter.
 * Params:
 *   malloc = Yes.Malloc if string is being transferred to C (use g_malloc), No.Malloc for D allocation (no transfer, the default)
-*   nullable = Yes.Nullable if an empty or null D string should be converted to a null C value, No.Nullable results in an empty C string (default)
+*   nullable = Yes.Nullable will return null for a null D string (an empty D string will result in an empty C string),
+*     No.Nullable results in an empty C string for a null D string (default)
 *   dstr = String to convert
 * Returns: Zero terminated C string (D or C allocation), can be null if nullable is set
 */
@@ -299,7 +300,7 @@ char* toCString(Flag!"Malloc" malloc = No.Malloc, Flag!"Nullable" nullable = No.
 {
   static if (nullable)
   {
-    if (dstr.length == 0)
+    if (dstr is null)
       return null;
   }
   else
