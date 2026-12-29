@@ -89,7 +89,7 @@ class AudioBuffer : StructWrap!(GstAudioBuffer)
     if (!(cast(GstAudioBuffer*)this._cPtr).planes)
       return null;
 
-    return (cast(GstAudioBuffer*)this._cPtr).planes[0 .. (cast(GstAudioBuffer*)this._cPtr).nPlanes].dup;
+    return (cast(GstAudioBuffer*)this._cPtr).planes[0 .. (cast(GstAudioBuffer*)this._cPtr).nPlanes];
   }
 
   private gid.gst1.buffer.Buffer _bufferRef; // Keeps borrowed field value alive

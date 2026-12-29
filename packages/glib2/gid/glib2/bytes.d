@@ -176,6 +176,25 @@ class Bytes : gid.gobject2.boxed.BoxedWrap!(g_bytes_get_type)
   }
 
   /**
+      Borrowed read-only [gid.core.wrap.DataView] version of [getData] without copying the underlying data.
+      Keeps this object alive while the view exists.
+      Returns: a pointer to the byte data
+  */
+  gid.core.wrap.DataView!(const(ubyte)) getDataView() nothrow
+  {
+    const(void)* _cretval;
+    size_t _cretlength;
+    _cretval = g_bytes_get_data(cast(GBytes*)this._cPtr, &_cretlength);
+    gid.core.wrap.DataView!(const(ubyte)) _retval;
+
+    if (_cretval)
+    {
+      _retval = gid.core.wrap.DataView!(const(ubyte))((cast(const(ubyte)*)_cretval)[0 .. _cretlength], this);
+    }
+    return _retval;
+  }
+
+  /**
       Gets a pointer to a region in bytes.
       
       The region starts at offset many bytes from the start of the data

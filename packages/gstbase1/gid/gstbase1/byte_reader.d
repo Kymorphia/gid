@@ -54,6 +54,20 @@ class ByteReader : StructWrap!(GstByteReader)
   }
 
   /**
+      Get a borrowed read-only [gid.core.wrap.DataView] of the `data` field without copying.
+      Keeps this object alive while the view exists.
+      Returns: Data from which the bit reader will
+          read
+  */
+  @property gid.core.wrap.DataView!(const(ubyte)) dataView() nothrow
+  {
+    if (!(cast(GstByteReader*)this._cPtr).data)
+      return typeof(return).init;
+
+    return gid.core.wrap.DataView!(const(ubyte))((cast(const(ubyte)*)(cast(GstByteReader*)this._cPtr).data)[0 .. (cast(GstByteReader*)this._cPtr).size], this);
+  }
+
+  /**
       Get `byte_` field.
       Returns: Current byte position
   */

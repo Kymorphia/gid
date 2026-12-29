@@ -4,6 +4,9 @@
 //!info docs https://www.kymorphia.com/gid/gid~soup3/
 //!info capi https://libsoup.gnome.org/libsoup-3.0/index.html
 
+//# Zero-copy DataView companion for MessageBody.data
+//!set record[MessageBody].field[data][gid-view] 1
+
 //!kind MessageHeadersIter Wrap
 
 //!set function[form_encode_datalist][ignore] 1

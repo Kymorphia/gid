@@ -111,6 +111,29 @@ class TypeFind : gid.gobject2.boxed.BoxedWrap!(gst_type_find_get_type)
   }
 
   /**
+      Borrowed read-only [gid.core.wrap.DataView] version of [peek] without copying the underlying data.
+      Keeps this object alive while the view exists.
+  
+      Params:
+        offset = The offset
+        size = The number of bytes to return
+      Returns: the
+            requested data, or null if that data is not available.
+  */
+  gid.core.wrap.DataView!(const(ubyte)) peekView(long offset, uint size) nothrow
+  {
+    const(ubyte)* _cretval;
+    _cretval = gst_type_find_peek(cast(GstTypeFind*)this._cPtr, offset, size);
+    gid.core.wrap.DataView!(const(ubyte)) _retval;
+
+    if (_cretval)
+    {
+      _retval = gid.core.wrap.DataView!(const(ubyte))((cast(const(ubyte)*)_cretval)[0 .. size], this);
+    }
+    return _retval;
+  }
+
+  /**
       If a #GstTypeFindFunction calls this function it suggests the caps with the
       given probability. A #GstTypeFindFunction may supply different suggestions
       in one call.

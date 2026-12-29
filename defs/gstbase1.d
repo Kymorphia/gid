@@ -39,6 +39,11 @@
 
 //# Ignore: Data array field with a length in bits (bit_size), use BitWriter.getData
 //!set record[BitWriter].field[data][ignore] 1
+
+//# Zero-copy DataView companions for Adapter.map and ByteReader.data
+//!set class[Adapter].method[map].return-value[][gid-view] 1
+//!set record[ByteReader].field[data][gid-view] 1
+
 //!class BitWriter
 
   /**

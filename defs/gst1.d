@@ -21,6 +21,9 @@
 
 //!subdtype Object ObjectWrap
 
+//# Zero-copy DataView companion for TypeFind.peek
+//!set record[TypeFind].method[peek].return-value[][gid-view] 1
+
 //!kind Structure Boxed
 
 //# Ignore: Fundamental GValue types with no C structure, bound as D value types in gid.gst1.types instead (see gst1-types.d)

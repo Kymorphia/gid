@@ -4,6 +4,9 @@
 //!info docs https://www.kymorphia.com/gid/gid~glib2/
 //!info capi https://docs.gtk.org/glib/
 
+//# Zero-copy DataView companion for GBytes data
+//!set record[Bytes].method[get_data].return-value[][gid-view] 1
+
 //!kind OptionEntry StructAlias
 
 //# Ignore: low level container types

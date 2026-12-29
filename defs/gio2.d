@@ -4,6 +4,9 @@
 //!info docs https://www.kymorphia.com/gid/gid~gio2/
 //!info capi https://docs.gtk.org/gio/
 
+//# Zero-copy DataView companion for BufferedInputStream peek buffer
+//!set class[BufferedInputStream].method[peek_buffer].return-value[][gid-view] 1
+
 //!kind InputVector StructAlias
 //!kind OutputVector StructAlias
 

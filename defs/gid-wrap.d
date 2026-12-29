@@ -519,3 +519,106 @@ struct MapScope(T, alias unmapFunc, S)
 
   alias value this;
 }
+
+/**
+ * Borrowed view of C-owned array data which keeps its owning D wrapper alive while the view exists.
+ *
+ * `DataView` is a lightweight stack value (no extra heap allocation) that can be indexed, sliced,
+ * iterated with `foreach`, or passed to functions accepting `T[]` via `alias this`. Slicing a
+ * `DataView` returns another `DataView` that continues to keep the owner alive.
+ *
+ * Note: `DataView` prevents the garbage collector from collecting the owner while the view is live,
+ * but it cannot protect against explicit mutation or reallocation of the owner, calling `_cSteal()`,
+ * or extracting `.ptr` / `.slice` and using it after the `DataView` is no longer live.
+ *
+ * Params:
+ *   T = Element type of the viewed array (typically `const(ubyte)` for read-only views or `ubyte` for writable views)
+ */
+struct DataView(T)
+{
+  private Object _owner;
+  private T[] _data;
+
+  /**
+   * Create a `DataView` over `data` keeping `owner` alive.
+   * Params:
+   *   data = Borrowed slice into C-owned memory
+   *   owner = Owning D wrapper object to keep alive while this view exists
+   */
+  this(T[] data, Object owner) nothrow
+  {
+    _data = data;
+    _owner = owner;
+  }
+
+  /// Returns: The underlying slice (do not let it outlive this `DataView`)
+  @property T[] slice() nothrow
+  {
+    return _data;
+  }
+
+  /// Returns: The underlying slice (const overload)
+  @property const(T)[] slice() const nothrow
+  {
+    return _data;
+  }
+
+  /// Returns: Number of elements in the view
+  @property size_t length() const nothrow
+  {
+    return _data.length;
+  }
+
+  /// Alias for `length` used by `$` in indexing and slicing expressions
+  alias opDollar = length;
+
+  /// Returns: true if the view has no elements
+  @property bool empty() const nothrow
+  {
+    return _data.length == 0;
+  }
+
+  /// Returns: true if the view is non-empty
+  bool opCast(U : bool)() const nothrow
+  {
+    return _data.length > 0;
+  }
+
+  /// Index an element in the view
+  ref T opIndex(size_t i) nothrow
+  {
+    return _data[i];
+  }
+
+  /// Index an element in a const view
+  ref const(T) opIndex(size_t i) const nothrow
+  {
+    return _data[i];
+  }
+
+  /// Return a view of the whole slice, keeping the owner alive
+  DataView!T opSlice() nothrow
+  {
+    return this;
+  }
+
+  /// Return a read-only view of the whole slice, keeping the owner alive
+  DataView!(const(T)) opSlice() const nothrow
+  {
+    return DataView!(const(T))(_data, cast(Object)_owner);
+  }
+
+  /// Return a sub-view for `start .. end`, keeping the owner alive
+  DataView!T opSlice(size_t start, size_t end) nothrow
+  {
+    return DataView!T(_data[start .. end], _owner);
+  }
+
+  /// Return a read-only sub-view for `start .. end`, keeping the owner alive
+  DataView!(const(T)) opSlice(size_t start, size_t end) const nothrow
+  {
+    return DataView!(const(T))(_data[start .. end], cast(Object)_owner);
+  }
+
+  alias slice this;
+}

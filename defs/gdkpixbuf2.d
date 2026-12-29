@@ -28,3 +28,6 @@
 //# Ignore: Redundant with another API (e.g. GBytes variant, simpler setter or accessor methods)
 //!set callback[PixbufDestroyNotify][ignore] 1
 //!set class[Pixbuf].constructor[new_from_data][ignore] 1
+
+//# Zero-copy writable DataView companion for Pixbuf pixel data
+//!set class[Pixbuf].method[get_pixels_with_length].return-value[][gid-view] writable

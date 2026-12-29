@@ -1325,6 +1325,26 @@ class Pixbuf : gid.gobject2.object.ObjectWrap, gid.gio2.icon.Icon, gid.gio2.load
   }
 
   /**
+      Borrowed writable [gid.core.wrap.DataView] version of [getPixels] without copying the underlying data.
+      Keeps this object alive while the view exists.
+      Returns: A pointer to the pixbuf's
+        pixel data.
+  */
+  gid.core.wrap.DataView!(ubyte) getPixelsView() nothrow
+  {
+    ubyte* _cretval;
+    uint _cretlength;
+    _cretval = gdk_pixbuf_get_pixels_with_length(cast(const(GdkPixbuf)*)this._cPtr, &_cretlength);
+    gid.core.wrap.DataView!(ubyte) _retval;
+
+    if (_cretval)
+    {
+      _retval = gid.core.wrap.DataView!(ubyte)((cast(ubyte*)_cretval)[0 .. _cretlength], this);
+    }
+    return _retval;
+  }
+
+  /**
       Queries the rowstride of a pixbuf, which is the number of bytes between
       the start of a row and the start of the next row.
       Returns: Distance between row starts.

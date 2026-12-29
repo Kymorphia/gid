@@ -53,6 +53,19 @@ class MessageBody : gid.gobject2.boxed.BoxedWrap!(soup_message_body_get_type)
   }
 
   /**
+      Get a borrowed read-only [gid.core.wrap.DataView] of the `data` field without copying.
+      Keeps this object alive while the view exists.
+      Returns: the data
+  */
+  @property gid.core.wrap.DataView!(const(ubyte)) dataView() nothrow
+  {
+    if (!(cast(SoupMessageBody*)this._cPtr).data)
+      return typeof(return).init;
+
+    return gid.core.wrap.DataView!(const(ubyte))((cast(const(ubyte)*)(cast(SoupMessageBody*)this._cPtr).data)[0 .. (cast(SoupMessageBody*)this._cPtr).length], this);
+  }
+
+  /**
       Creates a new [gid.soup3.message_body.MessageBody]
       
       [gid.soup3.message.Message] uses this internally; you

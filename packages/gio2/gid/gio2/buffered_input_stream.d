@@ -430,6 +430,25 @@ class BufferedInputStream : gid.gio2.filter_input_stream.FilterInputStream, gid.
   }
 
   /**
+      Borrowed read-only [gid.core.wrap.DataView] version of [peekBuffer] without copying the underlying data.
+      Keeps this object alive while the view exists.
+      Returns: read-only buffer
+  */
+  gid.core.wrap.DataView!(const(ubyte)) peekBufferView() nothrow
+  {
+    void* _cretval;
+    size_t _cretlength;
+    _cretval = g_buffered_input_stream_peek_buffer(cast(GBufferedInputStream*)this._cPtr, &_cretlength);
+    gid.core.wrap.DataView!(const(ubyte)) _retval;
+
+    if (_cretval)
+    {
+      _retval = gid.core.wrap.DataView!(const(ubyte))((cast(const(ubyte)*)_cretval)[0 .. _cretlength], this);
+    }
+    return _retval;
+  }
+
+  /**
       Tries to read a single byte from the stream or the buffer. Will block
       during this read.
       

@@ -98,7 +98,7 @@ class MapInfo : StructWrap!(GstMapInfo)
     if (!(cast(GstMapInfo*)this._cPtr).data)
       return null;
 
-    return (cast(GstMapInfo*)this._cPtr).data[0 .. (cast(GstMapInfo*)this._cPtr).size].dup;
+    return (cast(GstMapInfo*)this._cPtr).data[0 .. (cast(GstMapInfo*)this._cPtr).size];
   }
 
   /**
@@ -138,7 +138,7 @@ class MapInfo : StructWrap!(GstMapInfo)
 
     if (_cretval)
     {
-      _retval = cast(ubyte[])_cretval[0 .. _cretlength].dup;
+      _retval = (cast(ubyte*)_cretval)[0 .. _cretlength];
     }
     return _retval;
   }

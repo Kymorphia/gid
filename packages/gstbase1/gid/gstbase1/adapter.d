@@ -404,6 +404,27 @@ class Adapter : gid.gobject2.object.ObjectWrap
   }
 
   /**
+      Borrowed read-only [gid.core.wrap.DataView] version of [map] without copying the underlying data.
+      Keeps this object alive while the view exists.
+  
+      Params:
+        size = the number of bytes to map/peek
+      Returns: a pointer to the first size bytes of data, or null
+  */
+  gid.core.wrap.DataView!(const(ubyte)) mapView(size_t size) nothrow
+  {
+    const(void)* _cretval;
+    _cretval = gst_adapter_map(cast(GstAdapter*)this._cPtr, size);
+    gid.core.wrap.DataView!(const(ubyte)) _retval;
+
+    if (_cretval)
+    {
+      _retval = gid.core.wrap.DataView!(const(ubyte))((cast(const(ubyte)*)_cretval)[0 .. size], this);
+    }
+    return _retval;
+  }
+
+  /**
       Scan for pattern pattern with applied mask mask in the adapter data,
       starting from offset offset.
       
